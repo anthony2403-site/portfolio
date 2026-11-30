@@ -483,8 +483,12 @@ const fmtOf=id=>FMTS.find(f=>f.id===id);
 
 function chips(el,list,key){
   const tout={id:"all",name:"Tout"};
+  // les types ne proposent que ce qui existe pour le poste choisi (pas de « miniatures » chez Eau d'Azur)
+  const pool=key==="fmt"?ITEMS.filter(i=>state.job==="all"||i.job===state.job):ITEMS;
+  const count=o=>pool.filter(i=>o.id==="all"||i[key]===o.id).length;
+  if(key==="fmt")list=list.filter(o=>count(o)>0);
   el.innerHTML=(key==="fmt"?list.concat([tout]):[tout].concat(list)).map(o=>{
-    const n=ITEMS.filter(i=>o.id==="all"||i[key]===o.id).length;
+    const n=count(o);
     return `<button class="chip" data-v="${o.id}" aria-pressed="${state[key]===o.id}">${o.name}<small>${n}</small></button>`}).join("");
   el.onclick=e=>{const b=e.target.closest(".chip");if(!b)return;state[key]=b.dataset.v;render()};
 }
@@ -501,6 +505,8 @@ function visual(i,inLb){
 function card(i){return `<button class="card" data-id="${i.id}">${visual(i)}<h3>${i.t}</h3><div class="meta">${i.client} · ${fmtOf(i.fmt).name.toLowerCase()}${i.soon?' · <b style="color:var(--red);font-weight:500">à paraître</b>':''}</div></button>`}
 let current=[];
 function render(){
+  // si le type choisi n'existe pas pour ce poste, on affiche tout
+  if(state.fmt!=="all"&&!ITEMS.some(i=>(state.job==="all"||i.job===state.job)&&i.fmt===state.fmt))state.fmt="all";
   chips($("#f-job"),JOBS_FILTER,"job"); chips($("#f-fmt"),FMTS,"fmt");
   requestAnimationFrame(()=>{document.querySelectorAll(".chips .chip[aria-pressed=\"true\"]").forEach(b=>{const c=b.parentElement;if(b.offsetLeft<c.scrollLeft||b.offsetLeft+b.offsetWidth>c.scrollLeft+c.clientWidth)c.scrollTo({left:b.offsetLeft-24,behavior:"smooth"})});arrows()});
   current=ITEMS.filter(i=>(state.job==="all"||i.job===state.job)&&(state.fmt==="all"||i.fmt===state.fmt));
