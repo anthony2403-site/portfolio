@@ -430,12 +430,12 @@ img{max-width:100%}
 
 <script>
 const JOBS=[
+  {id:"yt",name:"Freelance YouTube",role:"Miniaturiste YouTube",org:"Freelance · créateurs de contenu",date:"freelance",
+   tasks:["Création de miniatures YouTube","Adaptation à l'identité visuelle de chaque chaîne"]},
   {id:"eau",name:"Eau d'Azur",role:"Graphiste",org:"Eau d'Azur · Régie de l'eau et de l'assainissement, Métropole Nice Côte d'Azur",date:"sept 2024 — 2025",alt:true,
    tasks:["Création d'infographies digitales","Design graphique & identité visuelle","Création digitale & multimédia"]},
   {id:"fun",name:"Fun City · Lasermaxx · Quizzroom",role:"Chargé de communication",org:"Fun City · Lasermaxx · Quizzroom",date:"sept 2022 — 2024",alt:true,
-   tasks:["Réalisation de stratégies de communication","Gestion de projets événementiels","Création graphique","Gestion des réseaux sociaux"]},
-  {id:"yt",name:"Freelance YouTube",role:"Miniaturiste YouTube",org:"Freelance · Jettgames, Pickle W40",date:"freelance",
-   tasks:["Miniatures pour chaînes gaming (Yu-Gi-Oh!, Warhammer 40k)"]}
+   tasks:["Réalisation de stratégies de communication","Gestion de projets événementiels","Création graphique","Gestion des réseaux sociaux"]}
 ];
 const FMTS=[
   {id:"mini",name:"Miniatures YouTube",ratio:"16/9"},
@@ -463,7 +463,7 @@ const ITEMS=[
   {t:"What if : si les Orks s'unissaient !?",job:"yt",fmt:"mini",client:"Pickle W40",s:"orks",img:"assets/pickle-domination.webp",
     desc:"Miniature réalisée pour une vidéo de la chaîne Warhammer 40k Pickle W40, en collaboration avec Chauve Burlesque.",links:[["chaîne Pickle W40",CH.pickle]]},
   {t:"La vraie force de Guilliman",job:"yt",fmt:"mini",client:"Pickle W40",s:"guilliman",img:"assets/pickle-guilliman.webp",desc:PICKLE,links:[["chaîne Pickle W40",CH.pickle]]},
-  {t:"La vraie force d'Alpharius & Omegon",job:"yt",fmt:"mini",client:"Pickle W40",s:"alpharius-omegon",img:"assets/pickle-alpharius-omegon.webp",soon:true,desc:"Miniature réalisée pour une vidéo à paraître sur la chaîne Warhammer 40k Pickle W40.",links:[["chaîne Pickle W40",CH.pickle]]},
+  {t:"La vraie force d'Alpharius & Omegon",job:"yt",fmt:"mini",client:"Pickle W40",s:"alpharius-omegon",img:"assets/pickle-alpharius-omegon.webp",desc:PICKLE,links:[["chaîne Pickle W40",CH.pickle]]},
   {t:"Il est de retour en 2026 ! Deck Exodia instoppable",job:"yt",fmt:"mini",client:"Jettgames",s:"exodia",img:"assets/jett-heart-of-gaia.webp",
     desc:"Miniature réalisée pour une vidéo Yu-Gi-Oh! Master Duel de la chaîne Jettgames.",links:[["voir la vidéo","https://www.youtube.com/watch?v=OEIveG9EdMA"],["chaîne Jettgames",CH.jett]]},
   {t:"Infographie",job:"eau",fmt:"info",client:"Eau d'Azur"},
