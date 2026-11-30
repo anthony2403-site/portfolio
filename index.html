@@ -541,11 +541,9 @@ function showLb(){const i=current[lbIdx],f=fmtOf(i.fmt);
   if(EMBED_VIDEOS&&i.embed) $("#lb-media").innerHTML=`<iframe class="thumb" src="https://www.youtube-nocookie.com/embed/${i.embed}" title="${i.t}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="border:0"></iframe>`;
   $("#lb-desc").innerHTML=i.desc||"Visuel à venir. Contexte à rédiger : client, objectif, contraintes, résultat.";
   $("#lb-links").innerHTML=(i.links||[]).map(([l,u])=>`<a class="btn sm" href="${u}" target="_blank" rel="noopener">${l} ↗</a>`).join("")
-    +(i.s?`<button class="btn sm" type="button" id="lb-share">copier le lien du projet</button>`:"");
-  if(i.s){history.replaceState(null,"","#"+i.s);
-    $("#lb-share").onclick=async()=>{const b=$("#lb-share"),url=location.origin+location.pathname+"#"+i.s;
-      try{await navigator.clipboard.writeText(url);b.textContent="lien copié"}catch{b.textContent=url}
-      setTimeout(()=>{if(b.isConnected)b.textContent="copier le lien du projet"},2000)}}
+;
+  // l'adresse de la page suit le projet ouvert (#vashtorr…), on peut la copier telle quelle
+  if(i.s)history.replaceState(null,"","#"+i.s);
   else if(location.hash)history.replaceState(null,"",location.pathname+location.search)}
 $("#lb-close").onclick=closeLb;
 $("#lb").onclick=e=>{if(e.target.id==="lb")closeLb()};
