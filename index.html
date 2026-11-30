@@ -207,6 +207,10 @@ label{display:grid;gap:6px;font-size:14px;font-weight:600}
 input,select,textarea{font:inherit;font-weight:400;border:2px solid var(--ink);border-radius:10px;padding:11px 12px;background:var(--paper);color:var(--ink);width:100%}
 textarea{min-height:120px;resize:vertical}
 .sent{font-size:14px;color:var(--muted)}
+.sent{font-weight:500}
+.sent.ok{color:var(--ink)}
+.sent.err{color:var(--ink);background:var(--soft);border-radius:8px;padding:8px 10px}
+button[disabled]{opacity:.6;cursor:progress}
 footer{background:var(--ink);color:var(--paper);padding-block:28px}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:13px}
 footer .brand .tile{width:40px}
@@ -478,6 +482,7 @@ img{max-width:100%}
         </div>
       </div>
       <form id="form">
+        <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
         <label for="c-name">Nom<input id="c-name" name="nom" placeholder="Votre nom" required></label>
         <label for="c-mail">E-mail<input id="c-mail" name="email" type="email" placeholder="vous@exemple.fr" required></label>
         <label for="c-type">Objet
@@ -485,7 +490,7 @@ img{max-width:100%}
         </label>
         <label for="c-msg">Message<textarea id="c-msg" name="message" required placeholder="Décrivez votre besoin"></textarea></label>
         <button class="btn fill" type="submit">envoyer</button>
-        <span class="sent" id="sent" hidden>Ta messagerie va s'ouvrir avec le message prêt à envoyer.</span>
+        <span class="sent" id="sent" role="status" hidden></span>
         
       </form>
     </div>
@@ -679,12 +684,23 @@ $("#copy").onclick=async()=>{const b=$("#copy");
 
 function seg(a,b,fn){$(a).onclick=()=>{$(a).setAttribute("aria-pressed","true");$(b).setAttribute("aria-pressed","false");fn(true)};
   $(b).onclick=()=>{$(b).setAttribute("aria-pressed","true");$(a).setAttribute("aria-pressed","false");fn(false)}}
-// GitHub Pages n'a pas de serveur : le formulaire prépare un e-mail dans la messagerie du visiteur
-$("#form").onsubmit=e=>{e.preventDefault();
-  const sujet=`[Portfolio] ${$("#c-type").value} · ${$("#c-name").value}`;
-  const corps=`${$("#c-msg").value}\n\n${$("#c-name").value}\n${$("#c-mail").value}`;
-  $("#sent").hidden=false;
-  location.href=`mailto:anthony.jacquinot1704@gmail.com?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(corps)}`};
+// formulaire : envoi direct via Web3Forms (la clé est publique par conception, elle désigne seulement la boîte de réception)
+const W3F_KEY="d305e73f-ad2d-440e-885d-f2c20bb1963d";
+$("#form").onsubmit=async e=>{e.preventDefault();
+  const f=e.target,btn=f.querySelector('[type="submit"]'),out=$("#sent");
+  if(f.botcheck.checked)return;   // champ piège rempli : robot
+  const nom=$("#c-name").value.trim(),mail=$("#c-mail").value.trim(),objet=$("#c-type").value;
+  btn.disabled=true;btn.textContent="envoi…";out.hidden=true;out.className="sent";
+  try{
+    const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},
+      body:JSON.stringify({access_key:W3F_KEY,subject:`[Portfolio] ${objet} · ${nom}`,from_name:"Portfolio anthonyjacquinot.fr",
+        name:nom,email:mail,replyto:mail,objet,message:$("#c-msg").value})});
+    const d=await r.json().catch(()=>({}));
+    if(!r.ok||!d.success)throw new Error(d.message||"envoi refusé");
+    f.reset();out.textContent="Message envoyé ✓ Je vous réponds rapidement.";out.classList.add("ok");
+  }catch(err){
+    out.textContent="L'envoi n'a pas fonctionné. Réessayez dans un instant, ou écrivez-moi directement à l'adresse ci-contre.";out.classList.add("err");
+  }finally{out.hidden=false;btn.disabled=false;btn.textContent="envoyer"}};
 render();
 openFromHash();
 // ===== Animations =====
