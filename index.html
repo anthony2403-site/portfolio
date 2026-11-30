@@ -207,6 +207,7 @@ footer .brand .tile{width:40px}
 .vid span{position:absolute;bottom:12px;left:14px;font-family:var(--f-mono);font-size:12px;color:var(--night-muted)}
 .thumb.vid{position:relative}
 .thumb.tall{aspect-ratio:4/5;object-position:center 40%}
+.thumb.tallbox{aspect-ratio:4/5}
 .vidcover{position:relative;overflow:hidden;display:grid;place-items:center;text-decoration:none}
 .vidcover img{position:absolute;inset:0;width:100%;height:100%}
 .vidcover .bg{object-fit:cover;filter:blur(16px) brightness(.55);transform:scale(1.25)}
@@ -492,6 +493,8 @@ function visual(i,inLb){
   const src=i.img&&(inLb?i.img:TH(i.img));
   if(i.video&&i.img){const inner=`<img class="bg" src="${TH(i.img)}" alt="" loading="lazy"><img class="fg" src="${src}" alt="${i.t}" loading="lazy"><i></i><span>youtube · clip</span>`;
     return inLb?`<a class="thumb vidcover" href="${i.video}" target="_blank" rel="noopener" aria-label="Regarder le clip sur YouTube">${inner}</a>`:`<div class="thumb vidcover">${inner}</div>`}
+  // visuel vertical : affiché en entier dans la grille, sur un fond flouté
+  if(i.img&&i.tall&&!inLb) return `<div class="thumb vidcover tallbox"><img class="bg" src="${src}" alt="" loading="lazy"><img class="fg" src="${src}" alt="${i.t}" loading="lazy"></div>`;
   if(i.img) return `<img class="thumb${i.tall?" tall":""}" src="${src}" alt="${i.t}" loading="lazy">`;
   if(i.video) return `<div class="thumb vid"><i></i><span>youtube · clip</span></div>`;
   return `<div class="thumb todo"><span>${fmtOf(i.fmt).name.toLowerCase()} · à venir</span></div>`}
