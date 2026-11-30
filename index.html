@@ -141,6 +141,15 @@ section{scroll-margin-top:72px} /* les ancres ne passent pas sous l'en-tête col
 .work .seg button{color:var(--night-muted)}
 .work .seg button[aria-pressed="true"]{background:var(--night-ink);color:var(--night)}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 22px;margin-top:24px;align-items:start}
+.grid.bento{grid-auto-flow:row dense;grid-auto-rows:8px;row-gap:0}
+.grid.bento .card{margin-bottom:28px}
+.grid.bento .card.feat{grid-column:span 2}
+.grid.bento .card.feat h3{font-size:22px}
+@media (prefers-reduced-motion:no-preference){
+  .grid.bento .card.drop{animation:tetris .6s cubic-bezier(.3,1.3,.5,1) both;animation-delay:var(--d,0s)}
+  .grid.bento .card.drop:nth-child(odd){--r:-5deg}
+  @keyframes tetris{from{opacity:0;transform:translateY(-90px) rotate(var(--r,5deg))}55%{opacity:1}to{opacity:1;transform:none}}
+}
 .card{display:block;width:100%;text-align:left;border:0;background:none;padding:0;cursor:pointer;color:inherit}
 .thumb{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;border:2px solid var(--night-line);background:#222;transition:transform .2s ease,border-color .2s ease}
 .card:hover .thumb{transform:translateY(-4px) rotate(-.6deg);border-color:var(--red)}
@@ -254,6 +263,7 @@ footer .brand .tile{width:40px}
   .facts{grid-template-columns:1fr}
 }
 @container site (max-width:480px){
+  .grid.bento .card.feat{grid-column:auto}
   .grid{grid-template-columns:1fr}
   .stat{padding:12px}
   .stat span{font-size:12px}
@@ -490,7 +500,7 @@ function chips(el,list,key){
   el.innerHTML=(key==="fmt"?list.concat([tout]):[tout].concat(list)).map(o=>{
     const n=count(o);
     return `<button class="chip" data-v="${o.id}" aria-pressed="${state[key]===o.id}">${o.name}<small>${n}</small></button>`}).join("");
-  el.onclick=e=>{const b=e.target.closest(".chip");if(!b)return;state[key]=b.dataset.v;render()};
+  el.onclick=e=>{const b=e.target.closest(".chip");if(!b)return;state[key]=b.dataset.v;dropNext=true;render()};
 }
 const TH=p=>p.replace("assets/","assets/thumbs/");
 function visual(i,inLb){
@@ -502,8 +512,14 @@ function visual(i,inLb){
   if(i.img) return `<img class="thumb${i.tall?" tall":""}" src="${src}" alt="${i.t}" loading="lazy">`;
   if(i.video) return `<div class="thumb vid"><i></i><span>youtube · clip</span></div>`;
   return `<div class="thumb todo"><span>${fmtOf(i.fmt).name.toLowerCase()} · à venir</span></div>`}
-function card(i){return `<button class="card" data-id="${i.id}">${visual(i)}<h3>${i.t}</h3><div class="meta">${i.client} · ${fmtOf(i.fmt).name.toLowerCase()}${i.soon?' · <b style="color:var(--red);font-weight:500">à paraître</b>':''}</div></button>`}
+function card(i,k){return `<button class="card${bentoOn&&k===0&&i.img?" feat":""}" data-id="${i.id}">${visual(i)}<h3>${i.t}</h3><div class="meta">${i.client} · ${fmtOf(i.fmt).name.toLowerCase()}${i.soon?' · <b style="color:var(--red);font-weight:500">à paraître</b>':''}</div></button>`}
 let current=[];
+let bentoOn=false,dropNext=false;
+// hauteur de chaque carte en « lignes » de 8 px : la grille peut alors combler les trous (grid-auto-flow: dense)
+function layoutBento(){document.querySelectorAll(".grid.bento").forEach(g=>{const gap=28;
+  g.querySelectorAll(".card").forEach(c=>{c.style.gridRowEnd="";
+    c.style.gridRowEnd="span "+Math.ceil((c.offsetHeight+gap)/8)})})}
+if("ResizeObserver" in window){let t;new ResizeObserver(()=>{clearTimeout(t);t=setTimeout(layoutBento,60)}).observe(document.documentElement)}
 function render(){
   // si le type choisi n'existe pas pour ce poste, on affiche tout
   if(state.fmt!=="all"&&!ITEMS.some(i=>(state.job==="all"||i.job===state.job)&&i.fmt===state.fmt))state.fmt="all";
@@ -514,7 +530,12 @@ function render(){
   $("#d-grid").setAttribute("aria-pressed",state.view==="grid");$("#d-group").setAttribute("aria-pressed",state.view==="group");
   const r=$("#results");
   if(!current.length){r.innerHTML=`<div class="empty">Aucun projet pour cette combinaison.</div>`;return}
-  if(state.view==="grid"){r.innerHTML=`<div class="grid">${current.map(card).join("")}</div>`}
+  // vue « Tout » : grille bento, les cartes s'emboîtent sans trous et la plus récente est en grand
+  bentoOn=state.fmt==="all"&&state.view==="grid";
+  if(state.view==="grid"){r.innerHTML=`<div class="grid${bentoOn?" bento":""}">${current.map(card).join("")}</div>`;
+    if(bentoOn){layoutBento();if(dropNext&&!matchMedia("(prefers-reduced-motion:reduce)").matches){
+      r.querySelectorAll(".card").forEach((c,k)=>{c.style.setProperty("--d",Math.min(k,10)*.055+"s");c.classList.add("drop")})}}
+    dropNext=false}
   else{r.innerHTML=JOBS_FILTER.filter(j=>current.some(i=>i.job===j.id)).map(j=>{
     const its=current.filter(i=>i.job===j.id);
     return `<div class="group"><div class="group-head"><h3>${j.role} · ${j.name}</h3><span class="count">${j.date} · ${its.length} projet${its.length>1?"s":""}</span></div><div class="grid">${its.map(card).join("")}</div></div>`}).join("")}
