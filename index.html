@@ -157,6 +157,8 @@ section{scroll-margin-top:72px} /* les ancres ne passent pas sous l'en-tête col
 .about .wrap{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(28px,6cqi,80px);align-items:start}
 .avatar{aspect-ratio:1;display:grid;place-items:center}
 .avatar .tile{width:100%}
+.about-head{display:flex;align-items:center;gap:16px}
+.about-mini{display:none;width:76px}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:32px;border:var(--stroke) solid var(--ink);border-radius:16px;overflow:hidden}
 .stat{padding:18px;border-left:var(--stroke) solid var(--ink)}
 .stat:first-child{border-left:0}
@@ -229,7 +231,11 @@ footer .brand .tile{width:40px}
   .frow > .label{flex:none}
   .row{grid-template-columns:1fr;gap:6px}
   .row > :last-child{grid-column:auto;justify-self:start;margin-top:10px}
-  .avatar{max-width:220px}
+  .avatar{display:none}
+  .about-mini{display:block}
+  .about .lead{font-size:16px}
+  .facts{gap:22px;margin-top:28px}
+  .kv{grid-template-columns:84px 1fr}
   .facts{grid-template-columns:1fr}
 }
 @container site (max-width:480px){
@@ -328,8 +334,11 @@ img{max-width:100%}
     <div class="wrap">
       <div class="avatar"><span class="tile"><span class="mark"></span></span></div>
       <div>
-        <span class="label">à propos</span>
-        <h2 class="h2" style="margin-top:8px">qui je suis</h2>
+        <div class="about-head">
+          <span class="tile about-mini" aria-hidden="true"><span class="mark"></span></span>
+          <div><span class="label">à propos</span>
+          <h2 class="h2" style="margin-top:8px">qui je suis</h2></div>
+        </div>
         <p class="lead">Je suis graphiste et designer UI, basé à Cannes. Après un BTS Communication et un Bachelor Créa-Design UX/UI à Ynov Sophia, j'ai passé trois ans en alternance. J'ai d'abord été chargé de communication pour Fun City, Lasermaxx et Quizzroom, puis graphiste chez Eau d'Azur.</p>
         <p class="lead">En parallèle, je crée des miniatures YouTube pour des chaînes gaming comme Pickle W40 et Jettgames. Je cherche aujourd'hui un poste de graphiste sur la Côte d'Azur.</p>
         <div class="facts">
