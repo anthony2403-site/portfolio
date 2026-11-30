@@ -306,15 +306,15 @@ img{max-width:100%}
   .gating .gate,.gate.go{display:grid}
   .gating .frame{visibility:hidden}
   .gating .site-head .brand .tile{opacity:0}
-  .gate{position:fixed;inset:0;z-index:70;background:var(--paper);place-items:center;align-content:center;gap:22px;
+  .gate{position:fixed;inset:0;z-index:70;background:var(--paper);place-items:center;align-content:center;gap:min(22px,3vh);
     padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
   .gate-btn{border:0;background:none;padding:0;cursor:pointer;color:var(--ink);perspective:600px;-webkit-tap-highlight-color:transparent}
   .gate-btn .float{display:block;animation:float 2.6s ease-in-out infinite}
   @keyframes float{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-10px) rotate(1.5deg)}}
-  .gate-btn .tile{width:min(46vw,230px);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+  .gate-btn .tile{width:min(46vw,280px,32vh);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
   .gate-btn:hover .tile{transform:scale(1.05) rotate(-3deg)}
   .gate-btn:focus-visible{outline:3px solid var(--red);outline-offset:10px;border-radius:24px}
-  .gate-name{font-family:var(--f-display);font-weight:900;font-size:clamp(26px,5vw,40px);line-height:.92;letter-spacing:-.03em;text-align:center;margin:0}
+  .gate-name{font-family:var(--f-display);font-weight:900;font-size:clamp(22px,min(5vw,6vh),40px);line-height:.92;letter-spacing:-.03em;text-align:center;margin:0}
   .gate-cta{font:inherit;font-weight:600;font-size:16px;display:inline-flex;align-items:center;gap:10px;border:2.5px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:12px;padding:13px 22px;cursor:pointer;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
   .gate-cta:hover{transform:translateY(-2px)}
   .gate-cta span{display:inline-block;transition:transform .2s}
@@ -691,7 +691,7 @@ openFromHash();
   const h1=document.querySelector(".hero h1"),txt=h1.textContent;
   // titre découpé en mots pour l'animation stickers (le texte reste identique pour Google et les lecteurs d'écran)
   h1.setAttribute("aria-label",txt);
-  h1.innerHTML=txt.split(" ").map((w,i)=>`<span class="w" aria-hidden="true" style="animation-delay:${.08+i*.09}s">${w.replace("&","&amp;")}</span>`).join(" ");
+  h1.innerHTML=txt.replace("& ","&\u00a0").split(" ").map((w,i)=>`<span class="w" aria-hidden="true" style="animation-delay:${.08+i*.09}s">${w.replace("&","&amp;")}</span>`).join(" ");
   function stickers(){root.classList.remove("anim-1");void root.offsetWidth;root.classList.add("anim-1")}
 
   // --- écran d'entrée
