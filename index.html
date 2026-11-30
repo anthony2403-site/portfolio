@@ -711,13 +711,17 @@ openFromHash();
     const a=gtile.animate([{transform:"scale(1)"},{transform:"scale(.86) rotate(4deg)",offset:.18},{transform:"scale(1.12) rotate(-3deg)",offset:.38},
       {transform:`translate(${dx}px,${dy}px) scale(${k}) rotate(0deg)`}],{duration:900,easing:"cubic-bezier(.6,0,.25,1)",fill:"forwards"});
     a.onfinish=()=>{gate.hidden=true;headTile.style.opacity="";prepReveal()}}
-  if(root.classList.contains("gating")){
-    gbtn.onclick=enter;document.getElementById("gate-cta").onclick=enter;
-    autoT=setTimeout(enter,8000);   // entre tout seul si personne ne clique
-    gbtn.addEventListener("pointermove",e=>{if(gate.classList.contains("go"))return;const r=gbtn.getBoundingClientRect();
-      const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;gtile.style.transform=`rotateY(${x*22}deg) rotateX(${-y*22}deg) scale(1.04)`});
-    gbtn.addEventListener("pointerleave",()=>{if(!gate.classList.contains("go"))gtile.style.transform=""});
-  }else{gate.hidden=true;if(!reduce&&!location.hash)stickers()}
+  gbtn.onclick=enter;document.getElementById("gate-cta").onclick=enter;
+  gbtn.addEventListener("pointermove",e=>{if(gate.classList.contains("go"))return;const r=gbtn.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;gtile.style.transform=`rotateY(${x*22}deg) rotateX(${-y*22}deg) scale(1.04)`});
+  gbtn.addEventListener("pointerleave",()=>{if(!gate.classList.contains("go"))gtile.style.transform=""});
+  function showIntro(){if(reduce)return;gtile.getAnimations().forEach(x=>x.cancel());gtile.style.transition="";gtile.style.transform="";
+    gate.classList.remove("go");gate.hidden=false;root.classList.remove("anim-1","anim-entry");scrollTo(0,0);root.classList.add("gating");
+    clearTimeout(autoT);autoT=setTimeout(enter,8000)}
+  // #intro tapé dans l'adresse, même sur une page déjà ouverte
+  addEventListener("hashchange",()=>{if(location.hash==="#intro"){history.replaceState(null,"",location.pathname+location.search);showIntro()}});
+  if(root.classList.contains("gating"))autoT=setTimeout(enter,8000);   // entre tout seul si personne ne clique
+  else{gate.hidden=true;if(!reduce&&!location.hash)stickers()}
 
   if(reduce)return;
   // --- appui sur tout ce qui est cliquable
