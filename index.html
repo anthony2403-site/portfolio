@@ -86,9 +86,12 @@ section{padding-block:clamp(56px,9cqi,112px)}
 .nav a:hover{background:var(--soft)}
 .burger{display:none;border:var(--stroke) solid var(--ink);background:none;border-radius:10px;width:44px;height:44px;cursor:pointer}
 .burger::before{content:"";display:block;width:18px;height:2.5px;margin:auto;background:var(--ink);box-shadow:0 -6px 0 var(--ink),0 6px 0 var(--ink)}
-.site-head .mnav{display:none;border-top:var(--stroke) solid var(--ink);padding-block:6px}
+.site-head .mnav{display:none;height:auto;border-top:var(--stroke) solid var(--ink);padding-block:6px 14px}
 .mnav a{display:block;padding:14px 0;text-decoration:none;font-family:var(--f-display);font-weight:800;font-size:22px;text-transform:lowercase}
 .site-head.open .mnav{display:block}
+.mnav a:last-child{border-bottom:0}
+section{scroll-margin-top:72px} /* les ancres ne passent pas sous l'en-tête collant */
+@container site (min-width:701px){.site-head.open .mnav{display:none}}
 
 /* ---------- hero (rouge) ---------- */
 .hero{background:var(--red);color:var(--on-red);border-bottom:var(--stroke) solid var(--ink);padding-block:clamp(48px,8cqi,96px)}
@@ -509,8 +512,10 @@ mq.addEventListener("change",syncTheme);
 new MutationObserver(syncTheme).observe(root,{attributes:true,attributeFilter:["data-theme"]});
 syncTheme();
 
-$("#burger").onclick=()=>{const h=$("#head");h.classList.toggle("open");$("#burger").setAttribute("aria-expanded",h.classList.contains("open"))};
-$("#mnav").onclick=()=>$("#head").classList.remove("open");
+function setMenu(open){$("#head").classList.toggle("open",open);$("#burger").setAttribute("aria-expanded",open);$("#burger").setAttribute("aria-label",open?"Fermer le menu":"Menu")}
+$("#burger").onclick=()=>setMenu(!$("#head").classList.contains("open"));
+$("#mnav").onclick=e=>{if(e.target.closest("a"))setMenu(false)};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});
 
 $("#copy").onclick=async()=>{const b=$("#copy");
   try{await navigator.clipboard.writeText($("#email").textContent);b.textContent="copié"}
