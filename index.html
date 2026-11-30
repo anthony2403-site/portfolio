@@ -248,6 +248,11 @@ footer .brand .tile{width:40px}
 .lb .thumb{border-color:var(--ink)}
 .lb .todo{color:var(--muted);background:repeating-linear-gradient(-45deg,transparent 0 10px,var(--soft) 10px 11px)}
 .lb .todo span{background:var(--paper)}
+.lb-skills{display:grid;gap:10px}
+.lb-k{display:block;font-family:var(--f-mono);font-size:12px;color:var(--muted);margin-bottom:6px}
+.lb-chips{display:flex;flex-wrap:wrap;gap:6px}
+.lb-chips span{border:1.5px solid var(--ink);border-radius:8px;padding:3px 10px;font-size:14px;font-weight:500}
+.lb-chips.tools span{background:var(--red);color:#121212;border-color:#121212}
 .lb-links,.lb-nav{display:flex;gap:10px;flex-wrap:wrap}
 .lb-nav{justify-content:space-between}
 
@@ -533,6 +538,7 @@ img{max-width:100%}
     </div>
     <div id="lb-media"></div>
     <p id="lb-desc" style="margin:0;color:var(--muted)"></p>
+    <div class="lb-skills" id="lb-skills" hidden></div>
     <div class="lb-links" id="lb-links"></div>
     <div class="lb-nav"><button class="btn sm" id="lb-prev">← précédent</button><button class="btn sm" id="lb-next">suivant →</button></div>
   </div>
@@ -562,19 +568,21 @@ const SHIRAW=`<a href="https://www.instagram.com/shir4w/" target="_blank" rel="n
 const CH={jett:"https://www.youtube.com/@jjetgames2869",pickle:"https://www.youtube.com/@Picklemile"};
 const PICKLE="Miniature réalisée pour une vidéo de la chaîne Warhammer 40k Pickle W40.";
 // ordre = du plus récent au plus ancien
+// compétences et logiciels mis en avant dans la visionneuse
+const MINI={skills:["Composition & mise en scène","Détourage & photomontage","Typographie d'impact","Colorimétrie & retouche","Lisibilité en petit format"],tools:["Photoshop"]};
 const ITEMS=[
-  {t:"La vraie force de Vashtorr l'Arkifane",job:"yt",fmt:"mini",client:"Pickle W40",s:"vashtorr",img:"assets/pickle-vashtorr.webp",desc:PICKLE,
+  {t:"La vraie force de Vashtorr l'Arkifane",job:"yt",fmt:"mini",client:"Pickle W40",s:"vashtorr",...MINI,img:"assets/pickle-vashtorr.webp",desc:PICKLE,
     links:[["voir la vidéo","https://www.youtube.com/watch?v=8YjCxzUaml4"],["chaîne Pickle W40",CH.pickle]]},
-  {t:"Chromatique · clip vidéo",job:"perso",fmt:"video",client:"Projet perso",s:"chromatique-clip",video:"https://www.youtube.com/watch?v=eoXSgYg2Ug0",img:"assets/chromatique-cover.webp",
+  {t:"Chromatique · clip vidéo",job:"perso",fmt:"video",client:"Projet perso",s:"chromatique-clip",role:"Création des assets graphiques du clip (le tournage et le montage ne sont pas de moi).",skills:["Création d'assets graphiques","Typographie","Direction artistique"],tools:["Photoshop"],video:"https://www.youtube.com/watch?v=eoXSgYg2Ug0",img:"assets/chromatique-cover.webp",
     desc:`Clip vidéo « Chromatique » réalisé avec Shiraw (${SHIRAW}).`,embed:"eoXSgYg2Ug0",links:[["regarder le clip","https://www.youtube.com/watch?v=eoXSgYg2Ug0"],["@shir4w sur instagram","https://www.instagram.com/shir4w/"]]},
-  {t:"Chromatique · cover Instagram",job:"perso",fmt:"rs",client:"Projet perso",s:"chromatique-cover",img:"assets/chromatique-cover.webp",tall:true,
+  {t:"Chromatique · cover Instagram",job:"perso",fmt:"rs",client:"Projet perso",s:"chromatique-cover",skills:["Composition verticale","Typographie","Retouche & texture","Format réseaux sociaux"],tools:["Photoshop"],img:"assets/chromatique-cover.webp",tall:true,
     desc:`Visuel vertical créé pour annoncer le clip « Chromatique » sur Instagram, réalisé avec Shiraw (${SHIRAW}).`,links:[["regarder le clip","https://www.youtube.com/watch?v=eoXSgYg2Ug0"],["@shir4w sur instagram","https://www.instagram.com/shir4w/"]]},
-  {t:"La vraie force de Magnus le Rouge",job:"yt",fmt:"mini",client:"Pickle W40",s:"magnus",img:"assets/pickle-magnus.webp",desc:PICKLE,links:[["chaîne Pickle W40",CH.pickle]]},
-  {t:"What if : si les Orks s'unissaient !?",job:"yt",fmt:"mini",client:"Pickle W40",s:"orks",img:"assets/pickle-orks-v3.webp",
+  {t:"La vraie force de Magnus le Rouge",job:"yt",fmt:"mini",client:"Pickle W40",s:"magnus",...MINI,img:"assets/pickle-magnus.webp",desc:PICKLE,links:[["chaîne Pickle W40",CH.pickle]]},
+  {t:"What if : si les Orks s'unissaient !?",job:"yt",fmt:"mini",client:"Pickle W40",s:"orks",...MINI,img:"assets/pickle-orks-v3.webp",
     desc:"Miniature réalisée pour une vidéo de la chaîne Warhammer 40k Pickle W40, en collaboration avec Chauve Burlesque.",links:[["chaîne Pickle W40",CH.pickle]]},
-  {t:"La vraie force de Guilliman",job:"yt",fmt:"mini",client:"Pickle W40",s:"guilliman",img:"assets/pickle-guilliman.webp",desc:PICKLE,links:[["chaîne Pickle W40",CH.pickle]]},
-  {t:"La vraie force d'Alpharius & Omegon",job:"yt",fmt:"mini",client:"Pickle W40",s:"alpharius-omegon",img:"assets/pickle-alpharius-omegon.webp",desc:PICKLE,links:[["chaîne Pickle W40",CH.pickle]]},
-  {t:"Il est de retour en 2026 ! Deck Exodia instoppable",job:"yt",fmt:"mini",client:"Jettgames",s:"exodia",img:"assets/jett-heart-of-gaia.webp",
+  {t:"La vraie force de Guilliman",job:"yt",fmt:"mini",client:"Pickle W40",s:"guilliman",...MINI,img:"assets/pickle-guilliman.webp",desc:PICKLE,links:[["chaîne Pickle W40",CH.pickle]]},
+  {t:"La vraie force d'Alpharius & Omegon",job:"yt",fmt:"mini",client:"Pickle W40",s:"alpharius-omegon",...MINI,img:"assets/pickle-alpharius-omegon.webp",desc:PICKLE,links:[["chaîne Pickle W40",CH.pickle]]},
+  {t:"Il est de retour en 2026 ! Deck Exodia instoppable",job:"yt",fmt:"mini",client:"Jettgames",s:"exodia",...MINI,img:"assets/jett-heart-of-gaia.webp",
     desc:"Miniature réalisée pour une vidéo Yu-Gi-Oh! Master Duel de la chaîne Jettgames.",links:[["voir la vidéo","https://www.youtube.com/watch?v=OEIveG9EdMA"],["chaîne Jettgames",CH.jett]]},
   {t:"Infographie",job:"eau",fmt:"info",client:"Eau d'Azur"},
   {t:"Identité visuelle",job:"eau",fmt:"id",client:"Eau d'Azur"},
@@ -668,7 +676,10 @@ function showLb(){const i=current[lbIdx],f=fmtOf(i.fmt);
   $("#lb-eyebrow").textContent=`${i.client} · ${f.name.toLowerCase()}`;$("#lb-title").textContent=i.t;
   $("#lb-media").innerHTML=visual(i,true);
   if(EMBED_VIDEOS&&i.embed) $("#lb-media").innerHTML=`<iframe class="thumb" src="https://www.youtube-nocookie.com/embed/${i.embed}" title="${i.t}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="border:0"></iframe>`;
-  $("#lb-desc").innerHTML=i.desc||"Visuel à venir. Contexte à rédiger : client, objectif, contraintes, résultat.";
+  $("#lb-desc").innerHTML=(i.desc||"Visuel à venir. Contexte à rédiger : client, objectif, contraintes, résultat.")+(i.role?`<br><strong style="color:var(--ink)">Mon rôle :</strong> ${i.role}`:"");
+  $("#lb-skills").innerHTML=(i.skills?`<div><span class="lb-k">compétences</span><div class="lb-chips">${i.skills.map(x=>`<span>${x}</span>`).join("")}</div></div>`:"")
+    +(i.tools?`<div><span class="lb-k">logiciels</span><div class="lb-chips tools">${i.tools.map(x=>`<span>${x}</span>`).join("")}</div></div>`:"");
+  $("#lb-skills").hidden=!i.skills&&!i.tools;
   $("#lb-links").innerHTML=(i.links||[]).map(([l,u])=>`<a class="btn sm" href="${u}" target="_blank" rel="noopener">${l} ↗</a>`).join("")
 ;
   // l'adresse de la page suit le projet ouvert (#vashtorr…), on peut la copier telle quelle
@@ -771,13 +782,18 @@ openFromHash();
   addEventListener("scroll",onScroll,{passive:true});onScroll();
   // --- apparition au défilement : seuls les éléments encore sous l'écran attendent
   let rio;
-  function prepReveal(){if(!("IntersectionObserver" in window))return;if(rio)rio.disconnect();
-    rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting||e.boundingClientRect.top<0){const el=e.target;
-      requestAnimationFrame(()=>{el.classList.add("shown");el.classList.remove("pending")});rio.unobserve(el)}}),{rootMargin:"0px 0px -10% 0px"});
+  // un seul observateur, jamais réinitialisé : un élément en attente reste toujours surveillé
+  function show(el){if(!el.classList.contains("pending"))return;el.classList.add("shown");el.classList.remove("pending");if(rio)rio.unobserve(el)}
+  rio="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting||e.boundingClientRect.top<0)requestAnimationFrame(()=>show(e.target))}),{rootMargin:"0px 0px -8% 0px"}):null;
+  function prepReveal(){if(!rio)return;
     [".work .label,.work .h2,.filters,.bar","#results .card","#parcours .label,#parcours .h2",".rows .row",
      ".about .avatar,.about .about-head,.about .lead,.about .facts,.about .tags",".contact .label,.contact .h2,.contact .lead,.contact .mail,.contact .social,.contact form"]
     .forEach(sel=>{let k=0;document.querySelectorAll(sel).forEach(el=>{if(!el.classList.contains("rv")&&el.getBoundingClientRect().top>innerHeight){
       el.classList.add("rv","pending");el.style.setProperty("--d",(k++%5)*.07+"s");rio.observe(el)}})})}
+  // filet de sécurité : au défilement, tout élément déjà à l'écran (ou dépassé) s'affiche, même si l'observateur a raté l'événement
+  let sT;addEventListener("scroll",()=>{clearTimeout(sT);sT=setTimeout(()=>document.querySelectorAll(".rv.pending").forEach(el=>{if(el.getBoundingClientRect().top<innerHeight*.98)show(el)}),120)},{passive:true});
+  // et quoi qu'il arrive, plus rien ne reste caché 5 s après un changement
+  setInterval(()=>document.querySelectorAll(".rv.pending").forEach(el=>{const t=+el.dataset.since||0;if(!t)el.dataset.since=Date.now();else if(Date.now()-t>5000&&el.getBoundingClientRect().top<innerHeight*1.5)show(el)}),1000);
   if(!root.classList.contains("gating"))prepReveal();
   window.__prepReveal=prepReveal;
   // --- nouvelles cartes après un filtre (hors vue « Tout », qui a déjà sa chute façon Tetris)
