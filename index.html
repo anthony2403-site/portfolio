@@ -283,6 +283,71 @@ img{max-width:100%}
 @media (min-width:3000px){html{zoom:1.6}}
 @media (min-width:3600px){html{zoom:1.9}}
 </style>
+<style>
+/* ===== Animations : entrée, stickers, et petites animations pendant la visite ===== */
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes slideIn{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:none}}
+.gate{display:none}
+.progress{position:absolute;left:0;right:0;bottom:-2.5px;height:3px;background:var(--red);transform-origin:left;transform:scaleX(0);pointer-events:none}
+@media (prefers-reduced-motion:no-preference){
+  /* stickers : titre mot par mot, miniatures plaquées sur le rouge */
+  .anim-1 .hero .sticker,.anim-1 .hero .lead,.anim-1 .hero .ctas{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
+  .anim-1 .hero .sticker{animation-delay:.05s}.anim-1 .hero .lead{animation-delay:.45s}.anim-1 .hero .ctas{animation-delay:.55s}
+  .anim-1 .hero h1 .w{display:inline-block;animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
+  .anim-1 .pile img:nth-child(1){animation:stick1 .7s cubic-bezier(.2,.9,.3,1.25) .25s both}
+  .anim-1 .pile img:nth-child(2){animation:stick2 .7s cubic-bezier(.2,.9,.3,1.25) .42s both}
+  .anim-1 .pile img:nth-child(3){animation:stick3 .7s cubic-bezier(.2,.9,.3,1.25) .59s both}
+  @keyframes stick1{from{opacity:0;transform:translateY(-70px) rotate(-14deg) scale(1.18)}60%{opacity:1}to{transform:rotate(-4deg)}}
+  @keyframes stick2{from{opacity:0;transform:translateY(-70px) rotate(13deg) scale(1.18)}60%{opacity:1}to{transform:rotate(3deg)}}
+  @keyframes stick3{from{opacity:0;transform:translateY(-70px) rotate(-11deg) scale(1.18)}60%{opacity:1}to{transform:rotate(-1.5deg)}}
+  .anim-entry .site-head .brand > span:last-child{animation:slideIn .5s cubic-bezier(.2,.8,.2,1) .55s both}
+
+  /* écran d'entrée */
+  .gating .gate,.gate.go{display:grid}
+  .gating .frame{visibility:hidden}
+  .gating .site-head .brand .tile{opacity:0}
+  .gate{position:fixed;inset:0;z-index:70;background:var(--paper);place-items:center;align-content:center;gap:22px;
+    padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+  .gate-btn{border:0;background:none;padding:0;cursor:pointer;color:var(--ink);perspective:600px;-webkit-tap-highlight-color:transparent}
+  .gate-btn .float{display:block;animation:float 2.6s ease-in-out infinite}
+  @keyframes float{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-10px) rotate(1.5deg)}}
+  .gate-btn .tile{width:min(46vw,230px);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+  .gate-btn:hover .tile{transform:scale(1.05) rotate(-3deg)}
+  .gate-btn:focus-visible{outline:3px solid var(--red);outline-offset:10px;border-radius:24px}
+  .gate-name{font-family:var(--f-display);font-weight:900;font-size:clamp(26px,5vw,40px);line-height:.92;letter-spacing:-.03em;text-align:center;margin:0}
+  .gate-cta{font:inherit;font-weight:600;font-size:16px;display:inline-flex;align-items:center;gap:10px;border:2.5px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:12px;padding:13px 22px;cursor:pointer;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+  .gate-cta:hover{transform:translateY(-2px)}
+  .gate-cta span{display:inline-block;transition:transform .2s}
+  .gate-cta:hover span{transform:translateX(4px)}
+  .gate-cta:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+  .gate.go{background:transparent;transition:background .5s ease .25s}
+  .gate.go .float{animation:none}
+  .gate.go .gate-cta,.gate.go .gate-name{opacity:0;transition:opacity .2s}
+
+  /* pendant la visite */
+  .press{animation:press .38s cubic-bezier(.2,.9,.3,1.4)}
+  @keyframes press{0%{transform:scale(1)}30%{transform:scale(.93)}70%{transform:scale(1.04)}100%{transform:scale(1)}}
+  .rv.pending{opacity:0;transform:translateY(28px)}
+  .rv.shown{transition:opacity .6s ease,transform .7s cubic-bezier(.2,.9,.3,1.15);transition-delay:var(--d,0s)}
+  .card.deal{animation:deal .55s cubic-bezier(.2,.9,.3,1.2) both;animation-delay:var(--d,0s)}
+  @keyframes deal{from{opacity:0;transform:translateY(30px) rotate(-3deg) scale(.96)}to{opacity:1;transform:none}}
+  .card:hover .thumb{transform:translateY(-6px) rotate(-1.2deg) scale(1.015)}
+  .card:nth-child(even):hover .thumb{transform:translateY(-6px) rotate(1.2deg) scale(1.015)}
+  .lb:not([hidden]){animation:fadeIn .25s both}
+  .lb:not([hidden]) .lb-box{animation:lbIn .42s cubic-bezier(.2,.9,.3,1.2) both}
+  @keyframes fadeIn{from{opacity:0}}
+  @keyframes lbIn{from{opacity:0;transform:translateY(24px) rotate(-1.5deg) scale(.97)}to{opacity:1;transform:none}}
+  .site-head .brand:hover .tile{animation:wave .6s ease}
+  @keyframes wave{25%{transform:rotate(-10deg)}50%{transform:rotate(8deg)}75%{transform:rotate(-4deg)}}
+  .pile img{translate:0 var(--py,0px)}
+}
+</style>
+<script>
+// écran d'entrée : une fois par visite, jamais via un lien direct, jamais si les animations sont désactivées
+(function(){var d=document.documentElement,seen=false;
+  try{seen=sessionStorage.getItem("aj-entered")==="1"}catch(e){}
+  if(!seen&&!location.hash&&!matchMedia("(prefers-reduced-motion:reduce)").matches)d.classList.add("gating")})();
+</script>
 </head>
 <body>
 
@@ -290,6 +355,7 @@ img{max-width:100%}
 <div class="frame" id="frame">
 
   <header class="site-head" id="head">
+    <div class="progress" id="progress" aria-hidden="true"></div>
     <div class="wrap">
       <a class="brand" href="#top" aria-label="Anthony Jacquinot, accueil"><span class="tile"><span class="mark"></span></span><span>anthony<br>jacquinot</span></a>
       <nav class="nav" aria-label="Sections">
@@ -424,6 +490,12 @@ img{max-width:100%}
   </section>
 
   <footer><div class="wrap"><a class="brand" href="#top" aria-label="Anthony Jacquinot, haut de page"><span class="tile"><span class="mark"></span></span><span>anthony<br>jacquinot</span></a><span>© 2026 · graphiste &amp; designer ui · cannes · <a href="mentions-legales.html">mentions légales</a></span><a href="#top">haut de page ↑</a></div></footer>
+</div>
+
+<div class="gate" id="gate">
+  <button class="gate-btn" id="gate-btn" type="button" aria-label="Entrer sur le portfolio d'Anthony Jacquinot"><span class="float"><span class="tile" id="gate-tile"><span class="mark"></span></span></span></button>
+  <p class="gate-name">anthony<br>jacquinot</p>
+  <button class="gate-cta" id="gate-cta" type="button">découvrir mes travaux <span aria-hidden="true">→</span></button>
 </div>
 
 <div class="lb" id="lb" hidden>
@@ -613,6 +685,67 @@ $("#form").onsubmit=e=>{e.preventDefault();
   location.href=`mailto:anthony.jacquinot1704@gmail.com?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(corps)}`};
 render();
 openFromHash();
+// ===== Animations =====
+(function(){
+  const root=document.documentElement,reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const h1=document.querySelector(".hero h1"),txt=h1.textContent;
+  // titre découpé en mots pour l'animation stickers (le texte reste identique pour Google et les lecteurs d'écran)
+  h1.setAttribute("aria-label",txt);
+  h1.innerHTML=txt.split(" ").map((w,i)=>`<span class="w" aria-hidden="true" style="animation-delay:${.08+i*.09}s">${w.replace("&","&amp;")}</span>`).join(" ");
+  function stickers(){root.classList.remove("anim-1");void root.offsetWidth;root.classList.add("anim-1")}
+
+  // --- écran d'entrée
+  const gate=document.getElementById("gate"),gbtn=document.getElementById("gate-btn"),gtile=document.getElementById("gate-tile");
+  const headTile=document.querySelector(".site-head .brand .tile");
+  let autoT;
+  function enter(){if(!root.classList.contains("gating")||gate.classList.contains("go"))return;clearTimeout(autoT);
+    try{sessionStorage.setItem("aj-entered","1")}catch(e){}
+    gate.classList.add("go");gbtn.blur();
+    // on fige le logo avant de mesurer, et on tient compte du zoom des grands écrans
+    gtile.style.transition="none";gtile.style.transform="none";void gtile.offsetWidth;
+    const from=gtile.getBoundingClientRect(),to=headTile.getBoundingClientRect(),z=from.width/gtile.offsetWidth||1;
+    const dx=(to.left+to.width/2-(from.left+from.width/2))/z,dy=(to.top+to.height/2-(from.top+from.height/2))/z,k=to.width/from.width;
+    root.classList.remove("gating");headTile.style.opacity="0";root.classList.add("anim-entry");stickers();
+    const a=gtile.animate([{transform:"scale(1)"},{transform:"scale(.86) rotate(4deg)",offset:.18},{transform:"scale(1.12) rotate(-3deg)",offset:.38},
+      {transform:`translate(${dx}px,${dy}px) scale(${k}) rotate(0deg)`}],{duration:900,easing:"cubic-bezier(.6,0,.25,1)",fill:"forwards"});
+    a.onfinish=()=>{gate.hidden=true;headTile.style.opacity="";prepReveal()}}
+  if(root.classList.contains("gating")){
+    gbtn.onclick=enter;document.getElementById("gate-cta").onclick=enter;
+    autoT=setTimeout(enter,8000);   // entre tout seul si personne ne clique
+    gbtn.addEventListener("pointermove",e=>{if(gate.classList.contains("go"))return;const r=gbtn.getBoundingClientRect();
+      const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;gtile.style.transform=`rotateY(${x*22}deg) rotateX(${-y*22}deg) scale(1.04)`});
+    gbtn.addEventListener("pointerleave",()=>{if(!gate.classList.contains("go"))gtile.style.transform=""});
+  }else{gate.hidden=true;if(!reduce&&!location.hash)stickers()}
+
+  if(reduce)return;
+  // --- appui sur tout ce qui est cliquable
+  document.addEventListener("pointerdown",e=>{const t=e.target.closest(".btn,.chip,.chip-arrow,.card,.theme-btn,.burger");if(!t)return;
+    t.classList.remove("press");void t.offsetWidth;t.classList.add("press")});
+  document.addEventListener("animationend",e=>{if(e.animationName==="press")e.target.classList.remove("press")});
+  // --- barre de progression + profondeur des miniatures de l'accueil
+  const prog=document.getElementById("progress"),pile=[...document.querySelectorAll(".pile img")];
+  function onScroll(){const max=document.documentElement.scrollHeight-innerHeight;prog.style.transform=`scaleX(${max>0?scrollY/max:0})`;
+    if(scrollY<innerHeight*1.2)pile.forEach((im,i)=>im.style.setProperty("--py",(scrollY*[-.08,-.16,-.05][i])+"px"))}
+  addEventListener("scroll",onScroll,{passive:true});onScroll();
+  // --- apparition au défilement : seuls les éléments encore sous l'écran attendent
+  let rio;
+  function prepReveal(){if(!("IntersectionObserver" in window))return;if(rio)rio.disconnect();
+    rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting||e.boundingClientRect.top<0){const el=e.target;
+      requestAnimationFrame(()=>{el.classList.add("shown");el.classList.remove("pending")});rio.unobserve(el)}}),{rootMargin:"0px 0px -10% 0px"});
+    [".work .label,.work .h2,.filters,.bar","#results .card","#parcours .label,#parcours .h2",".rows .row",
+     ".about .avatar,.about .about-head,.about .lead,.about .facts,.about .tags",".contact .label,.contact .h2,.contact .lead,.contact .mail,.contact .social,.contact form"]
+    .forEach(sel=>{let k=0;document.querySelectorAll(sel).forEach(el=>{if(!el.classList.contains("rv")&&el.getBoundingClientRect().top>innerHeight){
+      el.classList.add("rv","pending");el.style.setProperty("--d",(k++%5)*.07+"s");rio.observe(el)}})})}
+  if(!root.classList.contains("gating"))prepReveal();
+  window.__prepReveal=prepReveal;
+  // --- nouvelles cartes après un filtre (hors vue « Tout », qui a déjà sa chute façon Tetris)
+  new MutationObserver(()=>{
+    const cards=[...document.querySelectorAll("#results .card")];
+    if(document.querySelector("#results .grid.bento .card.drop"))return;
+    cards.forEach((c,i)=>{if(c.getBoundingClientRect().top<innerHeight){c.classList.add("deal");c.style.setProperty("--d",Math.min(i,8)*.06+"s")}});
+    prepReveal()}).observe(document.getElementById("results"),{childList:true});
+})();
+
 addEventListener("hashchange",openFromHash);
 </script>
 
