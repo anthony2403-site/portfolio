@@ -94,13 +94,22 @@ section{padding-block:clamp(56px,9cqi,112px)}
 .nav a{text-decoration:none;padding:8px 14px;border-radius:10px}
 .nav a:hover{background:var(--soft)}
 .burger{display:none;border:var(--stroke) solid var(--ink);background:none;border-radius:10px;width:44px;height:44px;cursor:pointer}
-.burger::before{content:"";display:block;width:18px;height:2.5px;margin:auto;background:var(--ink);box-shadow:0 -6px 0 var(--ink),0 6px 0 var(--ink)}
-.site-head .mnav{display:none;height:auto;border-top:var(--stroke) solid var(--ink);padding-block:6px 14px}
+.burger{position:relative}
+.burger i{position:absolute;left:50%;top:50%;width:18px;height:2.5px;margin:-1.25px 0 0 -9px;border-radius:2px;background:var(--ink)}
+.burger i:nth-child(1){transform:translateY(-6px)}
+.burger i:nth-child(3){transform:translateY(6px)}
+.site-head.open .burger i:nth-child(1){transform:rotate(45deg)}
+.site-head.open .burger i:nth-child(2){opacity:0;transform:scaleX(0)}
+.site-head.open .burger i:nth-child(3){transform:rotate(-45deg)}
+/* menu mobile : se déplie en hauteur (grille 0fr → 1fr), invisible et non focusable une fois fermé */
+.site-head .mnav{display:none;grid-template-rows:0fr;visibility:hidden;border-top:var(--stroke) solid transparent}
+.site-head .mnav-in{display:block;width:100%;height:auto;overflow:hidden;min-height:0;padding-block:0}
+.site-head.open .mnav{grid-template-rows:1fr;visibility:visible;border-top-color:var(--ink)}
+.site-head.open .mnav .mnav-in{padding-block:6px 14px}
 .mnav a{display:block;padding:14px 0;text-decoration:none;font-family:var(--f-display);font-weight:800;font-size:22px;text-transform:lowercase}
-.site-head.open .mnav{display:block}
 .mnav a:last-child{border-bottom:0}
 section{scroll-margin-top:72px} /* les ancres ne passent pas sous l'en-tête collant */
-@container site (min-width:701px){.site-head.open .mnav{display:none}}
+@container site (min-width:701px){.site-head .mnav{display:none!important}}
 
 /* ---------- hero (rouge) ---------- */
 .hero{background:var(--red);color:var(--on-red);border-bottom:var(--stroke) solid var(--ink);padding-block:clamp(48px,8cqi,96px)}
@@ -252,6 +261,7 @@ footer .brand .tile{width:40px}
 @container site (max-width:700px){
   .nav,.head-cta{display:none}
   .burger{display:block}
+  .site-head .mnav{display:grid}
   .hero .wrap,.about .wrap,.contact .wrap{grid-template-columns:1fr}
   .pile{max-width:420px}
   .hero .ctas .btn{flex:1}
@@ -342,6 +352,16 @@ img{max-width:100%}
   @keyframes fadeIn{from{opacity:0}}
   @keyframes lbIn{from{opacity:0;transform:translateY(24px) rotate(-1.5deg) scale(.97)}to{opacity:1;transform:none}}
   .site-head .brand:hover .tile{animation:wave .6s ease}
+  /* burger : les trois traits se croisent en X, le menu se déplie et les liens tombent un à un */
+  .burger i{transition:transform .35s cubic-bezier(.2,.9,.3,1.3),opacity .2s}
+  .site-head .mnav{transition:grid-template-rows .4s cubic-bezier(.2,.8,.2,1),visibility 0s linear .4s,border-top-color .2s}
+  .site-head.open .mnav{transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1),visibility 0s,border-top-color .2s}
+  .site-head .mnav-in{transition:padding-block .4s cubic-bezier(.2,.8,.2,1)}
+  .site-head.open .mnav a{animation:menuIn .5s cubic-bezier(.2,.9,.3,1.3) both}
+  .site-head.open .mnav a:nth-child(1){animation-delay:.06s}.site-head.open .mnav a:nth-child(2){animation-delay:.11s}
+  .site-head.open .mnav a:nth-child(3){animation-delay:.16s}.site-head.open .mnav a:nth-child(4){animation-delay:.21s}
+  .site-head.open .mnav a:nth-child(5){animation-delay:.26s}
+  @keyframes menuIn{from{opacity:0;transform:translateY(-14px) rotate(-3deg)}to{opacity:1;transform:none}}
   @keyframes wave{25%{transform:rotate(-10deg)}50%{transform:rotate(8deg)}75%{transform:rotate(-4deg)}}
   .pile img{translate:0 var(--py,0px)}
 }
@@ -374,12 +394,12 @@ img{max-width:100%}
         </button>
         <a class="btn sm head-cta cv-btn" href="assets/cv-anthony-jacquinot.pdf" download="CV-Anthony-Jacquinot.pdf">mon cv ↓</a>
         <a class="btn fill sm head-cta" href="#contact">me contacter</a>
-        <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"></button>
+        <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><i></i><i></i><i></i></button>
       </div>
     </div>
-    <div class="mnav wrap" id="mnav">
+    <div class="mnav" id="mnav"><div class="mnav-in wrap">
       <a href="#creations">créations</a><a href="#parcours">parcours</a><a href="#apropos">à propos</a><a href="#contact">contact</a><a href="assets/cv-anthony-jacquinot.pdf" download="CV-Anthony-Jacquinot.pdf">mon cv ↓</a>
-    </div>
+    </div></div>
   </header>
 
   <section class="hero" id="top">
