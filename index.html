@@ -346,7 +346,9 @@ img{max-width:100%}
 // écran d'entrée : une fois par visite, jamais via un lien direct, jamais si les animations sont désactivées
 (function(){var d=document.documentElement,seen=false;
   try{seen=sessionStorage.getItem("aj-entered")==="1"}catch(e){}
-  if(!seen&&!location.hash&&!matchMedia("(prefers-reduced-motion:reduce)").matches)d.classList.add("gating")})();
+  // anthonyjacquinot.fr/#intro force l'écran d'entrée (pratique pour le revoir)
+  var force=location.hash==="#intro";if(force)history.replaceState(null,"",location.pathname+location.search);
+  if((force||(!seen&&!location.hash))&&!matchMedia("(prefers-reduced-motion:reduce)").matches)d.classList.add("gating")})();
 </script>
 </head>
 <body>
