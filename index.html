@@ -124,6 +124,9 @@ section{scroll-margin-top:72px} /* les ancres ne passent pas sous l'en-tête col
 /* accueil : planche de miniatures en éventail ; la carte de devant change toutes les quelques secondes */
 .pile{position:relative;aspect-ratio:1/0.9;min-width:0}
 .pc{position:absolute;width:64%;aspect-ratio:16/9;transition:top .7s cubic-bezier(.5,0,.2,1),left .7s cubic-bezier(.5,0,.2,1),width .7s cubic-bezier(.5,0,.2,1),transform .7s cubic-bezier(.5,0,.2,1)}
+.pc{cursor:pointer}
+.pile .pc:hover,.pile .pc:focus-visible{z-index:20;transform:rotate(0deg) scale(1.07);transition-duration:.25s}
+.pc:focus-visible{outline:3px solid #121212;outline-offset:4px;border-radius:18px}
 .pc img{display:block;width:100%;height:100%;object-fit:cover;border:3px solid var(--on-red);border-radius:16px;background:var(--on-red);box-shadow:0 10px 0 -2px rgb(0 0 0 / .18)}
 .pc[data-p="1"]{top:0;left:0;transform:rotate(-7deg);z-index:1}
 .pc[data-p="2"]{top:3%;left:38%;transform:rotate(6deg);z-index:2}
@@ -131,8 +134,6 @@ section{scroll-margin-top:72px} /* les ancres ne passent pas sous l'en-tête col
 .pc[data-p="4"]{top:38%;left:40%;transform:rotate(-5deg);z-index:4}
 .pc[data-p="5"]{top:56%;left:14%;width:70%;transform:rotate(-1.5deg);z-index:5}
 .stk{position:absolute;z-index:6;text-decoration:none;font-family:var(--f-display);font-weight:900;color:#121212;text-transform:lowercase;letter-spacing:-.02em}
-.stk-new{transition:opacity .35s,scale .35s;top:50%;left:66%;background:#f7f7f4;border:2.5px solid #121212;border-radius:999px;padding:7px 14px;font-size:15px;transform:rotate(8deg)}
-.pile.off-new .stk-new{opacity:0;scale:.6;pointer-events:none}
 .stk-count{top:1%;left:76%;width:92px;aspect-ratio:1;border-radius:50%;background:#121212;color:#f7f7f4;display:grid;place-content:center;text-align:center;font-size:13px;line-height:1;transform:rotate(-10deg)}
 .stk-count b{display:block;font-size:34px;color:var(--red)}
 
@@ -340,7 +341,7 @@ img{max-width:100%}
   .anim-1 .pc:nth-child(4) img{animation-delay:.56s}.anim-1 .pc:nth-child(5) img{animation-delay:.68s}
   @keyframes stick{from{opacity:0;transform:translateY(-70px) rotate(-9deg) scale(1.18)}60%{opacity:1}to{transform:none}}
   .anim-1 .stk{animation:pop .5s cubic-bezier(.2,.9,.3,1.5) backwards}
-  .anim-1 .stk-new{animation-delay:1s}.anim-1 .stk-count{animation-delay:1.12s}
+  .anim-1 .stk-count{animation-delay:1s}
   @keyframes pop{from{opacity:0;scale:.4}to{opacity:1;scale:1}}
   .stk:hover{scale:1.08;transition:scale .2s}
   .anim-entry .site-head .brand > span:last-child{animation:slideIn .5s cubic-bezier(.2,.8,.2,1) .55s both}
@@ -439,14 +440,13 @@ img{max-width:100%}
         <p class="lead">Identité visuelle, infographies, réseaux sociaux et miniatures YouTube. Des visuels clairs et percutants, pensés pour leur public.</p>
         <div class="ctas"><a class="btn fill" href="#creations">voir mes créations</a><a class="btn" href="#contact">me contacter</a></div>
       </div>
-      <div class="pile" aria-hidden="true">
-        <span class="pc" data-p="1"><img src="assets/thumbs/pickle-vashtorr.webp" alt=""></span>
-        <span class="pc" data-p="2"><img src="assets/thumbs/zangief-a.webp" alt=""></span>
-        <span class="pc" data-p="3"><img src="assets/thumbs/jett-heart-of-gaia.webp" alt=""></span>
-        <span class="pc" data-p="4"><img src="assets/thumbs/pickle-alpharius-omegon-v2.webp" alt=""></span>
-        <span class="pc" data-p="5" data-new><img src="assets/thumbs/pickle-ferrus-a.webp" alt=""></span>
-        <a class="stk stk-new" href="#ferrus-manus" tabindex="-1">nouveau ✦</a>
-        <a class="stk stk-count" href="#creations" tabindex="-1"><b id="nb-proj">10</b>projets ↓</a>
+      <div class="pile" id="pile">
+        <a class="pc" data-p="1" href="#vashtorr"><img src="assets/thumbs/pickle-vashtorr.webp" alt="La vraie force de Vashtorr l'Arkifane"></a>
+        <a class="pc" data-p="2" href="#zangief"><img src="assets/thumbs/zangief-a.webp" alt="Zangief, le cyclone rouge"></a>
+        <a class="pc" data-p="3" href="#exodia"><img src="assets/thumbs/jett-heart-of-gaia.webp" alt="Il est de retour en 2026 ! Deck Exodia instoppable"></a>
+        <a class="pc" data-p="4" href="#alpharius-omegon"><img src="assets/thumbs/pickle-alpharius-omegon-v2.webp" alt="La vraie force d'Alpharius &amp; Omegon"></a>
+        <a class="pc" data-p="5" href="#ferrus-manus"><img src="assets/thumbs/pickle-ferrus-a.webp" alt="La vraie force de Ferrus Manus"></a>
+        <a class="stk stk-count" href="#creations"><b id="nb-proj">10</b>projets ↓</a>
       </div>
     </div>
   </section>
@@ -808,7 +808,7 @@ openFromHash();
 
   if(reduce)return;
   // --- appui sur tout ce qui est cliquable
-  document.addEventListener("pointerdown",e=>{const t=e.target.closest(".btn,.chip,.chip-arrow,.card,.theme-btn,.burger");if(!t)return;
+  document.addEventListener("pointerdown",e=>{const t=e.target.closest(".btn,.chip,.chip-arrow,.card,.theme-btn,.burger,.pc");if(!t)return;
     t.classList.remove("press");void t.offsetWidth;t.classList.add("press")});
   document.addEventListener("animationend",e=>{if(e.animationName==="press")e.target.classList.remove("press")});
   // --- barre de progression + profondeur des miniatures de l'accueil
@@ -817,12 +817,12 @@ openFromHash();
     if(scrollY<innerHeight*1.2)pile.forEach((im,i)=>im.style.setProperty("--py",(scrollY*[-.06,-.12,-.04,-.1,-.03][i])+"px"))}
   addEventListener("scroll",onScroll,{passive:true});onScroll();
   // la carte de devant passe derrière toutes les 4 s, quand l'accueil est visible
-  const pcs=[...document.querySelectorAll(".pile .pc")];let heroSeen=true;
+  const pcs=[...document.querySelectorAll(".pile .pc")];let heroSeen=true,pileHover=false;
+  const pileEl=document.getElementById("pile");pileEl.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")pileHover=true});pileEl.addEventListener("pointerleave",()=>pileHover=false);
   if("IntersectionObserver" in window)new IntersectionObserver(e=>heroSeen=e[0].isIntersecting).observe(document.querySelector(".pile"));
   setInterval(()=>{if(!heroSeen||document.hidden||root.classList.contains("gating"))return;
-    pcs.forEach(pc=>{const n=+pc.dataset.p;pc.dataset.p=n===5?1:n+1});
-    // « nouveau » ne s'affiche que quand la nouveauté est devant
-    document.querySelector(".pile").classList.toggle("off-new",document.querySelector(".pile .pc[data-new]").dataset.p!=="5")},4000);
+    if(pileHover)return;
+    pcs.forEach(pc=>{const n=+pc.dataset.p;pc.dataset.p=n===5?1:n+1})},4000);
   // --- apparition au défilement : seuls les éléments encore sous l'écran attendent
   let rio;
   // un seul observateur, jamais réinitialisé : un élément en attente reste toujours surveillé
