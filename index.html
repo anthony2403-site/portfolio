@@ -149,7 +149,18 @@ section{scroll-margin-top:72px} /* les ancres ne passent pas sous l'en-tête col
 .work .seg{border-color:var(--night-line)}
 .work .seg button{color:var(--night-muted)}
 .work .seg button[aria-pressed="true"]{background:var(--night-ink);color:var(--night)}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 22px;margin-top:24px;align-items:start}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 22px;margin-top:24px;align-items:start;grid-auto-flow:row dense}
+/* deux propositions de miniature : la carte prend deux colonnes et montre les deux versions */
+.card.duo-card{grid-column:span 2}
+.thumb.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;aspect-ratio:auto;background:none;border:0;border-radius:0;padding:0}
+.thumb.duo figure{margin:0;position:relative}
+.thumb.duo img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;border:2px solid var(--night-line);background:#222;transition:transform .2s ease,border-color .2s ease}
+.thumb.duo figcaption{position:absolute;left:10px;bottom:10px;font-family:var(--f-mono);font-size:11px;font-weight:500;background:var(--red);color:#121212;border:1.5px solid #121212;border-radius:6px;padding:2px 8px}
+.card:hover .thumb.duo{transform:none}
+.card:hover .thumb.duo figure:nth-child(1) img{transform:translateY(-4px) rotate(-.8deg);border-color:var(--red)}
+.card:hover .thumb.duo figure:nth-child(2) img{transform:translateY(-4px) rotate(.8deg);border-color:var(--red)}
+.lb .thumb.duo{gap:14px}
+.lb .thumb.duo img{border-color:var(--ink)}
 .grid.bento{grid-auto-flow:row dense;grid-auto-rows:8px;row-gap:0}
 .grid.bento .card{margin-bottom:28px}
 .grid.bento .card.feat{grid-column:span 2}
@@ -282,6 +293,8 @@ footer .brand .tile{width:40px}
   .facts{grid-template-columns:1fr}
 }
 @container site (max-width:480px){
+  .card.duo-card{grid-column:auto}
+  .thumb.duo{grid-template-columns:1fr}
   .grid.bento .card.feat{grid-column:auto}
   .grid{grid-template-columns:1fr}
   .stat{padding:12px}
@@ -571,6 +584,12 @@ const PICKLE="Miniature réalisée pour une vidéo de la chaîne Warhammer 40k P
 // compétences et logiciels mis en avant dans la visionneuse
 const MINI={skills:["Composition & mise en scène","Détourage & photomontage","Typographie d'impact","Colorimétrie & retouche","Lisibilité en petit format"],tools:["Photoshop"]};
 const ITEMS=[
+  {t:"La vraie force de Ferrus Manus",job:"yt",fmt:"mini",client:"Pickle W40",s:"ferrus-manus",...MINI,soon:true,
+    imgs:["assets/pickle-ferrus-a.webp","assets/pickle-ferrus-b.webp"],
+    desc:"Deux propositions de miniature pour une vidéo à paraître sur la chaîne Warhammer 40k Pickle W40. La version finale n'est pas encore choisie.",links:[["chaîne Pickle W40",CH.pickle]]},
+  {t:"Zangief, le cyclone rouge",job:"yt",fmt:"mini",client:"Pickle W40",s:"zangief",...MINI,soon:true,
+    imgs:["assets/zangief-a.webp","assets/zangief-b.webp"],
+    desc:"Deux propositions de miniature pour une vidéo Street Fighter à paraître. La version finale n'est pas encore choisie.",links:[["chaîne Pickle W40",CH.pickle]]},
   {t:"La vraie force d'Alpharius & Omegon",job:"yt",fmt:"mini",client:"Pickle W40",s:"alpharius-omegon",...MINI,img:"assets/pickle-alpharius-omegon-v2.webp",desc:PICKLE,links:[["voir la vidéo","https://www.youtube.com/watch?v=vvlenP4FqDY"],["chaîne Pickle W40",CH.pickle]]},
   {t:"La vraie force de Vashtorr l'Arkifane",job:"yt",fmt:"mini",client:"Pickle W40",s:"vashtorr",...MINI,img:"assets/pickle-vashtorr.webp",desc:PICKLE,
     links:[["voir la vidéo","https://www.youtube.com/watch?v=8YjCxzUaml4"],["chaîne Pickle W40",CH.pickle]]},
@@ -611,6 +630,7 @@ function chips(el,list,key){
 }
 const TH=p=>p.replace("assets/","assets/thumbs/");
 function visual(i,inLb){
+  if(i.imgs)return `<div class="thumb duo">${i.imgs.map((u,n)=>`<figure><img src="${inLb?u:TH(u)}" alt="${i.t} · version ${"AB"[n]}" loading="lazy"><figcaption>version ${"AB"[n]}</figcaption></figure>`).join("")}</div>`;
   const src=i.img&&(inLb?i.img:TH(i.img));
   if(i.video&&i.img){const inner=`<img class="bg" src="${TH(i.img)}" alt="" loading="lazy"><img class="fg" src="${src}" alt="${i.t}" loading="lazy"><i></i><span>youtube · clip</span>`;
     return inLb?`<a class="thumb vidcover" href="${i.video}" target="_blank" rel="noopener" aria-label="Regarder le clip sur YouTube">${inner}</a>`:`<div class="thumb vidcover">${inner}</div>`}
@@ -619,7 +639,7 @@ function visual(i,inLb){
   if(i.img) return `<img class="thumb${i.tall?" tall":""}" src="${src}" alt="${i.t}" loading="lazy">`;
   if(i.video) return `<div class="thumb vid"><i></i><span>youtube · clip</span></div>`;
   return `<div class="thumb todo"><span>${fmtOf(i.fmt).name.toLowerCase()} · à venir</span></div>`}
-function card(i,k){return `<button class="card${bentoOn&&k===0&&i.img?" feat":""}" data-id="${i.id}">${visual(i)}<h3>${i.t}</h3><div class="meta">${i.client} · ${fmtOf(i.fmt).name.toLowerCase()}${i.soon?' · <b style="color:var(--red);font-weight:500">à paraître</b>':''}</div></button>`}
+function card(i,k){return `<button class="card${bentoOn&&k===0&&i.img?" feat":""}${i.imgs?" duo-card":""}" data-id="${i.id}">${visual(i)}<h3>${i.t}</h3><div class="meta">${i.client} · ${fmtOf(i.fmt).name.toLowerCase()}${i.soon?' · <b style="color:var(--red);font-weight:500">à paraître</b>':''}</div></button>`}
 let current=[];
 let bentoOn=false,dropNext=false;
 // hauteur de chaque carte en « lignes » de 8 px : la grille peut alors combler les trous (grid-auto-flow: dense)
