@@ -121,11 +121,20 @@ section{scroll-margin-top:72px} /* les ancres ne passent pas sous l'en-tête col
 .hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .hero .btn.fill{background:var(--on-red);color:var(--red);border-color:var(--on-red)}
 .hero .btn{color:var(--on-red)}
-.pile{position:relative;aspect-ratio:1/0.82;min-width:0}
-.pile img{position:absolute;width:78%;aspect-ratio:16/9;object-fit:cover;border:3px solid var(--on-red);border-radius:16px;background:var(--on-red)}
-.pile img:nth-child(1){top:0;left:0;transform:rotate(-4deg)}
-.pile img:nth-child(2){top:28%;right:0;transform:rotate(3deg)}
-.pile img:nth-child(3){bottom:0;left:8%;transform:rotate(-1.5deg)}
+/* accueil : planche de miniatures en éventail ; la carte de devant change toutes les quelques secondes */
+.pile{position:relative;aspect-ratio:1/0.9;min-width:0}
+.pc{position:absolute;width:64%;aspect-ratio:16/9;transition:top .7s cubic-bezier(.5,0,.2,1),left .7s cubic-bezier(.5,0,.2,1),width .7s cubic-bezier(.5,0,.2,1),transform .7s cubic-bezier(.5,0,.2,1)}
+.pc img{display:block;width:100%;height:100%;object-fit:cover;border:3px solid var(--on-red);border-radius:16px;background:var(--on-red);box-shadow:0 10px 0 -2px rgb(0 0 0 / .18)}
+.pc[data-p="1"]{top:0;left:0;transform:rotate(-7deg);z-index:1}
+.pc[data-p="2"]{top:3%;left:38%;transform:rotate(6deg);z-index:2}
+.pc[data-p="3"]{top:33%;left:-2%;transform:rotate(4deg);z-index:3}
+.pc[data-p="4"]{top:38%;left:40%;transform:rotate(-5deg);z-index:4}
+.pc[data-p="5"]{top:56%;left:14%;width:70%;transform:rotate(-1.5deg);z-index:5}
+.stk{position:absolute;z-index:6;text-decoration:none;font-family:var(--f-display);font-weight:900;color:#121212;text-transform:lowercase;letter-spacing:-.02em}
+.stk-new{transition:opacity .35s,scale .35s;top:50%;left:66%;background:#f7f7f4;border:2.5px solid #121212;border-radius:999px;padding:7px 14px;font-size:15px;transform:rotate(8deg)}
+.pile.off-new .stk-new{opacity:0;scale:.6;pointer-events:none}
+.stk-count{top:1%;left:76%;width:92px;aspect-ratio:1;border-radius:50%;background:#121212;color:#f7f7f4;display:grid;place-content:center;text-align:center;font-size:13px;line-height:1;transform:rotate(-10deg)}
+.stk-count b{display:block;font-size:34px;color:var(--red)}
 
 /* ---------- créations (nuit) ---------- */
 .work{background:var(--night);color:var(--night-ink)}
@@ -326,12 +335,14 @@ img{max-width:100%}
   .anim-1 .hero .sticker,.anim-1 .hero .lead,.anim-1 .hero .ctas{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
   .anim-1 .hero .sticker{animation-delay:.05s}.anim-1 .hero .lead{animation-delay:.45s}.anim-1 .hero .ctas{animation-delay:.55s}
   .anim-1 .hero h1 .w{display:inline-block;animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
-  .anim-1 .pile img:nth-child(1){animation:stick1 .7s cubic-bezier(.2,.9,.3,1.25) .25s both}
-  .anim-1 .pile img:nth-child(2){animation:stick2 .7s cubic-bezier(.2,.9,.3,1.25) .42s both}
-  .anim-1 .pile img:nth-child(3){animation:stick3 .7s cubic-bezier(.2,.9,.3,1.25) .59s both}
-  @keyframes stick1{from{opacity:0;transform:translateY(-70px) rotate(-14deg) scale(1.18)}60%{opacity:1}to{transform:rotate(-4deg)}}
-  @keyframes stick2{from{opacity:0;transform:translateY(-70px) rotate(13deg) scale(1.18)}60%{opacity:1}to{transform:rotate(3deg)}}
-  @keyframes stick3{from{opacity:0;transform:translateY(-70px) rotate(-11deg) scale(1.18)}60%{opacity:1}to{transform:rotate(-1.5deg)}}
+  .anim-1 .pc img{animation:stick .7s cubic-bezier(.2,.9,.3,1.25) both}
+  .anim-1 .pc:nth-child(1) img{animation-delay:.2s}.anim-1 .pc:nth-child(2) img{animation-delay:.32s}.anim-1 .pc:nth-child(3) img{animation-delay:.44s}
+  .anim-1 .pc:nth-child(4) img{animation-delay:.56s}.anim-1 .pc:nth-child(5) img{animation-delay:.68s}
+  @keyframes stick{from{opacity:0;transform:translateY(-70px) rotate(-9deg) scale(1.18)}60%{opacity:1}to{transform:none}}
+  .anim-1 .stk{animation:pop .5s cubic-bezier(.2,.9,.3,1.5) both}
+  .anim-1 .stk-new{animation-delay:1s}.anim-1 .stk-count{animation-delay:1.12s}
+  @keyframes pop{from{opacity:0;scale:.4}to{opacity:1;scale:1}}
+  .stk:hover{scale:1.08;transition:scale .2s}
   .anim-entry .site-head .brand > span:last-child{animation:slideIn .5s cubic-bezier(.2,.8,.2,1) .55s both}
 
   /* écran d'entrée */
@@ -381,7 +392,7 @@ img{max-width:100%}
   .site-head.open .mnav a:nth-child(5){animation-delay:.26s}
   @keyframes menuIn{from{opacity:0;transform:translateY(-14px) rotate(-3deg)}to{opacity:1;transform:none}}
   @keyframes wave{25%{transform:rotate(-10deg)}50%{transform:rotate(8deg)}75%{transform:rotate(-4deg)}}
-  .pile img{translate:0 var(--py,0px)}
+  .pile .pc img{translate:0 var(--py,0px)}
 }
 </style>
 <script>
@@ -429,9 +440,13 @@ img{max-width:100%}
         <div class="ctas"><a class="btn fill" href="#creations">voir mes créations</a><a class="btn" href="#contact">me contacter</a></div>
       </div>
       <div class="pile" aria-hidden="true">
-        <img src="assets/thumbs/pickle-vashtorr.webp" alt="">
-        <img src="assets/thumbs/jett-heart-of-gaia.webp" alt="">
-        <img src="assets/thumbs/pickle-guilliman.webp" alt="">
+        <span class="pc" data-p="1"><img src="assets/thumbs/pickle-vashtorr.webp" alt=""></span>
+        <span class="pc" data-p="2"><img src="assets/thumbs/zangief-a.webp" alt=""></span>
+        <span class="pc" data-p="3"><img src="assets/thumbs/jett-heart-of-gaia.webp" alt=""></span>
+        <span class="pc" data-p="4"><img src="assets/thumbs/pickle-alpharius-omegon-v2.webp" alt=""></span>
+        <span class="pc" data-p="5" data-new><img src="assets/thumbs/pickle-ferrus-a.webp" alt=""></span>
+        <a class="stk stk-new" href="#ferrus-manus" tabindex="-1">nouveau ✦</a>
+        <a class="stk stk-count" href="#creations" tabindex="-1"><b id="nb-proj">10</b>projets ↓</a>
       </div>
     </div>
   </section>
@@ -753,6 +768,7 @@ $("#form").onsubmit=async e=>{e.preventDefault();
     out.textContent="L'envoi n'a pas fonctionné. Réessayez dans un instant, ou écrivez-moi directement à l'adresse ci-contre.";out.classList.add("err");
   }finally{out.hidden=false;btn.disabled=false;btn.textContent="envoyer"}};
 render();
+$("#nb-proj").textContent=ITEMS.filter(i=>i.img||i.imgs).length;   // projets avec un visuel
 openFromHash();
 // ===== Animations =====
 (function(){
@@ -796,10 +812,17 @@ openFromHash();
     t.classList.remove("press");void t.offsetWidth;t.classList.add("press")});
   document.addEventListener("animationend",e=>{if(e.animationName==="press")e.target.classList.remove("press")});
   // --- barre de progression + profondeur des miniatures de l'accueil
-  const prog=document.getElementById("progress"),pile=[...document.querySelectorAll(".pile img")];
+  const prog=document.getElementById("progress"),pile=[...document.querySelectorAll(".pile .pc img")];
   function onScroll(){const max=document.documentElement.scrollHeight-innerHeight;prog.style.transform=`scaleX(${max>0?scrollY/max:0})`;
-    if(scrollY<innerHeight*1.2)pile.forEach((im,i)=>im.style.setProperty("--py",(scrollY*[-.08,-.16,-.05][i])+"px"))}
+    if(scrollY<innerHeight*1.2)pile.forEach((im,i)=>im.style.setProperty("--py",(scrollY*[-.06,-.12,-.04,-.1,-.03][i])+"px"))}
   addEventListener("scroll",onScroll,{passive:true});onScroll();
+  // la carte de devant passe derrière toutes les 4 s, quand l'accueil est visible
+  const pcs=[...document.querySelectorAll(".pile .pc")];let heroSeen=true;
+  if("IntersectionObserver" in window)new IntersectionObserver(e=>heroSeen=e[0].isIntersecting).observe(document.querySelector(".pile"));
+  setInterval(()=>{if(!heroSeen||document.hidden||root.classList.contains("gating"))return;
+    pcs.forEach(pc=>{const n=+pc.dataset.p;pc.dataset.p=n===5?1:n+1});
+    // « nouveau » ne s'affiche que quand la nouveauté est devant
+    document.querySelector(".pile").classList.toggle("off-new",document.querySelector(".pile .pc[data-new]").dataset.p!=="5")},4000);
   // --- apparition au défilement : seuls les éléments encore sous l'écran attendent
   let rio;
   // un seul observateur, jamais réinitialisé : un élément en attente reste toujours surveillé
