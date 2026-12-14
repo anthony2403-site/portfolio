@@ -11,7 +11,7 @@
 <meta property="og:url" content="https://anthonyjacquinot.fr/">
 <link rel="canonical" href="https://anthonyjacquinot.fr/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" href="/assets/favicon.png?v=3">
+<link rel="icon" type="image/png" href="/assets/favicon.png?v=4">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Anthony Jacquinot","jobTitle":"Graphiste & designer UI",
@@ -29,7 +29,7 @@
 /* Layout : one page en bandes (rouge / papier / nuit), trait noir épais repris du logo ; responsive via container queries sur le cadre d'aperçu. */
 :root{
   --paper:#f7f7f4; --ink:#121212; --muted:#5c5c58; --soft:#e8e7e2;
-  --red:#ff4433; --on-red:#121212;
+  --red:#3355ff; --on-red:#ffffff;
   --night:#151515; --night-ink:#f3f2ee; --night-muted:#9b9a95; --night-line:#3a3a38;
   --f-display:"Archivo", "Arial Black", system-ui, sans-serif;
   --f-body:"Instrument Sans", system-ui, sans-serif;
@@ -128,7 +128,7 @@ section{scroll-margin-top:72px} /* les ancres ne passent pas sous l'en-tête col
 .pc{cursor:pointer}
 .pile .pc:hover,.pile .pc:focus-visible{z-index:20;transform:rotate(0deg) scale(1.07);transition-duration:.25s}
 .pc:focus-visible{outline:3px solid #121212;outline-offset:4px;border-radius:18px}
-.pc img{display:block;width:100%;height:100%;object-fit:cover;border:3px solid var(--on-red);border-radius:16px;background:var(--on-red);box-shadow:0 10px 0 -2px rgb(0 0 0 / .18)}
+.pc img{display:block;width:100%;height:100%;object-fit:cover;border:3px solid #121212;border-radius:16px;background:#121212;box-shadow:0 10px 0 -2px rgb(0 0 0 / .18)}
 .pc[data-p="1"]{top:0;left:0;transform:rotate(-7deg);z-index:1}
 .pc[data-p="2"]{top:3%;left:38%;transform:rotate(6deg);z-index:2}
 .pc[data-p="3"]{top:33%;left:-2%;transform:rotate(4deg);z-index:3}
@@ -166,7 +166,7 @@ section{scroll-margin-top:72px} /* les ancres ne passent pas sous l'en-tête col
 .thumb.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;aspect-ratio:auto;background:none;border:0;border-radius:0;padding:0}
 .thumb.duo figure{margin:0;position:relative}
 .thumb.duo img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;border:2px solid var(--night-line);background:#222;transition:transform .2s ease,border-color .2s ease}
-.thumb.duo figcaption{position:absolute;left:10px;bottom:10px;font-family:var(--f-mono);font-size:11px;font-weight:500;background:var(--red);color:#121212;border:1.5px solid #121212;border-radius:6px;padding:2px 8px}
+.thumb.duo figcaption{position:absolute;left:10px;bottom:10px;font-family:var(--f-mono);font-size:11px;font-weight:500;background:var(--red);color:#fff;border:1.5px solid #121212;border-radius:6px;padding:2px 8px}
 .card:hover .thumb.duo{transform:none}
 .card:hover .thumb.duo figure:nth-child(1) img{transform:translateY(-4px) rotate(-.8deg);border-color:var(--red)}
 .card:hover .thumb.duo figure:nth-child(2) img{transform:translateY(-4px) rotate(.8deg);border-color:var(--red)}
@@ -233,7 +233,7 @@ section{scroll-margin-top:72px} /* les ancres ne passent pas sous l'en-tête col
 .mail code{font-family:var(--f-display);font-weight:800;font-size:clamp(18px,2.4cqi,26px);overflow-wrap:anywhere;user-select:all}
 .contact .mail .btn,.contact .social .btn{color:var(--on-red)}
 .social{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-form{background:var(--paper);color:var(--ink);border:var(--stroke) solid var(--on-red);border-radius:20px;padding:clamp(18px,3cqi,28px);display:grid;gap:14px}
+form{background:var(--paper);color:var(--ink);border:var(--stroke) solid #121212;border-radius:20px;padding:clamp(18px,3cqi,28px);display:grid;gap:14px}
 label{display:grid;gap:6px;font-size:14px;font-weight:600}
 input,select,textarea{font:inherit;font-weight:400;border:2px solid var(--ink);border-radius:10px;padding:11px 12px;background:var(--paper);color:var(--ink);width:100%}
 textarea{min-height:120px;resize:vertical}
@@ -257,7 +257,7 @@ footer .brand .tile{width:40px}
 .vidcover .bg{object-fit:cover;filter:blur(16px) brightness(.55);transform:scale(1.25)}
 .vidcover .fg{object-fit:contain}
 .vidcover i{position:relative;z-index:1;width:64px;height:64px;border-radius:50%;background:var(--red);display:grid;place-items:center;border:2.5px solid #121212}
-.vidcover i::after{content:"";border-left:18px solid #121212;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+.vidcover i::after{content:"";border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
 .vidcover span{position:absolute;z-index:1;bottom:10px;left:12px;font-family:var(--f-mono);font-size:11px;color:#f3f2ee;background:rgb(0 0 0 / .55);padding:2px 8px;border-radius:6px}
 .lb .thumb.tall{aspect-ratio:9/16;width:auto;max-width:100%;max-height:72vh;margin-inline:auto}
 
@@ -274,7 +274,7 @@ footer .brand .tile{width:40px}
 .lb-k{display:block;font-family:var(--f-mono);font-size:12px;color:var(--muted);margin-bottom:6px}
 .lb-chips{display:flex;flex-wrap:wrap;gap:6px}
 .lb-chips span{border:1.5px solid var(--ink);border-radius:8px;padding:3px 10px;font-size:14px;font-weight:500}
-.lb-chips.tools span{background:var(--red);color:#121212;border-color:#121212}
+.lb-chips.tools span{background:var(--red);color:#fff;border-color:#121212}
 .lb-links,.lb-nav{display:flex;gap:10px;flex-wrap:wrap}
 .lb-nav{justify-content:space-between}
 
@@ -446,13 +446,13 @@ img{max-width:100%}
           <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
           <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
         </button>
-        <a class="btn sm head-cta cv-btn" href="assets/cv-anthony-jacquinot.pdf?v=25" data-cv>mon cv ↓</a>
+        <a class="btn sm head-cta cv-btn" href="assets/cv-anthony-jacquinot.pdf?v=26" data-cv>mon cv ↓</a>
         <a class="btn fill sm head-cta" href="#contact">me contacter</a>
         <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><i></i><i></i><i></i></button>
       </div>
     </div>
     <div class="mnav" id="mnav"><div class="mnav-in wrap">
-      <a href="#creations">créations</a><a href="#parcours">parcours</a><a href="#apropos">à propos</a><a href="#contact">contact</a><a href="assets/cv-anthony-jacquinot.pdf?v=25" data-cv>mon cv ↓</a>
+      <a href="#creations">créations</a><a href="#parcours">parcours</a><a href="#apropos">à propos</a><a href="#contact">contact</a><a href="assets/cv-anthony-jacquinot.pdf?v=26" data-cv>mon cv ↓</a>
     </div></div>
   </header>
 
@@ -553,7 +553,7 @@ img{max-width:100%}
         <p class="lead">Basé à Cannes (06). Ouvert aux postes de graphiste sur la Côte d'Azur et aux missions freelance.</p>
         <div class="mail"><code id="email">anthony.jacquinot1704@gmail.com</code><button class="btn sm" id="copy">copier</button></div>
         <div class="social">
-          <a class="btn sm" href="assets/cv-anthony-jacquinot.pdf?v=25" data-cv>télécharger mon cv ↓</a>
+          <a class="btn sm" href="assets/cv-anthony-jacquinot.pdf?v=26" data-cv>télécharger mon cv ↓</a>
           <a class="btn sm" href="https://fr.linkedin.com/in/anthony-jacquinot-423918193" target="_blank" rel="noopener">linkedin ↗</a>
           <a class="btn sm" href="https://www.instagram.com/anthony.jqt/" target="_blank" rel="noopener">instagram ↗</a>
         </div>
@@ -587,9 +587,9 @@ img{max-width:100%}
     <div class="cvm-top"><div><span class="label">mon cv</span><h3 id="cvm-title">quel format ?</h3></div><button class="btn sm" id="cvm-close" type="button">fermer</button></div>
     <div class="cvm-grid">
       <div class="cvm-card">
-        <a class="cvm-prev" href="assets/cv-anthony-jacquinot.pdf?v=25" target="_blank" rel="noopener"><img src="assets/cv-apercu.webp?v=1" alt="Aperçu du CV graphique" loading="lazy"></a>
+        <a class="cvm-prev" href="assets/cv-anthony-jacquinot.pdf?v=26" target="_blank" rel="noopener"><img src="assets/cv-apercu.webp?v=2" alt="Aperçu du CV graphique" loading="lazy"></a>
         <h4>CV graphique</h4>
-        <div class="cvm-acts"><a class="btn fill sm" href="assets/cv-anthony-jacquinot.pdf?v=25" download="CV-Anthony-Jacquinot.pdf">télécharger ↓</a><a class="btn sm" href="assets/cv-anthony-jacquinot.pdf?v=25" target="_blank" rel="noopener">ouvrir ↗</a></div>
+        <div class="cvm-acts"><a class="btn fill sm" href="assets/cv-anthony-jacquinot.pdf?v=26" download="CV-Anthony-Jacquinot.pdf">télécharger ↓</a><a class="btn sm" href="assets/cv-anthony-jacquinot.pdf?v=26" target="_blank" rel="noopener">ouvrir ↗</a></div>
       </div>
       <div class="cvm-card">
         <a class="cvm-prev" href="assets/cv-anthony-jacquinot-ats.pdf?v=1" target="_blank" rel="noopener"><img src="assets/cv-ats-apercu.webp?v=1" alt="Aperçu du CV texte" loading="lazy"></a>
