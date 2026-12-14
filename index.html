@@ -79,7 +79,7 @@ section{padding-block:clamp(56px,9cqi,112px)}
 .btn.sm{padding:8px 14px;font-size:14px;border-width:2px;border-radius:10px}
 
 /* ---------- header ---------- */
-.site-head{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:var(--stroke) solid var(--ink)}
+.site-head{position:sticky;top:0;z-index:40;background:var(--paper);border-bottom:var(--stroke) solid var(--ink)}
 .site-head .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:var(--f-display);font-weight:800;font-size:19px;line-height:.95;letter-spacing:-.02em}
 .tile{display:block;color:inherit;flex:none} /* logo transparent : prend la couleur du texte, donc s'inverse en mode nuit */
@@ -123,7 +123,7 @@ section{scroll-margin-top:72px} /* les ancres ne passent pas sous l'en-tête col
 .hero .btn.fill{background:var(--on-red);color:var(--red);border-color:var(--on-red)}
 .hero .btn{color:var(--on-red)}
 /* accueil : planche de miniatures en éventail ; la carte de devant change toutes les quelques secondes */
-.pile{position:relative;aspect-ratio:1/0.9;min-width:0}
+.pile{position:relative;aspect-ratio:1/0.9;min-width:0;isolation:isolate}  /* les miniatures restent sous la barre de navigation */
 .pc{position:absolute;width:64%;aspect-ratio:16/9;transition:top .7s cubic-bezier(.5,0,.2,1),left .7s cubic-bezier(.5,0,.2,1),width .7s cubic-bezier(.5,0,.2,1),transform .7s cubic-bezier(.5,0,.2,1)}
 .pc{cursor:pointer}
 .pile .pc:hover,.pile .pc:focus-visible{z-index:20;transform:rotate(0deg) scale(1.07);transition-duration:.25s}
