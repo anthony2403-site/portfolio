@@ -405,6 +405,29 @@ img{max-width:100%}
   var force=location.hash==="#intro";if(force)history.replaceState(null,"",location.pathname+location.search);
   if((force||(!seen&&!location.hash))&&!matchMedia("(prefers-reduced-motion:reduce)").matches)d.classList.add("gating")})();
 </script>
+<style>
+/* choix du CV à télécharger */
+.cvm{position:fixed;inset:0;z-index:60;background:rgb(10 10 10 / .8);display:grid;place-items:center;
+  padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.cvm[hidden]{display:none}
+.cvm-box{background:var(--paper);color:var(--ink);border:var(--stroke) solid var(--ink);border-radius:20px;width:min(760px,100%);max-height:100%;overflow:auto;padding:clamp(16px,3vw,26px)}
+.cvm-top{display:flex;justify-content:space-between;align-items:start;gap:12px;margin-bottom:18px}
+.cvm-top h3{font-family:var(--f-display);font-weight:900;font-size:clamp(24px,4vw,32px);text-transform:lowercase;margin-top:4px}
+.cvm-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.cvm-card{display:flex;flex-direction:column;gap:8px}
+.cvm-prev{display:block;border:2px solid var(--ink);border-radius:12px;overflow:hidden;aspect-ratio:210/297;background:#fff;transition:transform .2s ease}
+.cvm-prev:hover{transform:translateY(-3px) rotate(-.6deg)}
+.cvm-prev img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.cvm-card h4{font-family:var(--f-display);font-weight:800;font-size:18px;margin:4px 0 0}
+.cvm-card p{color:var(--muted);font-size:14px;line-height:1.45;flex:1}
+.cvm-acts{display:flex;flex-wrap:wrap;gap:8px}
+@media (max-width:560px){.cvm-grid{grid-template-columns:1fr;gap:14px}
+  .cvm-card{display:grid;grid-template-columns:96px 1fr;grid-template-rows:auto auto 1fr;column-gap:14px;row-gap:6px;align-items:start}
+  .cvm-prev{grid-row:1/4;width:96px}
+  .cvm-card h4{margin:0}.cvm-card p{font-size:13px}
+  .cvm-acts{grid-column:1/-1;margin-top:4px}.cvm-acts .btn{flex:1}}
+@media (prefers-reduced-motion:no-preference){.cvm:not([hidden]){animation:fadeIn .25s both}.cvm:not([hidden]) .cvm-box{animation:lbIn .42s cubic-bezier(.2,.9,.3,1.2) both}}
+</style>
 </head>
 <body>
 
@@ -423,13 +446,13 @@ img{max-width:100%}
           <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
           <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
         </button>
-        <a class="btn sm head-cta cv-btn" href="assets/cv-anthony-jacquinot.pdf?v=25" download="CV-Anthony-Jacquinot.pdf">mon cv ↓</a>
+        <a class="btn sm head-cta cv-btn" href="assets/cv-anthony-jacquinot.pdf?v=25" data-cv>mon cv ↓</a>
         <a class="btn fill sm head-cta" href="#contact">me contacter</a>
         <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><i></i><i></i><i></i></button>
       </div>
     </div>
     <div class="mnav" id="mnav"><div class="mnav-in wrap">
-      <a href="#creations">créations</a><a href="#parcours">parcours</a><a href="#apropos">à propos</a><a href="#contact">contact</a><a href="assets/cv-anthony-jacquinot.pdf?v=25" download="CV-Anthony-Jacquinot.pdf">mon cv ↓</a>
+      <a href="#creations">créations</a><a href="#parcours">parcours</a><a href="#apropos">à propos</a><a href="#contact">contact</a><a href="assets/cv-anthony-jacquinot.pdf?v=25" data-cv>mon cv ↓</a>
     </div></div>
   </header>
 
@@ -530,7 +553,7 @@ img{max-width:100%}
         <p class="lead">Basé à Cannes (06). Ouvert aux postes de graphiste sur la Côte d'Azur et aux missions freelance.</p>
         <div class="mail"><code id="email">anthony.jacquinot1704@gmail.com</code><button class="btn sm" id="copy">copier</button></div>
         <div class="social">
-          <a class="btn sm" href="assets/cv-anthony-jacquinot.pdf?v=25" download="CV-Anthony-Jacquinot.pdf">télécharger mon cv ↓</a>
+          <a class="btn sm" href="assets/cv-anthony-jacquinot.pdf?v=25" data-cv>télécharger mon cv ↓</a>
           <a class="btn sm" href="https://fr.linkedin.com/in/anthony-jacquinot-423918193" target="_blank" rel="noopener">linkedin ↗</a>
           <a class="btn sm" href="https://www.instagram.com/anthony.jqt/" target="_blank" rel="noopener">instagram ↗</a>
         </div>
@@ -559,6 +582,25 @@ img{max-width:100%}
   <button class="gate-cta" id="gate-cta" type="button">découvrir mes travaux <span aria-hidden="true">→</span></button>
 </div>
 
+<div class="cvm" id="cvm" hidden>
+  <div class="cvm-box" role="dialog" aria-modal="true" aria-labelledby="cvm-title">
+    <div class="cvm-top"><div><span class="label">mon cv</span><h3 id="cvm-title">quelle version ?</h3></div><button class="btn sm" id="cvm-close" type="button">fermer</button></div>
+    <div class="cvm-grid">
+      <div class="cvm-card">
+        <a class="cvm-prev" href="assets/cv-anthony-jacquinot.pdf?v=25" target="_blank" rel="noopener"><img src="assets/cv-apercu.webp?v=1" alt="Aperçu du CV graphique" loading="lazy"></a>
+        <h4>CV graphique</h4>
+        <p>La version mise en page, avec le portfolio en QR code. Idéale pour un envoi par mail ou une agence.</p>
+        <div class="cvm-acts"><a class="btn fill sm" href="assets/cv-anthony-jacquinot.pdf?v=25" download="CV-Anthony-Jacquinot.pdf">télécharger ↓</a><a class="btn sm" href="assets/cv-anthony-jacquinot.pdf?v=25" target="_blank" rel="noopener">ouvrir ↗</a></div>
+      </div>
+      <div class="cvm-card">
+        <a class="cvm-prev" href="assets/cv-anthony-jacquinot-ats.pdf?v=1" target="_blank" rel="noopener"><img src="assets/cv-ats-apercu.webp?v=1" alt="Aperçu du CV texte" loading="lazy"></a>
+        <h4>CV texte (ATS)</h4>
+        <p>Une version sobre sur une colonne, lisible par les logiciels de recrutement. Pour les sites d'offres et portails de candidature.</p>
+        <div class="cvm-acts"><a class="btn fill sm" href="assets/cv-anthony-jacquinot-ats.pdf?v=1" download="CV-Anthony-Jacquinot-ATS.pdf">télécharger ↓</a><a class="btn sm" href="assets/cv-anthony-jacquinot-ats.pdf?v=1" target="_blank" rel="noopener">ouvrir ↗</a></div>
+      </div>
+    </div>
+  </div>
+</div>
 <div class="lb" id="lb" hidden>
   <div class="lb-box" role="dialog" aria-modal="true" aria-labelledby="lb-title">
     <div class="lb-top">
@@ -770,6 +812,16 @@ $("#form").onsubmit=async e=>{e.preventDefault();
   }finally{out.hidden=false;btn.disabled=false;btn.textContent="envoyer"}};
 render();
 $("#nb-proj").textContent=ITEMS.filter(i=>i.img||i.imgs).length;   // projets avec un visuel
+// « mon cv » : choix entre la version graphique et la version texte
+(function(){const m=document.getElementById("cvm");let last=null;
+  const open=e=>{e.preventDefault();last=e.currentTarget;if(document.getElementById("head").classList.contains("open"))setMenu(false);m.hidden=false;document.getElementById("cvm-close").focus()};
+  const close=()=>{m.hidden=true;if(last)last.focus()};
+  document.querySelectorAll("a[data-cv]").forEach(a=>a.addEventListener("click",open));
+  document.getElementById("cvm-close").onclick=close;
+  m.addEventListener("click",e=>{if(e.target===m)close()});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!m.hidden)close()});
+})();
+
 openFromHash();
 // ===== Animations =====
 (function(){
