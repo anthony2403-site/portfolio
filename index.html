@@ -420,12 +420,12 @@ img{max-width:100%}
 .cvm-prev img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
 .cvm-card h4{font-family:var(--f-display);font-weight:800;font-size:18px;margin:4px 0 0}
 .cvm-card p{color:var(--muted);font-size:14px;line-height:1.45;flex:1}
-.cvm-acts{display:flex;flex-wrap:wrap;gap:8px}
+.cvm-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
 @media (max-width:560px){.cvm-grid{grid-template-columns:1fr;gap:14px}
-  .cvm-card{display:grid;grid-template-columns:96px 1fr;grid-template-rows:auto auto 1fr;column-gap:14px;row-gap:6px;align-items:start}
-  .cvm-prev{grid-row:1/4;width:96px}
-  .cvm-card h4{margin:0}.cvm-card p{font-size:13px}
-  .cvm-acts{grid-column:1/-1;margin-top:4px}.cvm-acts .btn{flex:1}}
+  .cvm-card{display:grid;grid-template-columns:96px 1fr;grid-template-rows:auto 1fr;column-gap:14px;row-gap:6px;align-items:start}
+  .cvm-prev{grid-row:1/3;width:96px}
+  .cvm-card h4{margin:0}
+  .cvm-acts{grid-column:2;align-self:end;flex-direction:column}.cvm-acts .btn{width:100%}}
 @media (prefers-reduced-motion:no-preference){.cvm:not([hidden]){animation:fadeIn .25s both}.cvm:not([hidden]) .cvm-box{animation:lbIn .42s cubic-bezier(.2,.9,.3,1.2) both}}
 </style>
 </head>
@@ -589,13 +589,11 @@ img{max-width:100%}
       <div class="cvm-card">
         <a class="cvm-prev" href="assets/cv-anthony-jacquinot.pdf?v=25" target="_blank" rel="noopener"><img src="assets/cv-apercu.webp?v=1" alt="Aperçu du CV graphique" loading="lazy"></a>
         <h4>CV graphique</h4>
-        <p>Mon CV tel que je l'ai designé, avec un QR code vers ce site. C'est celui que j'envoie par mail.</p>
         <div class="cvm-acts"><a class="btn fill sm" href="assets/cv-anthony-jacquinot.pdf?v=25" download="CV-Anthony-Jacquinot.pdf">télécharger ↓</a><a class="btn sm" href="assets/cv-anthony-jacquinot.pdf?v=25" target="_blank" rel="noopener">ouvrir ↗</a></div>
       </div>
       <div class="cvm-card">
         <a class="cvm-prev" href="assets/cv-anthony-jacquinot-ats.pdf?v=1" target="_blank" rel="noopener"><img src="assets/cv-ats-apercu.webp?v=1" alt="Aperçu du CV texte" loading="lazy"></a>
         <h4>CV texte (ATS)</h4>
-        <p>Le même contenu en version simple, que les logiciels de tri lisent sans problème. Je l'utilise pour postuler sur les sites d'offres.</p>
         <div class="cvm-acts"><a class="btn fill sm" href="assets/cv-anthony-jacquinot-ats.pdf?v=1" download="CV-Anthony-Jacquinot-ATS.pdf">télécharger ↓</a><a class="btn sm" href="assets/cv-anthony-jacquinot-ats.pdf?v=1" target="_blank" rel="noopener">ouvrir ↗</a></div>
       </div>
     </div>
