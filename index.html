@@ -957,20 +957,55 @@ function card(i,k){const cyc=i.set&&!i.parts&&!i.tall&&i.set.length>1?` data-cyc
 let current=[];
 let bentoOn=false,dropNext=false,flipNext=false,chipsReady=false;
 // hauteur de chaque carte en « lignes » de 8 px : la grille peut alors combler les trous (grid-auto-flow: dense)
-// fin de grille incomplète : la place libre devient une carte « et si c'était ton projet ? »
-const FILL={yt:["besoin d'une miniature qui donne <em>envie</em> de cliquer&nbsp;?","Miniatures YouTube","🎬"],
-  ecole:["et si le prochain projet, c'était <em>le tien&nbsp;?</em>","","✦"],
-  perso:["une cover, un clip, une idée un peu <em>folle</em>&nbsp;? je suis partant.","","🎧"],
-  _:["une affiche, un logo, un site&nbsp;? <em>parlons-en</em>.","","✏️"]};
-function fillHoles(){document.querySelectorAll("#results .grid:not(.bento)").forEach(g=>{g.querySelectorAll(".filler").forEach(f=>f.remove());
-  const cols=getComputedStyle(g).gridTemplateColumns.split(" ").length,cards=[...g.children];if(cols<2||!cards.length)return;
-  const gr=g.getBoundingClientRect(),cw=gr.width/cols,lastTop=Math.max(...cards.map(c=>c.getBoundingClientRect().top));
-  let used=-1;cards.forEach(c=>{const r=c.getBoundingClientRect();if(r.bottom>lastTop+4)used=Math.max(used,Math.round((r.right-gr.left)/cw)-1)});
-  if(used>=cols-1)return;
-  const job=(ITEMS[+cards[0].dataset.id]||{}).job,[t,obj,st]=(g.closest(".group")&&FILL[job])||FILL._;
-  const a=document.createElement("a");a.className="filler";a.href="#contact";if(obj)a.dataset.objet=obj;
-  a.innerHTML=`<i class="fl-orb"></i><b>${t}</b><span><i>→</i>on en parle</span><em class="fl-st" aria-hidden="true">${st}</em>`;
-  a.style.gridColumn=(used+2)+" / -1";g.appendChild(a)})}
+// cases libres en fin de grille : une carte « ton projet » tirée au hasard dans une réserve de phrases,
+// adaptée aux projets affichés autour (type de projet, poste), sans répétition sur la page
+const OBJ={mini:"Miniatures YouTube",id:"Identité visuelle",event:"Print & affichage",rs:"Réseaux sociaux",ui:"Site web"};
+const FILL=[
+  // [phrase, emoji, type de projet (ou poste) concerné ; vide = convient partout]
+  ["besoin d'une miniature qui donne <em>envie</em> de cliquer&nbsp;?","🎬","mini"],
+  ["ta prochaine vidéo mérite une <em>vraie</em> miniature.","🎯","mini"],
+  ["le clic se joue sur la <em>miniature</em>. on la soigne&nbsp;?","👀","mini"],
+  ["un logo qui te <em>ressemble</em>&nbsp;? on en parle.","🎨","id"],
+  ["ta marque mérite une identité <em>qui tient</em> la route.","🧩","id"],
+  ["une affiche à sortir <em>bientôt</em>&nbsp;? je m'en occupe.","🖨️","event"],
+  ["flyers, affiches, <em>grand format</em>&nbsp;? envoie le brief.","🪧","event"],
+  ["des posts qui <em>arrêtent</em> le scroll&nbsp;?","📱","rs"],
+  ["un site à <em>créer</em> ou à refaire&nbsp;?","💻","ui"],
+  ["une cover, un clip, une idée un peu <em>folle</em>&nbsp;? je suis partant.","🎧","perso"],
+  ["une campagne <em>interne</em> à lancer&nbsp;?","📣","eau"],
+  ["et si le prochain projet, c'était <em>le tien&nbsp;?</em>","✦",""],
+  ["une affiche, un logo, un site&nbsp;? <em>parlons-en</em>.","✏️",""],
+  ["cette case attend <em>ton</em> projet.","📌",""],
+  ["une idée en tête&nbsp;? on la met <em>en forme</em>.","💡",""],
+  ["il reste de la place <em>ici</em>. pour toi&nbsp;?","👋",""]];
+let fillPicks=new Map(),fillUsed=new Set();
+function pickFill(key,tags){if(fillPicks.has(key))return fillPicks.get(key);
+  const fits=f=>!f[2]||tags.includes(f[2]),free=FILL.filter(f=>fits(f)&&!fillUsed.has(f)),pool=free.length?free:FILL.filter(fits);
+  // les phrases liées aux projets affichés sortent plus souvent que les phrases générales
+  const w=pool.map(f=>f[2]?3:1),tot=w.reduce((x,y)=>x+y,0);let r=Math.random()*tot,f=pool[0];for(let k=0;k<pool.length;k++){r-=w[k];if(r<0){f=pool[k];break}}
+  fillUsed.add(f);fillPicks.set(key,f);return f}
+function makeFiller(f){const a=document.createElement("a");a.className="filler";a.href="#contact";if(OBJ[f[2]])a.dataset.objet=OBJ[f[2]];
+  a.innerHTML=`<i class="fl-orb"></i><b>${f[0]}</b><span><i>→</i>on en parle</span><em class="fl-st" aria-hidden="true">${f[1]}</em>`;return a}
+function fillHoles(){document.querySelectorAll("#results .grid").forEach((g,gi)=>{g.querySelectorAll(".filler").forEach(f=>f.remove());
+  const cols=getComputedStyle(g).gridTemplateColumns.split(" ").length,cards=[...g.querySelectorAll(".card")];if(cols<2||!cards.length)return;
+  const its=cards.map(c=>ITEMS[+c.dataset.id]).filter(Boolean),tags=[...new Set(its.flatMap(i=>[...i.fmts,i.job]))];
+  if(state.fmt!=="all")tags.splice(0,tags.length,state.fmt,...new Set(its.map(i=>i.job)));
+  const gr=g.getBoundingClientRect(),cw=gr.width/cols,colOf=x=>Math.min(cols-1,Math.max(0,Math.floor((x-gr.left)/cw)));
+  if(!g.classList.contains("bento")){
+    // grille classique : place libre à droite de la dernière ligne
+    const lastTop=Math.max(...cards.map(c=>c.getBoundingClientRect().top));let used=-1;
+    cards.forEach(c=>{const r=c.getBoundingClientRect();if(r.bottom>lastTop+4)used=Math.max(used,colOf(r.right-4))});
+    if(used>=cols-1)return;const a=makeFiller(pickFill(gi+":"+(used+1),tags));a.style.gridColumn=(used+2)+" / -1";g.appendChild(a);return}
+  // grille « tout » (bento, lignes de 8 px) : on comble le bas des colonnes plus courtes que la plus longue
+  const M=28,bottom=Array(cols).fill(gr.top),before=cards.map(c=>c.getBoundingClientRect().top);
+  cards.forEach(c=>{const r=c.getBoundingClientRect();for(let k=colOf(r.left+4);k<=colOf(r.right-4);k++)bottom[k]=Math.max(bottom[k],r.bottom+M)});
+  const maxB=Math.max(...bottom);let k=0;
+  while(k<cols){if(maxB-bottom[k]<190){k++;continue}let e=k;while(e+1<cols&&Math.abs(bottom[e+1]-bottom[k])<12)e++;
+    const top=Math.max(...bottom.slice(k,e+1)),start=Math.ceil((top-gr.top)/8)+2,span=Math.floor((maxB-top)/8)-1;
+    const a=makeFiller(pickFill(gi+":b"+k,tags));a.style.gridColumn=(k+1)+" / "+(e+2);a.style.gridRow=start+" / span "+span;a.style.marginBottom=M+"px";g.appendChild(a);k=e+1}
+  // sécurité : si une carte ajoutée a fait bouger un projet, on la retire
+  const moved=()=>cards.some((c,n)=>Math.abs(c.getBoundingClientRect().top-before[n])>2);
+  [...g.querySelectorAll(".filler")].reverse().forEach(f=>{if(moved())f.remove()})})}
 $("#results").addEventListener("click",e=>{const f=e.target.closest(".filler[data-objet]");if(f){const sel=$("#c-type");[...sel.options].forEach(x=>{if(x.text===f.dataset.objet)sel.value=x.value})}});
 function layoutBento(){document.querySelectorAll(".grid.bento").forEach(g=>{const gap=28;
   g.querySelectorAll(".card").forEach(c=>{c.style.gridRowEnd="";
@@ -1010,7 +1045,7 @@ function render(){
     if(a&&Math.abs(a.top-b.top)>innerHeight*.8)a=null; // trop loin : un fondu plutôt qu'une traversée d'écran
     if(a)c.animate([{transform:`translate(${(a.left-b.left)/Z}px,${(a.top-b.top)/Z}px) scale(${a.width/b.width})`,transformOrigin:"top left"},{transform:"none",transformOrigin:"top left"}],{duration:520,easing:"cubic-bezier(.2,.8,.2,1)"});
     else c.animate([{opacity:0,transform:"translateY(18px) scale(.96)"},{opacity:1,transform:"none"}],{duration:420,delay:Math.min(k,8)*40,easing:"cubic-bezier(.2,.8,.2,1)",fill:"backwards"})})}
-  flipNext=false;cycleCards();fillHoles()
+  flipNext=false;cycleCards();fillPicks=new Map();fillUsed=new Set();fillHoles()
 }
 // flèches des filtres : visibles seulement quand il reste des pastilles cachées de ce côté
 function arrows(){document.querySelectorAll(".chips-wrap").forEach(w=>{const c=w.querySelector(".chips");
