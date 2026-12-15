@@ -248,7 +248,7 @@ section{scroll-margin-top:72px} /* les ancres ne passent pas sous l'en-tête col
   .svc:hover .btn{color:var(--red)}
   .svc:hover .btn.fill{background:var(--red);color:var(--on-red);border-color:var(--red)}
 }
-.svc-peek{position:absolute;left:0;top:0;width:min(260px,22cqi);aspect-ratio:4/3;object-fit:cover;border:3px solid #121212;border-radius:14px;background:#121212;
+.svc-peek{position:absolute;left:0;top:0;width:auto;height:auto;max-width:min(280px,24cqi);max-height:300px;border:3px solid #121212;border-radius:14px;background:#121212;
   box-shadow:0 18px 30px -10px rgb(0 0 0 / .45);pointer-events:none;opacity:0;z-index:3;transform:translate(var(--dx,24px),-60%) scale(.6) rotate(-6deg);transition:opacity .2s,transform .35s cubic-bezier(.2,.9,.3,1.3)}
 .svc-peek.on{opacity:1;transform:translate(var(--dx,24px),-60%) scale(1) rotate(var(--rot,-4deg))}
 @container site (max-width:900px){.svc{grid-template-columns:44px minmax(0,1fr) auto}.svc-d{grid-column:2/-1;grid-row:2}}
@@ -1013,10 +1013,21 @@ $("#timeline").innerHTML=JOBS.map(j=>{const n=ITEMS.filter(i=>i.job===j.id).leng
   io.observe(document.querySelector(".kpis"))})();
 // services : un exemple du travail apparaît et suit la souris au survol d'une ligne
 (function(){const sec=$("#services"),peek=$("#svc-peek");if(!matchMedia("(hover:hover) and (pointer:fine)").matches)return;
-  document.querySelectorAll(".svc").forEach((li,k)=>{const im=new Image();li.addEventListener("pointerenter",()=>{im.src=li.dataset.img;peek.src=li.dataset.img;peek.style.setProperty("--rot",(k%2?4:-4)+"deg");peek.classList.add("on")},{passive:true})});
+  // réserve d'images par service, tirée des projets (sans les wireframes ni les vues tablette/mobile)
+  const pools={};ITEMS.forEach(i=>{(i.parts||[{fmt:i.fmt,set:i.set,scroll:i.scroll}]).forEach(p=>{
+    const imgs=[...(p.set||[]),...(i.parts?[]:[...(i.img?[i.img]:[]),...(i.imgs||[])])];
+    imgs.forEach(u=>{if(/(tablette|mobile)-|\/wf\//.test(u))return;(pools[p.fmt]=pools[p.fmt]||[]).push({u:TH(u)})})})});
+  Object.values(pools).forEach(l=>{const seen=new Set;l.splice(0,l.length,...l.filter(x=>!seen.has(x.u)&&seen.add(x.u)))});
+  const last={},cache={},load=u=>cache[u]||(cache[u]=new Promise(r=>{const im=new Image();im.onload=im.onerror=()=>r(im);im.src=u}));
+  let cur=null;
+  document.querySelectorAll(".svc").forEach((li,k)=>{const f=li.querySelector("[data-fmt]").dataset.fmt,pool=pools[f]||[{u:li.dataset.img}];
+    li.addEventListener("pointerenter",()=>{cur=li;let n;do n=Math.floor(Math.random()*pool.length);while(pool.length>1&&n===last[f]);last[f]=n;
+      const pick=pool[n];load(pick.u).then(()=>{if(cur!==li)return;peek.src=pick.u;
+        peek.style.setProperty("--rot",(Math.random()*8-4).toFixed(1)+"deg");peek.classList.add("on")});
+      load(pool[(n+1)%pool.length].u)},{passive:true})});
   sec.addEventListener("pointermove",e=>{const r=sec.getBoundingClientRect(),z=parseFloat(getComputedStyle(document.documentElement).zoom)||1;
     const x=(e.clientX-r.left)/z;peek.style.setProperty("--dx",x>r.width/z*.55?"calc(-100% - 24px)":"24px");peek.style.left=x+"px";peek.style.top=(e.clientY-r.top)/z+"px"},{passive:true});
-  sec.querySelector(".svc-list").addEventListener("pointerleave",()=>peek.classList.remove("on"))})();
+  sec.querySelector(".svc-list").addEventListener("pointerleave",()=>{cur=null;peek.classList.remove("on")})})();
 // services : « voir des exemples » filtre les créations, « en parler » pré-remplit l'objet du message
 $("#services").addEventListener("click",e=>{const f=e.target.closest("[data-fmt]"),o=e.target.closest("[data-objet]");
   if(f){state.job="all";state.fmt=f.dataset.fmt;flipNext=false;render();$("#creations").scrollIntoView({behavior:"smooth"})}
