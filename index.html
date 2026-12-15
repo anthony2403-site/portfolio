@@ -499,19 +499,22 @@ img{max-width:100%}
 .buddy{position:fixed;z-index:45;right:max(18px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));display:flex;align-items:flex-end;gap:6px;pointer-events:none}
 .buddy[hidden]{display:none}
 .buddy-me{position:relative;pointer-events:auto}
-.buddy-btn{position:relative;display:block;width:78px;height:86px;text-decoration:none;border-radius:20px}
+.buddy-btn{position:relative;display:block;width:84px;height:84px;text-decoration:none;border-radius:20px}
 .buddy-btn:focus-visible{outline:3px solid var(--red);outline-offset:3px}
-.bd-body{position:absolute;z-index:2;left:6px;top:4px;width:66px;height:62px;border-radius:52% 48% 46% 50% / 56% 56% 44% 44%;background:#121212;border:2.5px solid #f7f7f4;
-  box-shadow:0 10px 22px -6px rgb(0 0 0 / .45);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transition:scale .2s}
-.buddy-btn:hover .bd-body{scale:1.06}
-.bd-arm{position:absolute;z-index:1;top:30px;width:12px;height:26px;border-radius:8px;background:#121212;border:2.5px solid #f7f7f4;transform-origin:50% 5px}
-.bd-arm.l{left:0;rotate:32deg}.bd-arm.r{right:0;rotate:-32deg}
-.bd-foot{position:absolute;z-index:1;bottom:5px;width:23px;height:14px;border-radius:50% 50% 42% 42%;background:#121212;border:2.5px solid #f7f7f4}
-.bd-foot.l{left:15px;rotate:-8deg}.bd-foot.r{right:15px;rotate:8deg}
-.bd-mouth{display:block;width:13px;height:6px;border:2.5px solid #f7f7f4;border-top:0;border-radius:0 0 10px 10px}
-.buddy .eyes{margin:0}
-.buddy .eyes i{width:13px;height:24px}
-.buddy .eyes i::after{width:8px;height:10px;margin:-5px 0 0 -4px}
+.bd-cur{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 8px 10px rgb(0 0 0 / .35));transform-origin:30% 90%;transition:scale .2s}
+.bd-ink{fill:none;stroke:#121212;stroke-width:9;stroke-linejoin:round}
+.bd-fill{fill:#121212;stroke:#f7f7f4;stroke-width:5;stroke-linejoin:round}
+.bd-rays{stroke:var(--red);stroke-width:4.5;stroke-linecap:round;fill:none;opacity:0}
+.buddy-btn:hover .bd-cur{scale:1.06}
+.buddy .eyes{position:absolute;z-index:2;left:26px;top:33px;margin:0;gap:2.5px;transform-origin:50% 60%}
+.buddy .eyes i{width:9.5px;height:20px;box-shadow:inset -1.5px -2px 0 rgb(0 0 0 / .12)}
+.buddy .eyes i::after{width:6.5px;height:8px;margin:-4px 0 0 -3.25px}
+.buddy .eyes i::before{width:2px;height:2px}
+.poof{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none;z-index:4}
+.poof b{position:absolute;border-radius:50%;background:#121212}
+.poof .pp{background:#fff;box-shadow:inset -3px -4px 0 #e4e4e0}
+.poof .dot{box-shadow:0 0 0 2.5px #121212}
+.poof .star{width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:0;background:var(--red);clip-path:polygon(50% 0,60% 36%,98% 22%,68% 52%,100% 72%,62% 68%,56% 100%,44% 66%,6% 86%,32% 54%,0 30%,40% 38%)}
 .buddy-x{position:absolute;z-index:3;top:-6px;right:-4px;width:24px;height:24px;border-radius:50%;border:2px solid #121212;background:#f7f7f4;color:#121212;font:700 15px/1 var(--f-body);
   display:grid;place-items:center;padding:0;cursor:pointer;opacity:0;transition:opacity .2s}
 .buddy-me:hover .buddy-x,.buddy-x:focus-visible{opacity:1}
@@ -527,20 +530,13 @@ img{max-width:100%}
 .bubble .wd{display:inline-block;white-space:nowrap}
 @media (prefers-reduced-motion:no-preference){
   .buddy-btn{animation:bob 3.4s ease-in-out infinite}
-  .bd-arm.l{animation:swayL 3.4s ease-in-out infinite}.bd-arm.r{animation:swayR 3.4s ease-in-out infinite}
-  @keyframes swayL{50%{rotate:22deg}}@keyframes swayR{50%{rotate:-22deg}}
-  .buddy-btn:hover .bd-arm.r{animation:wave .28s ease-in-out infinite alternate}
-  /* quand il parle : il vibre, la bouche s'ouvre, il agite les bras et tape du pied */
-  .talk .bd-body{animation:jit .24s linear infinite}
-  .talk .bd-mouth{border-top:2.5px solid #f7f7f4;border-radius:8px;background:#ff4d6d;animation:yap .14s ease-in-out infinite alternate}
-  .talk .bd-arm.r{animation:wave .26s ease-in-out infinite alternate}
-  .talk .bd-arm.l{animation:flap .32s ease-in-out infinite alternate}
-  .talk .bd-foot.l{animation:tap .2s ease-in-out infinite alternate}.talk .bd-foot.r{animation:tap .2s ease-in-out .1s infinite alternate}
+  /* quand il parle : il vibre, s'écrase un peu et « clique » */
+  .talk .bd-cur,.talk .eyes{animation:jit .24s linear infinite}
+  .talk .bd-cur{animation:jit .24s linear infinite,squish .3s ease-in-out infinite alternate}
+  .talk .bd-rays{animation:rays .3s ease-in-out infinite alternate}
+  @keyframes squish{to{scale:1.06 .93}}
+  @keyframes rays{from{opacity:0;translate:4px 4px}to{opacity:1;translate:0 0}}
   @keyframes jit{0%,100%{translate:0 0;rotate:0deg}20%{translate:-1.5px 1px;rotate:-3deg}40%{translate:1.5px -1.5px;rotate:2.5deg}60%{translate:-1px -1px;rotate:3deg}80%{translate:1.5px 1.5px;rotate:-2deg}}
-  @keyframes yap{from{height:4px;width:11px}to{height:11px;width:15px}}
-  @keyframes wave{from{rotate:-40deg}to{rotate:-115deg}}
-  @keyframes flap{from{rotate:32deg}to{rotate:55deg}}
-  @keyframes tap{to{translate:0 -3px}}
   .bubble .ch{display:inline-block;opacity:0;animation:chIn .28s cubic-bezier(.2,.9,.3,1.6) forwards;animation-delay:calc(var(--k) * 28ms)}
   @keyframes chIn{from{opacity:0;translate:0 7px;scale:.3}to{opacity:1;translate:0 0;scale:1}}
 }
@@ -819,7 +815,7 @@ img{max-width:100%}
 <div class="buddy" id="buddy" hidden>
   <p class="bubble" id="bubble" role="status" aria-live="polite"></p>
   <div class="buddy-me">
-    <a class="buddy-btn" href="#contact" aria-label="Me contacter"><span class="bd-arm l"></span><span class="bd-arm r"></span><span class="bd-foot l"></span><span class="bd-foot r"></span><span class="bd-body"><span class="eyes" aria-hidden="true"><i></i><i></i></span><span class="bd-mouth"></span></span></a>
+    <a class="buddy-btn" href="#contact" aria-label="Me contacter"><svg class="bd-cur" viewBox="0 0 100 100" aria-hidden="true"><g class="bd-rays"><path d="M10 9 3 3"/><path d="M7 22H-2"/><path d="M22 -2V-10"/></g><path class="bd-ink" d="M20 6V84L40 67 52 93 69 86 58 62H89Z"/><path class="bd-fill" d="M20 6V84L40 67 52 93 69 86 58 62H89Z"/></svg><span class="eyes" aria-hidden="true"><i></i><i></i></span></a>
     <button class="buddy-x" type="button" aria-label="Masquer le petit compagnon">×</button>
   </div>
 </div>
@@ -1359,13 +1355,24 @@ openFromHash();
     function idle(){clearTimeout(idleT);idleT=setTimeout(()=>{say(LINES._);idle()},26000)}
     function update(){const want=!off&&!heroIn&&!contactIn&&!lbOpen;if(want===shown)return;shown=want;
       if(want){B.hidden=false;bub.classList.remove("on");
-        // la pastille « tombe » de sa place dans le haut de page jusqu'au coin
-        if(!reduce){const a=stk.getBoundingClientRect(),b=btn.getBoundingClientRect();
-          btn.animate([{transform:`translate(${a.left+a.width/2-b.left-b.width/2}px,${a.top+a.height/2-b.top-b.height/2}px) scale(${a.width/b.width}) rotate(-10deg)`,offset:0},
-            {transform:"translate(0,-24px) scale(1) rotate(6deg)",offset:.75},{transform:"none"}],{duration:950,easing:"cubic-bezier(.45,0,.25,1)"})}
+        if(!reduce)poof(true);
         clearTimeout(sayT);sayT=setTimeout(()=>say(LINES[sec]||LINES._),1500);idle()}
       else{clearTimeout(sayT);clearTimeout(idleT);bub.classList.remove("on");
-        if(reduce)B.hidden=true;else btn.animate([{transform:"none"},{transform:"translateX(160%) rotate(25deg)"}],{duration:350,easing:"ease-in"}).onfinish=()=>{if(!shown)B.hidden=true}}}
+        if(reduce)B.hidden=true;else poof(false)}}
+    // « pouf ! » façon cartoon : un éclair, un nuage de fumée qui gonfle d'un coup, le curseur en sort, puis la fumée se dissipe en petites boules
+    let poofN=0;const me=B.querySelector(".buddy-me"),PUFFS=[[0,0,58],[-28,-16,42],[26,-20,44],[-26,20,40],[28,18,42],[2,-36,36],[-46,2,30],[46,0,32],[2,34,36],[-40,-30,22],[40,-34,24]];
+    function poof(appear){me.querySelectorAll(".poof").forEach(x=>x.remove());btn.getAnimations().forEach(x=>{if(!(x instanceof CSSAnimation))x.cancel()});const P=document.createElement("div");P.className="poof";me.appendChild(P);
+      const mk=(c,x,y,d)=>{const e=document.createElement("b");e.className=c;e.style.cssText=`width:${d}px;height:${d}px;margin:${-d/2}px 0 0 ${-d/2}px`;P.appendChild(e);return e};
+      const star=mk("star",0,0,70);star.style.cssText="";star.animate([{scale:0,rotate:"-30deg",opacity:1},{scale:1.25,rotate:"0deg",opacity:1,offset:.5},{scale:.2,opacity:0}],{duration:240,easing:"ease-out",fill:"forwards"});
+      const t0=appear?0:120;
+      for(let i=0;i<7;i++){const a=i/7*Math.PI*2+.3,r=60+Math.random()*40,e=mk("pp dot",0,0,7+Math.random()*7);
+        e.animate([{translate:"0 0",opacity:1},{translate:`${Math.cos(a)*r}px ${Math.sin(a)*r}px`,opacity:0}],{duration:520,delay:t0+260,easing:"cubic-bezier(.1,.8,.3,1)",fill:"both"})}
+      [["ink",3],["pp",0]].forEach(([c,o])=>PUFFS.forEach(([x,y,d],i)=>{const e=mk(c,x,y,d+o*2),k=1+(i*37%10)/40,dx=x*1.08,dy=y*.9-22;
+        e.animate([{translate:"0 0",scale:0},{translate:`${x}px ${y}px`,scale:1.15,offset:.2},{translate:`${x*1.05}px ${y*1.05-4}px`,scale:1,offset:.42},{translate:`${(x+dx)/2}px ${(y+dy)/2}px`,scale:.75,offset:.7},{translate:`${dx}px ${dy}px`,scale:0}],
+          {duration:820*k,delay:t0+40+i*12,easing:"cubic-bezier(.15,.7,.35,1)",fill:"both"})}));
+      if(appear)btn.animate([{scale:0,opacity:0},{scale:0,opacity:0,offset:.3},{scale:"1.3 .7",opacity:1,offset:.5},{scale:".86 1.16",offset:.62},{scale:"1.06 .95",offset:.8},{scale:1}],{duration:800,easing:"ease-out"});
+      else btn.animate([{scale:1},{scale:"1.2 .8",offset:.15},{scale:0}],{duration:240,delay:60,easing:"ease-in",fill:"forwards"});
+      const tok=++poofN;setTimeout(()=>{P.remove();if(!appear&&tok===poofN){btn.getAnimations().forEach(x=>{if(!(x instanceof CSSAnimation))x.cancel()});B.hidden=true}},1000)}
     if(!("IntersectionObserver" in window))return;
     new IntersectionObserver(e=>{heroIn=e[0].isIntersecting;update()}).observe(stk);
     new IntersectionObserver(e=>{contactIn=e[0].isIntersecting;update()},{threshold:.25}).observe($("#contact"));
