@@ -487,6 +487,10 @@ img{max-width:100%}
 }
 </style>
 <script>
+// thème posé dès le chargement (nuit de 18h à 7h, heure de France) pour éviter un flash clair
+(function(){try{var o={};new Intl.DateTimeFormat("fr-FR",{timeZone:"Europe/Paris",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).forEach(function(x){o[x.type]=x.value});
+  var h=+o.hour,n=h>=18||h<7,k=new Date(Date.UTC(+o.year,+o.month-1,+o.day)-(h<7?864e5:0)).toISOString().slice(0,10)+(n?"n":"d"),m=JSON.parse(localStorage.getItem("aj-theme2")||"null");
+  document.documentElement.setAttribute("data-theme",m&&m.key===k?m.t:(n?"dark":"light"))}catch(e){}})();
 // écran d'entrée : une fois par visite, jamais via un lien direct, jamais si les animations sont désactivées
 (function(){var d=document.documentElement,seen=false;
   try{seen=sessionStorage.getItem("aj-entered")==="1"}catch(e){}
@@ -1241,13 +1245,21 @@ function bindSet(){const lb=$("#lb-media .set-lb");if(!lb)return;const main=lb.q
 function openZoom(){const big=$("#set-big");if(!big)return;const z=$("#zoom"),im=z.querySelector("img");im.src=big.src;im.alt=big.alt;z.hidden=false;z.scrollTo(0,0);z.focus()}
 function closeZoom(){$("#zoom").hidden=true}
 
-// jour / nuit : suit le système par défaut, le bouton force l'un ou l'autre
+// jour / nuit : suit l'heure en France (nuit de 18h à 7h). Le bouton force l'un ou l'autre jusqu'au prochain changement de créneau
 const mq=matchMedia("(prefers-color-scheme: dark)");
 const root=document.documentElement;
+function frNow(){const o={};try{new Intl.DateTimeFormat("fr-FR",{timeZone:"Europe/Paris",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).forEach(x=>o[x.type]=x.value)}catch{return null}return o}
+function frSlot(){const n=frNow();if(!n)return null;const h=+n.hour,night=h>=18||h<7;
+  // le créneau de nuit qui déborde après minuit appartient à la veille
+  const d=new Date(Date.UTC(+n.year,+n.month-1,+n.day)-(h<7?864e5:0)).toISOString().slice(0,10);return {night,key:d+(night?"n":"d")}}
+window.ajNight=()=>{const s=frSlot();return s?s.night:false};
 function isDark(){const t=root.getAttribute("data-theme");return t?t==="dark":mq.matches}
 function syncTheme(){const d=isDark();document.body.classList.toggle("is-dark",d);$("#theme").setAttribute("aria-label",d?"Passer en mode jour":"Passer en mode nuit")}
-try{const s=localStorage.getItem("aj-theme");if(s)root.setAttribute("data-theme",s)}catch{}
-$("#theme").onclick=()=>{const t=isDark()?"light":"dark";root.setAttribute("data-theme",t);try{localStorage.setItem("aj-theme",t)}catch{};syncTheme()};
+function autoTheme(){const s=frSlot();if(!s)return;let m=null;try{m=JSON.parse(localStorage.getItem("aj-theme2")||"null")}catch{}
+  root.setAttribute("data-theme",m&&m.key===s.key?m.t:(s.night?"dark":"light"))}
+try{localStorage.removeItem("aj-theme")}catch{}
+autoTheme();setInterval(autoTheme,60000);
+$("#theme").onclick=()=>{const t=isDark()?"light":"dark",s=frSlot();root.setAttribute("data-theme",t);try{if(s)localStorage.setItem("aj-theme2",JSON.stringify({t,key:s.key}))}catch{};syncTheme()};
 mq.addEventListener("change",syncTheme);
 new MutationObserver(syncTheme).observe(root,{attributes:true,attributeFilter:["data-theme"]});
 syncTheme();
@@ -1336,13 +1348,17 @@ openFromHash();
   // petit compagnon : quand la pastille du haut sort de l'écran, elle tombe dans le coin et glisse des messages
   (function(){const B=$("#buddy"),btn=B.querySelector(".buddy-btn"),bub=$("#bubble"),stk=document.querySelector(".stk-count");if(!B||!stk)return;
     let off=false;try{off=sessionStorage.getItem("aj-buddy-off")==="1"}catch(e){}
-    const LINES={creations:["bonjour&nbsp;! je vous accompagne pendant la visite 👋","cliquez sur un projet : le brief et les coulisses sont dedans&nbsp;!","un projet vous plaît&nbsp;? je peux faire pareil… pour vous&nbsp;!"],
+    const nuit=window.ajNight&&ajNight(),sombre=nuit&&document.body.classList.contains("is-dark");
+    const HELLO=nuit?"bonsoir&nbsp;! je vous accompagne pendant la visite 🌙":"bonjour&nbsp;! je vous accompagne pendant la visite 👋";
+    const LINES={creations:["cliquez sur un projet : le brief et les coulisses sont dedans&nbsp;!","un projet vous plaît&nbsp;? je peux faire pareil… pour vous&nbsp;!"],
       services:["une de ces prestations vous intéresse&nbsp;? parlons-en&nbsp;!","un projet en tête&nbsp;? cliquez sur moi, c'est par ici&nbsp;!"],
       parcours:["je recherche un poste… sur la Côte d'Azur&nbsp;!","en poste ou en freelance : les deux me vont&nbsp;!"],
       apropos:["oui, oui… c'est bien moi sur la photo&nbsp;! 🙂","envie d'échanger&nbsp;? je réponds vite&nbsp;!"],
-      _:["une question&nbsp;? n'hésitez pas, écrivez-moi&nbsp;!","un clic sur moi… et hop, le formulaire de contact&nbsp;!"]};
+      _:["une question&nbsp;? n'hésitez pas, écrivez-moi&nbsp;!",...(sombre?["il se fait tard… j'ai baissé la lumière pour vous&nbsp;! 🌙"]:[]),"un clic sur moi… et hop, le formulaire de contact&nbsp;!"]};
     let heroIn=true,contactIn=false,lbOpen=false,shown=false,sec="",said=new Set(),n=0,hideT,sayT,idleT,talkT;
-    function say(list){if(!shown||n>=8)return;const fresh=list.filter(x=>!said.has(x));if(!fresh.length)return;const t=fresh[Math.floor(Math.random()*fresh.length)];said.add(t);n++;
+    function say(list){if(!shown||n>=8)return;// le premier message est toujours un bonjour (ou un bonsoir après 18h)
+      if(n===0&&!said.has(HELLO))list=[HELLO];
+      const fresh=list.filter(x=>!said.has(x));if(!fresh.length)return;const t=fresh[Math.floor(Math.random()*fresh.length)];said.add(t);n++;
       const tmp=document.createElement("div");tmp.innerHTML=t;const txt=tmp.textContent;
       const G=s=>window.Intl&&Intl.Segmenter?[...new Intl.Segmenter("fr",{granularity:"grapheme"}).segment(s)].map(x=>x.segment):Array.from(s);
       const esc=c=>c.replace(/&/g,"&amp;").replace(/</g,"&lt;");let k=0;
