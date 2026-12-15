@@ -124,7 +124,8 @@ section{scroll-margin-top:72px} /* les ancres ne passent pas sous l'en-tête col
 .hero{background:var(--red);color:var(--on-red);border-bottom:var(--stroke) solid var(--ink);padding-block:clamp(48px,8cqi,96px)}
 .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,5cqi,64px);align-items:center}
 .hero h1{font-size:clamp(46px,9cqi,112px);font-weight:900;line-height:.9;text-transform:lowercase;letter-spacing:-.04em}
-.hero h1 .w{display:inline-block;white-space:nowrap}
+.hero h1 .w,.services .h2 .w,.svc-t .w{display:inline-block;white-space:nowrap}
+.services .h2 .l,.svc-t .l{display:inline-block;transition:font-variation-settings .35s cubic-bezier(.2,.8,.2,1)}
 .hero h1 .l{display:inline-block;transition:font-variation-settings .35s cubic-bezier(.2,.8,.2,1)}
 .hero .lead{color:var(--on-red);opacity:.85}
 .sticker{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--on-red);border-radius:999px;padding:5px 14px;font-weight:600;font-size:14px;margin-bottom:22px;background:#fff0;}
@@ -150,7 +151,12 @@ section{scroll-margin-top:72px} /* les ancres ne passent pas sous l'en-tête col
 .pc[data-p="5"]{top:56%;left:14%;width:70%;transform:rotate(-1.5deg);z-index:5}
 .stk{position:absolute;z-index:6;text-decoration:none;font-family:var(--f-display);font-weight:900;color:#121212;text-transform:lowercase;letter-spacing:-.02em}
 .stk-count{top:1%;left:76%;width:92px;aspect-ratio:1;border-radius:50%;background:#121212;color:#f7f7f4;display:grid;place-content:center;text-align:center;font-size:13px;line-height:1;transform:rotate(-10deg)}
-.stk-count b{display:block;font-size:34px;color:var(--red)}
+.stk-count{z-index:35}  /* au-dessus des miniatures, même survolées ou déplacées */
+.eyes{display:flex!important;justify-content:center;gap:5px;margin:0 auto 7px;transform-origin:50% 60%}
+.eyes i{position:relative;display:block;width:21px;height:25px;border-radius:50%;background:#fff;overflow:hidden}
+.eyes i::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:11px;margin:-5.5px 0 0 -5px;border-radius:50%;background:#121212;
+  box-shadow:inset 2px -2px 0 #2b2b2b;translate:var(--ex,0px) var(--ey,0px);transition:translate .12s ease-out}
+.eyes i::before{content:"";position:absolute;z-index:1;left:55%;top:36%;width:3px;height:3px;border-radius:50%;background:#fff;translate:var(--ex,0px) var(--ey,0px);transition:translate .12s ease-out}
 
 /* ---------- créations (nuit) ---------- */
 .work{background:var(--night);color:var(--night-ink)}
@@ -424,7 +430,13 @@ img{max-width:100%}
   .anim-1 .pc:nth-child(4) img{animation-delay:.56s}.anim-1 .pc:nth-child(5) img{animation-delay:.68s}
   @keyframes stick{from{opacity:0;transform:translateY(-70px) rotate(-9deg) scale(1.18)}60%{opacity:1}to{transform:none}}
   .anim-1 .stk{animation:pop .5s cubic-bezier(.2,.9,.3,1.5) backwards}
-  .anim-1 .stk-count{animation-delay:1s}
+  .anim-1 .stk-count{animation:pop .5s cubic-bezier(.2,.9,.3,1.5) 1s backwards,bob 3.4s ease-in-out 1.5s infinite}
+  .stk-count{animation:bob 3.4s ease-in-out infinite}
+  @keyframes bob{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -9px;rotate:4deg}}
+  .eyes{animation:blink 4.6s infinite}
+  @keyframes blink{0%,92%,100%{scale:1 1}95%{scale:1 .08}}
+  .eyes:not(.track) i::after,.eyes:not(.track) i::before{animation:look 7s ease-in-out infinite}
+  @keyframes look{0%,18%,100%{translate:0 0}24%,40%{translate:-5px 2px}48%,64%{translate:5px 3px}70%,84%{translate:1px -5px}}
   @keyframes pop{from{opacity:0;scale:.4}to{opacity:1;scale:1}}
   .stk:hover{scale:1.08;transition:scale .2s}
   .anim-entry .site-head .brand > span:last-child{animation:slideIn .5s cubic-bezier(.2,.8,.2,1) .55s both}
@@ -600,7 +612,7 @@ img{max-width:100%}
         <a class="pc" data-p="3" href="#barois-maquettes"><img src="assets/thumbs/hero-barois.webp" alt="Site web Barois Events"></a>
         <a class="pc" data-p="4" href="#zangief"><img src="assets/thumbs/zangief-a.webp" alt="Zangief, le cyclone rouge"></a>
         <a class="pc" data-p="5" href="#breizh-cola"><img src="assets/thumbs/hero-breizh.webp" alt="Refonte Breizh Cola"></a>
-        <a class="stk stk-count" href="#creations"><b aria-hidden="true">👀</b>mes<br>projets ↓</a>
+        <a class="stk stk-count" href="#creations"><b class="eyes" aria-hidden="true"><i></i><i></i></b>mes<br>projets ↓</a>
       </div>
     </div>
   </section>
@@ -1248,6 +1260,25 @@ openFromHash();
   // une vague de graisse traverse le titre une fois l'entrée terminée (visible aussi sur téléphone)
   function wave(){if(reduce)return;L.forEach((l,k)=>{setTimeout(()=>{setW(l,300);setTimeout(()=>{if(!kPos)setW(l,900)},260)},k*45)})}
   window.__titleWave=wave;
+  // même effet de graisse sur les titres de « ce que je propose »
+  (function(){const sec=document.querySelector(".services");if(!sec)return;
+    const els=[sec.querySelector(".h2"),...sec.querySelectorAll(".svc-t")];
+    els.forEach(el=>{el.setAttribute("aria-label",el.textContent.replace(/^[^\p{L}]+/u,"").trim());
+      [...el.childNodes].filter(n=>n.nodeType===3&&n.textContent.trim()).forEach(n=>{const f=document.createElement("span");f.setAttribute("aria-hidden","true");
+        f.innerHTML=n.textContent.trim().replace("& ","&\u00a0").split(" ").map(w=>`<span class="w">${[...w].map(c=>`<span class="l">${c==="&"?"&amp;":c}</span>`).join("")}</span>`).join(" ");n.replaceWith(f)})});
+    const SL=[...sec.querySelectorAll(".h2 .l,.svc-t .l")];if(reduce)return;let pos=null,raf=0;
+    function k2(){raf=0;if(!pos)return;SL.forEach(l=>{const r=l.getBoundingClientRect(),R=parseFloat(getComputedStyle(l).fontSize)*1.4,
+      d=Math.hypot(r.left+r.width/2-pos[0],r.top+r.height/2-pos[1]),f=Math.max(0,1-d/R);setW(l,900-640*f*f)})}
+    sec.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;pos=[e.clientX,e.clientY];if(!raf)raf=requestAnimationFrame(k2)},{passive:true});
+    sec.addEventListener("pointerleave",()=>{pos=null;SL.forEach(l=>setW(l,900))});
+    // une vague traverse les titres la première fois que la section arrive à l'écran (visible aussi sur téléphone)
+    if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;io.disconnect();
+      SL.forEach((l,k)=>setTimeout(()=>{setW(l,300);setTimeout(()=>{if(!pos)setW(l,900)},260)},300+k*22))},{threshold:.3});io.observe(sec.querySelector(".svc-list"))}})();
+  // pastille « mes projets » : les yeux suivent la souris
+  (function(){const eyes=document.querySelector(".stk-count .eyes");if(!eyes||reduce||!matchMedia("(pointer:fine)").matches)return;let raf=0,ev=null;
+    addEventListener("pointermove",e=>{ev=e;if(!raf)raf=requestAnimationFrame(()=>{raf=0;const r=eyes.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+      const dx=ev.clientX-(r.left+r.width/2),dy=ev.clientY-(r.top+r.height/2),d=Math.hypot(dx,dy)||1,m=Math.min(5,d/30);
+      eyes.classList.add("track");eyes.style.setProperty("--ex",(dx/d*m).toFixed(1)+"px");eyes.style.setProperty("--ey",(dy/d*m).toFixed(1)+"px")})},{passive:true})})();
   function stickers(){root.classList.remove("anim-1");void root.offsetWidth;root.classList.add("anim-1");setTimeout(wave,1300)}
 
   // --- écran d'entrée
