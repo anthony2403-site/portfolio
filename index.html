@@ -1336,11 +1336,11 @@ openFromHash();
   // petit compagnon : quand la pastille du haut sort de l'écran, elle tombe dans le coin et glisse des messages
   (function(){const B=$("#buddy"),btn=B.querySelector(".buddy-btn"),bub=$("#bubble"),stk=document.querySelector(".stk-count");if(!B||!stk)return;
     let off=false;try{off=sessionStorage.getItem("aj-buddy-off")==="1"}catch(e){}
-    const LINES={creations:["psst… tu regardes quoi&nbsp;? 👀","clique sur un projet, y'a les coulisses","ça te plaît&nbsp;? on peut faire pareil pour toi"],
-      services:["un de ces trucs te parle&nbsp;? on en discute","un projet en tête&nbsp;? clique sur moi"],
-      parcours:["je cherche un poste sur la côte d'azur 🌊","en poste ou en freelance, les deux me vont"],
-      apropos:["oui, c'est bien moi sur la photo 😄","alors, on se rencontre quand&nbsp;?"],
-      _:["je mords pas, écris-moi&nbsp;!","un projet&nbsp;? clique sur moi, je t'emmène au formulaire"]};
+    const LINES={creations:["bonjour&nbsp;! je vous accompagne pendant la visite 👋","cliquez sur un projet pour voir le brief et les coulisses","un projet vous plaît&nbsp;? je peux faire la même chose pour vous"],
+      services:["une de ces prestations vous intéresse&nbsp;? parlons-en","vous avez un projet en tête&nbsp;? cliquez sur moi"],
+      parcours:["je recherche un poste sur la Côte d'Azur","ouvert à un poste comme à des missions en freelance"],
+      apropos:["oui, c'est bien moi sur la photo 🙂","envie d'échanger&nbsp;? je réponds rapidement"],
+      _:["une question&nbsp;? n'hésitez pas à m'écrire","cliquez sur moi pour accéder au formulaire de contact"]};
     let heroIn=true,contactIn=false,lbOpen=false,shown=false,sec="",said=new Set(),n=0,hideT,sayT,idleT,talkT;
     function say(list){if(!shown||n>=8)return;const fresh=list.filter(x=>!said.has(x));if(!fresh.length)return;const t=fresh[Math.floor(Math.random()*fresh.length)];said.add(t);n++;
       const tmp=document.createElement("div");tmp.innerHTML=t;const txt=tmp.textContent;
@@ -1381,7 +1381,7 @@ openFromHash();
       if(shown){clearTimeout(sayT);sayT=setTimeout(()=>say(LINES[sec]||LINES._),900)}}),{rootMargin:"-45% 0px -45% 0px"});
     ["creations","services","parcours","apropos"].forEach(id=>{const el=document.getElementById(id);if(el)io.observe(el)});
     bub.onclick=()=>btn.click();
-    btn.addEventListener("pointerenter",()=>{if(!bub.classList.contains("on"))say(["clique, je t'emmène au formulaire 👉"])});
+    btn.addEventListener("pointerenter",()=>{if(!bub.classList.contains("on"))say(["cliquez ici pour me contacter 👉"])});
     B.querySelector(".buddy-x").onclick=()=>{off=true;try{sessionStorage.setItem("aj-buddy-off","1")}catch(e){}update()};
   })();
   function stickers(){root.classList.remove("anim-1");void root.offsetWidth;root.classList.add("anim-1");setTimeout(wave,1300)}
