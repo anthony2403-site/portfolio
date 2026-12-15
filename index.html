@@ -116,6 +116,7 @@ section{scroll-margin-top:72px} /* les ancres ne passent pas sous l'en-tête col
 .hero{background:var(--red);color:var(--on-red);border-bottom:var(--stroke) solid var(--ink);padding-block:clamp(48px,8cqi,96px)}
 .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,5cqi,64px);align-items:center}
 .hero h1{font-size:clamp(46px,9cqi,112px);font-weight:900;line-height:.9;text-transform:lowercase;letter-spacing:-.04em}
+.hero h1 .l{display:inline-block;transition:font-variation-settings .35s cubic-bezier(.2,.8,.2,1)}
 .hero .lead{color:var(--on-red);opacity:.85}
 .sticker{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--on-red);border-radius:999px;padding:5px 14px;font-weight:600;font-size:14px;margin-bottom:22px;background:#fff0;}
 .sticker::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--on-red)}
@@ -126,6 +127,10 @@ section{scroll-margin-top:72px} /* les ancres ne passent pas sous l'en-tête col
 .pile{position:relative;aspect-ratio:1/0.9;min-width:0;isolation:isolate}  /* les miniatures restent sous la barre de navigation */
 .pc{position:absolute;width:64%;aspect-ratio:16/9;transition:top .7s cubic-bezier(.5,0,.2,1),left .7s cubic-bezier(.5,0,.2,1),width .7s cubic-bezier(.5,0,.2,1),transform .7s cubic-bezier(.5,0,.2,1)}
 .pc{cursor:pointer}
+@media (hover:hover) and (pointer:fine){.pc{cursor:grab}}
+.pc.grab{cursor:grabbing;z-index:30!important;transition:none}
+.pc.grab img{box-shadow:0 26px 40px -10px rgb(0 0 0 / .45)}
+.pc.back{transition:translate .6s cubic-bezier(.3,1.6,.5,1),rotate .6s cubic-bezier(.3,1.6,.5,1),top .7s cubic-bezier(.5,0,.2,1),left .7s cubic-bezier(.5,0,.2,1),width .7s cubic-bezier(.5,0,.2,1),transform .7s cubic-bezier(.5,0,.2,1)}
 .pile .pc:hover,.pile .pc:focus-visible{z-index:20;transform:rotate(0deg) scale(1.07);transition-duration:.25s}
 .pc:focus-visible{outline:3px solid #121212;outline-offset:4px;border-radius:18px}
 .pc img{display:block;width:100%;height:100%;object-fit:cover;border:3px solid #121212;border-radius:16px;background:#121212;box-shadow:0 10px 0 -2px rgb(0 0 0 / .18)}
@@ -273,6 +278,10 @@ footer .brand .tile{width:40px}
 .lb .todo{color:var(--muted);background:repeating-linear-gradient(-45deg,transparent 0 10px,var(--soft) 10px 11px)}
 .lb .todo span{background:var(--paper)}
 .lb-skills{display:grid;gap:10px}
+.lb-brief{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px 22px;border-block:2px solid var(--ink);padding:12px 0}
+.lb-brief p{margin:0;font-size:15px;line-height:1.4}
+@media (max-width:640px){.lb-brief{order:1}#lb-desc,.lb-skills,.lb-links,.lb-nav{order:2}} /* sur téléphone, les visuels d'abord */
+.lb-brief .lb-k{margin-bottom:3px;color:var(--red)}
 .lb-k{display:block;font-family:var(--f-mono);font-size:12px;color:var(--muted);margin-bottom:6px}
 .lb-chips{display:flex;flex-wrap:wrap;gap:6px}
 .lb-chips span{border:1.5px solid var(--ink);border-radius:8px;padding:3px 10px;font-size:14px;font-weight:500}
@@ -660,6 +669,7 @@ img{max-width:100%}
       <div><span class="label" id="lb-eyebrow"></span><h3 id="lb-title" style="margin-top:6px"></h3></div>
       <button class="btn sm" id="lb-close">fermer</button>
     </div>
+    <div class="lb-brief" id="lb-brief" hidden></div>
     <div id="lb-media"></div>
     <p id="lb-desc" style="margin:0;color:var(--muted)"></p>
     <div class="lb-skills" id="lb-skills" hidden></div>
@@ -695,7 +705,10 @@ const PICKLE="Miniature réalisée pour une vidéo de la chaîne Warhammer 40k P
 // ordre = du plus récent au plus ancien
 // compétences et logiciels mis en avant dans la visionneuse
 const MINI={skills:["Composition & mise en scène","Détourage & photomontage","Typographie d'impact","Colorimétrie & retouche","Lisibilité en petit format"],tools:["Photoshop"]};
-const ITEMS=[
+// dans chaque poste, les projets les plus récents passent devant (à année égale, l'ordre écrit est gardé)
+function byRecent(L){const jo=[...new Set(L.map(o=>o.job))];
+  return L.map((o,k)=>[o,k]).sort((a,b)=>jo.indexOf(a[0].job)-jo.indexOf(b[0].job)||(b[0].y||0)-(a[0].y||0)||a[1]-b[1]).map(x=>x[0])}
+const ITEMS=byRecent([
   {t:"La vraie force de Ferrus Manus",job:"yt",fmt:"mini",client:"Pickle W40",s:"ferrus-manus",y:2026,...MINI,
     imgs:["assets/pickle-ferrus-b.webp","assets/pickle-ferrus-a.webp"],
     desc:"Deux propositions de miniature pour une vidéo à paraître sur la chaîne Warhammer 40k Pickle W40. La version finale n'est pas encore choisie.",links:[["chaîne Pickle W40",CH.pickle]]},
@@ -711,7 +724,9 @@ const ITEMS=[
     desc:"Deux propositions de miniature pour une vidéo Street Fighter à paraître. La version finale n'est pas encore choisie.",links:[["chaîne Pickle W40",CH.pickle]]},
   {t:"Il est de retour en 2026 ! Deck Exodia instoppable",left:true,job:"yt",fmt:"mini",client:"Jettgames",s:"exodia",y:2026,...MINI,img:"assets/jett-heart-of-gaia.webp",
     desc:"Miniature réalisée pour une vidéo Yu-Gi-Oh! Master Duel de la chaîne Jettgames.",links:[["voir la vidéo","https://www.youtube.com/watch?v=OEIveG9EdMA"],["chaîne Jettgames",CH.jett]]},
-  {t:"Les Eaux Lympiades 2025",y:2025,job:"eau",client:"Eau d'Azur",s:"eaux-lympiades",parts:[
+  {t:"Les Eaux Lympiades 2025",y:2025,job:"eau",client:"Eau d'Azur",s:"eaux-lympiades",
+    brief:{demande:"Habiller l'événement interne d'Eau d'Azur à l'hippodrome de Cagnes-sur-Mer.",livre:"Logo-écusson et charte, visuels d'annonce, posts pour les agents, bons cadeaux imprimés."},
+    parts:[
     {n:"Identité & annonces",fmt:"id",s:"eaux-lympiades-identite",set:["assets/eau/annonce-logo.webp","assets/eau/logo-eaux-lympiades.webp?v=2","assets/eau/annonce-personnage.webp","assets/eau/compte-a-rebours.webp","assets/eau/gabarit-infos.webp"]},
     {n:"Posts réseaux sociaux",fmt:"rs",s:"posts-eaux-lympiades",set:["assets/eau/post-kit.webp","assets/eau/post-tombola.webp","assets/eau/post-capitaines.webp"]},
     {n:"Bons cadeaux",fmt:"event",s:"bons-cadeaux",set:["assets/eau/bon-tennis.webp","assets/eau/bon-padel.webp"]}],
@@ -732,7 +747,9 @@ const ITEMS=[
   {t:"Panneaux de chantier · Votre Métropole en action",y:2025,job:"eau",fmt:"event",client:"Eau d'Azur",s:"panneaux-chantier",set:["assets/eau/voirie-nice.webp","assets/eau/voirie-colomars.webp"],tall:true,
     desc:"Panneaux de voirie au format 120 × 160 cm, posés sur les chantiers de renouvellement du réseau d'eau potable à Nice et à Colomars en 2025.",
     skills:["Print grand format","Mise en page","Déclinaison"],tools:["Illustrator","InDesign"]},
-  {t:"Site web Barois Events",y:2025,job:"ecole",client:"Projet de fin d'année",s:"barois-events",parts:[
+  {t:"Site web Barois Events",y:2025,job:"ecole",client:"Projet de fin d'année",s:"barois-events",
+    brief:{demande:"Concevoir le site de Barois Events, prestataire son, lumière et matériel pour l'événementiel.",role:"Projet en équipe : un peu de tout, surtout l'intégration WordPress après les wireframes.",livre:"Wireframes et maquettes de toutes les pages (ordinateur, tablette, mobile), puis intégration WordPress."},
+    parts:[
     {n:"Maquettes",fmt:"ui",s:"barois-maquettes",scroll:true,set:["assets/barois/barois-cover.webp","assets/barois/full/accueil.webp","assets/barois/full/prestations-techniques.webp","assets/barois/full/prestations-artistiques.webp","assets/barois/full/installation.webp","assets/barois/full/kit-soiree.webp","assets/barois/full/location.webp","assets/barois/full/produit.webp","assets/barois/full/a-propos.webp","assets/barois/full/contact.webp","assets/barois/full/tablette-accueil.webp","assets/barois/full/tablette-prestations.webp","assets/barois/full/tablette-produit.webp","assets/barois/full/mobile-accueil.webp","assets/barois/full/mobile-prestations.webp","assets/barois/full/mobile-installation.webp","assets/barois/full/mobile-location.webp","assets/barois/full/mobile-a-propos.webp","assets/barois/full/mobile-contact.webp"]},
     {n:"Wireframes",fmt:"ui",s:"barois-wireframes",scroll:true,set:["assets/barois/wf/full/accueil.webp","assets/barois/wf/full/prestations-techniques.webp","assets/barois/wf/full/prestations-artistiques.webp","assets/barois/wf/full/installation.webp","assets/barois/wf/full/kit-soiree.webp","assets/barois/wf/full/location.webp","assets/barois/wf/full/a-propos.webp","assets/barois/wf/full/contact.webp","assets/barois/wf/full/tablette-accueil.webp","assets/barois/wf/full/tablette-prestations.webp","assets/barois/wf/full/tablette-produit.webp","assets/barois/wf/full/mobile-accueil.webp","assets/barois/wf/full/mobile-prestations.webp","assets/barois/wf/full/mobile-installation.webp","assets/barois/wf/full/mobile-location.webp","assets/barois/wf/full/mobile-contact.webp"]}],
     desc:"Projet de fin d'année réalisé en équipe pour Barois Events, prestataire de sonorisation, éclairage et location de matériel pour l'événementiel : wireframes puis maquettes du site, toutes les pages en version ordinateur, tablette et mobile.",role:"un peu de tout, surtout l'intégration sur WordPress après les wireframes.",
@@ -740,7 +757,9 @@ const ITEMS=[
   {t:"Onsurfskate Community · charte graphique",job:"ecole",fmt:"id",client:"Ydays",s:"onsurfskate",y:2025,set:["assets/onsurf/charte-complete.webp","assets/onsurf/banniere.webp","assets/onsurf/logo-mascotte.webp","assets/onsurf/textile.webp","assets/onsurf/couleurs-typo.webp"],
     desc:"Projet Ydays (projet d'école hebdomadaire, tous les mercredis) pour Onsurfskate, une marque qui organise aussi des événements de skate, roller, etc. J'ai réalisé la charte graphique : logo et écriteau « ride the moment », mascotte avec casque pour un message de sécurité et rollers pour inclure de nouveaux riders, badges, mises en situation textile, couleurs et typographies.",
     skills:["Charte graphique","Logo","Mascotte","Mise en situation"],tools:["Illustrator","Photoshop"]},
-  {t:"Refonte Breizh Cola",y:2025,job:"ecole",client:"Projet d'école",s:"breizh-cola",parts:[
+  {t:"Refonte Breizh Cola",y:2025,job:"ecole",client:"Projet d'école",s:"breizh-cola",
+    brief:{demande:"Refondre l'identité de Breizh Cola (projet d'école, refonte fictive).",role:"Tout le projet, seul, du logo aux posts.",livre:"Logo décliné en 4 saveurs, campagne d'affichage en abribus, posts Instagram."},
+    parts:[
     {n:"Logo & gamme",fmt:"id",s:"breizh-cola-logo",set:["assets/breizh/logo-gamme.webp","assets/breizh/logo-classique.webp","assets/breizh/logo-cherry.webp","assets/breizh/logo-light.webp","assets/breizh/logo-zero.webp"]},
     {n:"Campagne d'affichage",fmt:"event",s:"breizh-cola-affiches",tall:true,set:["assets/breizh/mockup-salut-1.webp","assets/breizh/affiche-salut.webp","assets/breizh/affiche-stevia.webp","assets/breizh/mockup-stevia-1.webp","assets/breizh/affiche-salut-bulles.webp","assets/breizh/mockup-stevia-2.webp","assets/breizh/affiche-salut-v2.webp","assets/breizh/mockup-stevia-nuit.webp","assets/breizh/mockup-salut-nuit.webp","assets/breizh/banniere.webp"]},
     {n:"Posts Instagram",fmt:"rs",s:"breizh-cola-instagram",set:["assets/breizh/post-cherry.webp","assets/breizh/post-stevia.webp","assets/breizh/post-zero.webp","assets/breizh/instagram-profil.webp","assets/breizh/instagram-post.webp"]}],
@@ -756,7 +775,7 @@ const ITEMS=[
     desc:`Clip vidéo « Chromatique » réalisé avec Shiraw (${SHIRAW}).`,embed:"eoXSgYg2Ug0",links:[["regarder le clip","https://www.youtube.com/watch?v=eoXSgYg2Ug0"],["@shir4w sur instagram","https://www.instagram.com/shir4w/"]]},
   {t:"Chromatique · cover Instagram",job:"perso",fmt:"rs",client:"Projet perso",s:"chromatique-cover",y:2026,skills:["Composition verticale","Typographie","Retouche & texture","Format réseaux sociaux"],tools:["Photoshop"],img:"assets/chromatique-cover.webp",tall:true,
     desc:`Visuel vertical créé pour annoncer le clip « Chromatique » sur Instagram, réalisé avec Shiraw (${SHIRAW}).`,links:[["regarder le clip","https://www.youtube.com/watch?v=eoXSgYg2Ug0"],["@shir4w sur instagram","https://www.instagram.com/shir4w/"]]}
-].map((o,i)=>({...o,id:i}));
+]).map((o,i)=>({...o,id:i}));
 // projets regroupés : une seule carte, des sous-parties (onglets) dans la visionneuse
 ITEMS.forEach(i=>{if(i.parts){i.fmts=[...new Set(i.parts.map(p=>p.fmt))];i.fmt=i.fmts[0];i.set=i.parts[0].set;
   i.nVis=i.parts.reduce((a,p)=>a+p.set.length,0)}else i.fmts=[i.fmt]});
@@ -908,17 +927,26 @@ function showLb(){const i=current[lbIdx],f=fmtOf(i.fmt);
   if(i.parts)$("#lb-eyebrow").textContent=`${i.client}${i.y?" · "+i.y:""} · ${fmtOf(i.parts[lbPart].fmt).name.toLowerCase()}`;
   bindSet();
   if(EMBED_VIDEOS&&i.embed) $("#lb-media").innerHTML=`<iframe class="thumb" src="https://www.youtube-nocookie.com/embed/${i.embed}" title="${i.t}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="border:0"></iframe>`;
-  $("#lb-desc").innerHTML=(i.desc||"Visuel à venir. Contexte à rédiger : client, objectif, contraintes, résultat.")+(i.role?`<br><strong style="color:var(--ink)">Mon rôle :</strong> ${i.role}`:"");
+  // résumé express en tête (la demande / mon rôle / livré) pour une lecture en 10 secondes
+  const B=i.brief;$("#lb-brief").hidden=!B;
+  $("#lb-brief").innerHTML=B?[["la demande",B.demande],["mon rôle",B.role],["livré",B.livre]].filter(x=>x[1]).map(([k,v])=>`<div><span class="lb-k">${k}</span><p>${v}</p></div>`).join(""):"";
+  $("#lb-desc").innerHTML=(i.desc||"Visuel à venir. Contexte à rédiger : client, objectif, contraintes, résultat.")+(i.role&&!(B&&B.role)?`<br><strong style="color:var(--ink)">Mon rôle :</strong> ${i.role}`:"");
   $("#lb-skills").innerHTML=(i.skills?`<div><span class="lb-k">compétences</span><div class="lb-chips">${i.skills.map(x=>`<span>${x}</span>`).join("")}</div></div>`:"")
     +(i.tools?`<div><span class="lb-k">logiciels</span><div class="lb-chips tools">${i.tools.map(x=>`<span>${x}</span>`).join("")}</div></div>`:"");
   $("#lb-skills").hidden=!i.skills&&!i.tools;
   $("#lb-links").innerHTML=(i.links||[]).map(([l,u])=>`<a class="btn sm" href="${u}" target="_blank" rel="noopener">${l} ↗</a>`).join("")
+    +`<button type="button" class="btn sm" id="lb-share" data-u="https://anthonyjacquinot.fr/projets/${i.s}/">copier le lien du projet</button>`
 ;
   // l'adresse de la page suit le projet ouvert (#vashtorr…), on peut la copier telle quelle
   const slug=i.parts?(i.parts[lbPart].s||i.s):i.s;
   if(slug)history.replaceState(null,"","#"+slug);
   else if(location.hash)history.replaceState(null,"",location.pathname+location.search)}
 $("#lb-close").onclick=closeLb;
+// le lien copié mène à la page du projet : en partage (LinkedIn, mail…) l'aperçu montre le bon visuel
+$("#lb-links").addEventListener("click",e=>{const b=e.target.closest("#lb-share");if(!b)return;const u=b.dataset.u;
+  const ok=()=>{b.textContent="lien copié ✓";setTimeout(()=>b.textContent="copier le lien du projet",1800)};
+  if(navigator.share&&matchMedia("(pointer:coarse)").matches)navigator.share({title:$("#lb-title").textContent,url:u}).catch(()=>{});
+  else if(navigator.clipboard)navigator.clipboard.writeText(u).then(ok,()=>prompt("Lien du projet :",u));else prompt("Lien du projet :",u)});
 $("#zoom").onclick=e=>{if(!e.target.closest(".zoom img")||e.target.closest(".zoom-x"))closeZoom();else e.target.classList.toggle("big")};
 $("#lb").onclick=e=>{if(e.target.id==="lb")closeLb()};
 $("#lb-prev").onclick=()=>{lbIdx=(lbIdx-1+current.length)%current.length;lbPart=partFor(current[lbIdx]);showLb()};
@@ -1005,8 +1033,22 @@ openFromHash();
   const h1=document.querySelector(".hero h1"),txt=h1.textContent;
   // titre découpé en mots pour l'animation stickers (le texte reste identique pour Google et les lecteurs d'écran)
   h1.setAttribute("aria-label",txt);
-  h1.innerHTML=txt.replace("& ","&\u00a0").split(" ").map((w,i)=>`<span class="w" aria-hidden="true" style="animation-delay:${.08+i*.09}s">${w.replace("&","&amp;")}</span>`).join(" ");
-  function stickers(){root.classList.remove("anim-1");void root.offsetWidth;root.classList.add("anim-1")}
+  // chaque mot est découpé en lettres : leur graisse varie sous la souris (typographie animée)
+  h1.innerHTML=txt.replace("& ","&\u00a0").split(" ").map((w,i)=>`<span class="w" aria-hidden="true" style="animation-delay:${.08+i*.09}s">${[...w].map(c=>`<span class="l">${c==="&"?"&amp;":c}</span>`).join("")}</span>`).join(" ");
+  // --- typographie animée : les lettres proches du curseur s'affinent, puis reprennent leur graisse
+  const L=[...h1.querySelectorAll(".l")];let LC=null,kRaf=0,kPos=null;
+  const measure=()=>{LC=L.map(l=>{const r=l.getBoundingClientRect();return [r.left+r.width/2+scrollX,r.top+r.height/2+scrollY]})};
+  const setW=(l,w)=>l.style.fontVariationSettings=w>=899?"":`"wght" ${w|0}`;
+  function kinetic(){kRaf=0;if(!kPos)return;const R=parseFloat(getComputedStyle(h1).fontSize)*1.5;
+    L.forEach((l,k)=>{const d=Math.hypot(LC[k][0]-kPos[0],LC[k][1]-kPos[1]),f=Math.max(0,1-d/R);setW(l,900-640*f*f)})}
+  if(!reduce){const hero=document.querySelector(".hero");
+    hero.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;if(!LC)measure();kPos=[e.pageX,e.pageY];if(!kRaf)kRaf=requestAnimationFrame(kinetic)});
+    hero.addEventListener("pointerleave",()=>{kPos=null;LC=null;L.forEach(l=>setW(l,900))});
+    addEventListener("resize",()=>LC=null);}
+  // une vague de graisse traverse le titre une fois l'entrée terminée (visible aussi sur téléphone)
+  function wave(){if(reduce)return;L.forEach((l,k)=>{setTimeout(()=>{setW(l,300);setTimeout(()=>{if(!kPos)setW(l,900)},260)},k*45)})}
+  window.__titleWave=wave;
+  function stickers(){root.classList.remove("anim-1");void root.offsetWidth;root.classList.add("anim-1");setTimeout(wave,1300)}
 
   // --- écran d'entrée
   const gate=document.getElementById("gate"),gbtn=document.getElementById("gate-btn"),gtile=document.getElementById("gate-tile");
@@ -1049,8 +1091,23 @@ openFromHash();
   const pcs=[...document.querySelectorAll(".pile .pc")];let heroSeen=true,pileHover=false;
   const pileEl=document.getElementById("pile");pileEl.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")pileHover=true});pileEl.addEventListener("pointerleave",()=>pileHover=false);
   if("IntersectionObserver" in window)new IntersectionObserver(e=>heroSeen=e[0].isIntersecting).observe(document.querySelector(".pile"));
+  // miniatures de l'accueil : on peut les attraper à la souris et les lancer, elles reviennent dans la pile
+  let dragging=null;
+  pcs.forEach(pc=>{pc.draggable=false;pc.querySelector("img").draggable=false;
+    pc.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse"||e.button!==0||reduce)return;
+      const s={pc,x:e.clientX,y:e.clientY,moved:false};dragging=s;pc.setPointerCapture(e.pointerId)});
+    pc.addEventListener("pointermove",e=>{const s=dragging;if(!s||s.pc!==pc)return;const dx=e.clientX-s.x,dy=e.clientY-s.y;
+      if(!s.moved&&Math.hypot(dx,dy)<6)return;
+      if(!s.moved){s.moved=true;pc.classList.add("grab")}
+      pc.style.translate=`${dx}px ${dy}px`;pc.style.rotate=`${Math.max(-12,Math.min(12,dx/18))}deg`});
+    const end=()=>{const s=dragging;if(!s||s.pc!==pc)return;dragging=null;
+      if(s.moved){pc.classList.remove("grab");pc.classList.add("back");pc.style.translate="";pc.style.rotate="";
+        const ac=new AbortController();setTimeout(()=>ac.abort(),300); // le clic qui suit un lâcher n'ouvre pas le projet
+        pc.addEventListener("click",ev=>{ev.preventDefault();ev.stopImmediatePropagation()},{capture:true,once:true,signal:ac.signal});
+        setTimeout(()=>pc.classList.remove("back"),700)}};
+    pc.addEventListener("pointerup",end);pc.addEventListener("pointercancel",end)});
   setInterval(()=>{if(!heroSeen||document.hidden||root.classList.contains("gating"))return;
-    if(pileHover)return;
+    if(pileHover||dragging)return;
     pcs.forEach(pc=>{const n=+pc.dataset.p;pc.dataset.p=n===5?1:n+1})},4000);
   // --- apparition au défilement : seuls les éléments encore sous l'écran attendent
   let rio;
