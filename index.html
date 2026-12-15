@@ -575,8 +575,8 @@ img{max-width:100%}
       <div class="bar">
         <span class="count" id="count"></span>
         <div class="seg" role="group" aria-label="Affichage">
-          <button id="d-grid" aria-pressed="true">grille</button>
-          <button id="d-group" aria-pressed="false">par poste</button>
+          <button id="d-group" aria-pressed="true">par poste</button>
+          <button id="d-grid" aria-pressed="false">grille</button>
         </div>
       </div>
       <div id="results"></div>
@@ -626,7 +626,7 @@ img{max-width:100%}
           <h2 class="h2" style="margin-top:8px">qui je suis</h2></div>
         </div>
         <p class="lead">Je suis graphiste et designer UI, basé à Cannes. Après un BTS Communication et un Bachelor Créa-Design UX/UI à Ynov Sophia, j'ai passé trois ans en alternance, la dernière comme graphiste chez Eau d'Azur.</p>
-        <p class="lead">En parallèle, je crée des miniatures YouTube pour des chaînes gaming comme Pickle W40 et Jettgames. Je cherche aujourd'hui un poste de graphiste sur la Côte d'Azur.</p>
+        <p class="lead">En parallèle, je crée des miniatures YouTube. Je cherche aujourd'hui un poste de graphiste sur la Côte d'Azur.</p>
         <div class="facts">
           <div>
             <h3>logiciels</h3>
@@ -725,7 +725,7 @@ img{max-width:100%}
 <script>
 const JOBS=[
   {id:"yt",name:"Freelance YouTube",role:"Miniaturiste YouTube",org:"Freelance · créateurs de contenu",date:"freelance",
-   tasks:["Création de miniatures YouTube","Adaptation à l'identité visuelle de chaque chaîne","Plus de 156 000 vues cumulées sur les vidéos sorties (décembre 2026)"]},
+   tasks:["Création de miniatures YouTube","Adaptation à l'identité visuelle de chaque chaîne","Plus de 156 000 vues cumulées sur les vidéos sorties"]},
   {id:"eau",name:"Eau d'Azur",role:"Graphiste",org:"Eau d'Azur · Régie de l'eau et de l'assainissement, Métropole Nice Côte d'Azur",date:"sept 2024 — 2025",alt:true,
    tasks:["Création d'infographies digitales","Design graphique & identité visuelle","Création digitale & multimédia"]},
   // Fun City : visible dans le parcours seulement ; les filtres l'ajouteront quand des créations seront en ligne
@@ -826,7 +826,7 @@ ITEMS.forEach(i=>{if(i.parts){i.fmts=[...new Set(i.parts.map(p=>p.fmt))];i.fmt=i
 const hasF=(i,f)=>i.fmts.includes(f);
 const JOBS_FILTER=JOBS.filter(j=>ITEMS.some(i=>i.job===j.id)).concat([{id:"ecole",name:"Projets d'école",role:"Projets d'école",date:"Sophia Ynov Campus"},{id:"perso",name:"Projets perso",role:"Projets perso",date:"vidéo"}]);
 
-const state={job:"all",fmt:"all",view:"grid"};
+const state={job:"all",fmt:"all",view:"group"}; // vue de départ : classée par poste
 const $=s=>document.querySelector(s);
 const fmtOf=id=>FMTS.find(f=>f.id===id);
 
@@ -918,7 +918,7 @@ function render(){
     dropNext=false}
   else{r.innerHTML=JOBS_FILTER.filter(j=>current.some(i=>i.job===j.id)).map(j=>{
     const its=current.filter(i=>i.job===j.id);
-    return `<div class="group"><div class="group-head"><h3>${j.role} · ${j.name}</h3><span class="count">${j.date} · ${its.length} projet${its.length>1?"s":""}</span></div><div class="grid">${its.map(card).join("")}</div></div>`}).join("")}
+    return `<div class="group"><div class="group-head"><h3>${j.role===j.name?j.role:j.role+" · "+j.name}</h3><span class="count">${j.date} · ${its.length} projet${its.length>1?"s":""}</span></div><div class="grid">${its.map(card).join("")}</div></div>`}).join("")}
   // le site est agrandi (zoom) sur les grands écrans : on ramène les écarts mesurés à l'échelle des cartes
   const Z=parseFloat(getComputedStyle(document.documentElement).zoom)||1;
   if(flipNext&&!matchMedia("(prefers-reduced-motion:reduce)").matches){r.dataset.flip=Date.now();r.querySelectorAll(".card").forEach((c,k)=>{const b=c.getBoundingClientRect();let a=before.get(c.dataset.id);
@@ -981,7 +981,7 @@ function showLb(){const i=current[lbIdx],f=fmtOf(i.fmt);
   // résumé express en tête (la demande / mon rôle / livré) pour une lecture en 10 secondes
   const B=i.brief;$("#lb-brief").hidden=!B;
   $("#lb-brief").innerHTML=B?[["la demande",B.demande],["mon rôle",B.role],["livré",B.livre]].filter(x=>x[1]).map(([k,v])=>`<div><span class="lb-k">${k}</span><p>${v}</p></div>`).join(""):"";
-  $("#lb-desc").innerHTML=(i.desc||"Visuel à venir. Contexte à rédiger : client, objectif, contraintes, résultat.")+(i.views?`<br><strong style="color:var(--ink)">▷ ${i.views} vues sur YouTube</strong> <span style="font-size:13px">(relevé de décembre 2026)</span>`:"")+(i.role&&!(B&&B.role)?`<br><strong style="color:var(--ink)">Mon rôle :</strong> ${i.role}`:"");
+  $("#lb-desc").innerHTML=(i.desc||"Visuel à venir. Contexte à rédiger : client, objectif, contraintes, résultat.")+(i.views?`<br><strong style="color:var(--ink)">▷ ${i.views} vues sur YouTube</strong>`:"")+(i.role&&!(B&&B.role)?`<br><strong style="color:var(--ink)">Mon rôle :</strong> ${i.role}`:"");
   $("#lb-skills").innerHTML=(i.skills?`<div><span class="lb-k">compétences</span><div class="lb-chips">${i.skills.map(x=>`<span>${x}</span>`).join("")}</div></div>`:"")
     +(i.tools?`<div><span class="lb-k">logiciels</span><div class="lb-chips tools">${i.tools.map(x=>`<span>${x}</span>`).join("")}</div></div>`:"");
   $("#lb-skills").hidden=!i.skills&&!i.tools;

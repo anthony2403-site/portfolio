@@ -142,7 +142,7 @@ for n, i in enumerate(items):
     B = i.get("brief") or {}
     brief = "".join(f'<div><span class="k">{k}</span><p>{E(v)}</p></div>' for k, v in [("la demande", B.get("demande")), ("mon rôle", B.get("role")), ("livré", B.get("livre"))] if v)
     role = i.get("role") if not B.get("role") else None
-    views = f'<p class="views">▷ {E(i["views"])} vues sur YouTube <span class="eyebrow">(relevé de décembre 2026)</span></p>' if i.get("views") else ""
+    views = f'<p class="views">▷ {E(i["views"])} vues sur YouTube</p>' if i.get("views") else ""
     skills = f'<div><span class="k">compétences</span><div class="chips">{"".join(f"<span>{E(x)}</span>" for x in i["skills"])}</div></div>' if i.get("skills") else ""
     tools = f'<div><span class="k">logiciels</span><div class="chips tools">{"".join(f"<span>{E(x)}</span>" for x in i["tools"])}</div></div>' if i.get("tools") else ""
     links = "".join(f'<a class="btn" href="{E(u)}" target="_blank" rel="noopener">{E(l)} ↗</a>' for l, u in (i.get("links") or []))
