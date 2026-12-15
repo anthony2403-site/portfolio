@@ -7,19 +7,25 @@
 <meta property="og:title" content="Anthony Jacquinot · Graphiste & designer UI">
 <meta property="og:description" content="Anthony Jacquinot, graphiste et designer UI à Cannes : identité visuelle, print & affichage, réseaux sociaux, UI et miniatures YouTube.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://anthonyjacquinot.fr/assets/og-image.png">
+<meta property="og:image" content="https://anthonyjacquinot.fr/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Anthony Jacquinot, graphiste & designer UI à Cannes">
+<meta property="og:locale" content="fr_FR">
 <meta property="og:url" content="https://anthonyjacquinot.fr/">
 <link rel="canonical" href="https://anthonyjacquinot.fr/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/assets/favicon.png?v=4">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Anthony Jacquinot","jobTitle":"Graphiste & designer UI",
-"url":"https://anthonyjacquinot.fr/","image":"https://anthonyjacquinot.fr/assets/og-image.png",
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebSite","@id":"https://anthonyjacquinot.fr/#site","url":"https://anthonyjacquinot.fr/","name":"Anthony Jacquinot · Graphiste & designer UI","inLanguage":"fr","author":{"@id":"https://anthonyjacquinot.fr/#me"}},
+{"@type":"Person","@id":"https://anthonyjacquinot.fr/#me","name":"Anthony Jacquinot","jobTitle":"Graphiste & designer UI",
+"url":"https://anthonyjacquinot.fr/","image":"https://anthonyjacquinot.fr/assets/og-image.jpg",
 "address":{"@type":"PostalAddress","addressLocality":"Cannes","postalCode":"06400","addressCountry":"FR"},
 "alumniOf":[{"@type":"CollegeOrUniversity","name":"Sophia Ynov Campus"}],
 "knowsAbout":["Graphisme","Identité visuelle","Infographie","Design UI/UX","Miniatures YouTube"],
-"sameAs":["https://fr.linkedin.com/in/anthony-jacquinot-423918193","https://www.instagram.com/anthony.jqt/"]}
+"sameAs":["https://fr.linkedin.com/in/anthony-jacquinot-423918193","https://www.instagram.com/anthony.jqt/"]}]}
 </script>
 
 <title>Anthony Jacquinot · Graphiste & designer UI à Cannes</title>
@@ -161,6 +167,7 @@ section{scroll-margin-top:72px} /* les ancres ne passent pas sous l'en-tête col
 .chip-arrow{flex:none;width:34px;height:34px;border:0;padding:0 0 3px;border-radius:50%;cursor:pointer;background:var(--night-ink);color:var(--night);display:grid;place-items:center;font-size:22px;font-weight:700;line-height:1}
 .chip-arrow:hover{background:var(--red);color:var(--on-red)}
 .chip small{font-family:var(--f-mono);opacity:.6;margin-left:6px}
+.chip[aria-pressed="true"] small{opacity:.9}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:26px;padding-top:18px;border-top:1px solid var(--night-line)}
 .count{font-family:var(--f-mono);font-size:12px;color:var(--night-muted)}
 .work .seg{border-color:var(--night-line)}
@@ -283,7 +290,7 @@ footer .brand .tile{width:40px}
 .lb-brief p{margin:0;font-size:15px;line-height:1.4}
 @media (max-width:640px){.lb-brief{order:1}#lb-desc,.lb-skills,.lb-links,.lb-nav{order:2}} /* sur téléphone, les visuels d'abord */
 .lb-brief .lb-k{margin-bottom:3px;color:var(--red)}
-.meta .views{color:var(--red);font-weight:600}
+.meta .views{color:#8c9dff;font-weight:600} /* bleu éclairci : lisible sur le fond nuit des créations */
 .lb-k{display:block;font-family:var(--f-mono);font-size:12px;color:var(--muted);margin-bottom:6px}
 .lb-chips{display:flex;flex-wrap:wrap;gap:6px}
 .lb-chips span{border:1.5px solid var(--ink);border-radius:8px;padding:3px 10px;font-size:14px;font-weight:500}
@@ -521,6 +528,7 @@ img{max-width:100%}
     </div></div>
   </header>
 
+  <main id="main">
   <section class="hero" id="top">
     <div class="wrap">
       <div>
@@ -637,6 +645,8 @@ img{max-width:100%}
       </form>
     </div>
   </section>
+
+  </main>
 
   <footer><div class="wrap"><a class="brand" href="#top" aria-label="Anthony Jacquinot, haut de page"><span class="tile"><span class="mark"></span></span><span>anthony<br>jacquinot</span></a><span>© 2026 · graphiste &amp; designer ui · cannes · <a href="mentions-legales.html">mentions légales</a></span><a href="#top">haut de page ↑</a></div></footer>
 </div>
@@ -912,7 +922,7 @@ $("#d-group").onclick=()=>{state.view="group";render()};
 
 $("#timeline").innerHTML=JOBS.map(j=>{const n=ITEMS.filter(i=>i.job===j.id).length;
   const act=n?`<button class="btn sm" data-job="${j.id}">voir les ${n} projets →</button>`:`<span class="none">—</span>`;
-  return `<li class="row"><span class="date">${j.date}</span><div><h3>${j.role}${j.alt?'<span class="pill">alternance</span>':''}</h3><p class="org">${j.org}</p><ul>${j.tasks.map(t=>`<li>${t}</li>`).join("")}</ul></div>${act}</li>`}).join("");
+  return `<li class="row"><span class="date">${j.date}</span><div><h3>${j.role}${j.alt?' <span class="pill">alternance</span>':''}</h3><p class="org">${j.org}</p><ul>${j.tasks.map(t=>`<li>${t}</li>`).join("")}</ul></div>${act}</li>`}).join("");
 $("#timeline").onclick=e=>{const b=e.target.closest("[data-job]");if(!b)return;state.job=b.dataset.job;state.fmt="all";render();
   $("#creations").scrollIntoView({behavior:"smooth"})};
 
