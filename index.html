@@ -866,9 +866,12 @@ function render(){
   else{r.innerHTML=JOBS_FILTER.filter(j=>current.some(i=>i.job===j.id)).map(j=>{
     const its=current.filter(i=>i.job===j.id);
     return `<div class="group"><div class="group-head"><h3>${j.role} · ${j.name}</h3><span class="count">${j.date} · ${its.length} projet${its.length>1?"s":""}</span></div><div class="grid">${its.map(card).join("")}</div></div>`}).join("")}
-  if(flipNext&&!matchMedia("(prefers-reduced-motion:reduce)").matches)r.querySelectorAll(".card").forEach((c,k)=>{const a=before.get(c.dataset.id),b=c.getBoundingClientRect();
-    if(a)c.animate([{transform:`translate(${a.left-b.left}px,${a.top-b.top}px) scale(${a.width/b.width})`,transformOrigin:"top left"},{transform:"none",transformOrigin:"top left"}],{duration:520,easing:"cubic-bezier(.2,.8,.2,1)"});
-    else c.animate([{opacity:0,transform:"translateY(18px) scale(.96)"},{opacity:1,transform:"none"}],{duration:420,delay:Math.min(k,8)*40,easing:"cubic-bezier(.2,.8,.2,1)",fill:"backwards"})});
+  // le site est agrandi (zoom) sur les grands écrans : on ramène les écarts mesurés à l'échelle des cartes
+  const Z=parseFloat(getComputedStyle(document.documentElement).zoom)||1;
+  if(flipNext&&!matchMedia("(prefers-reduced-motion:reduce)").matches){r.dataset.flip=Date.now();r.querySelectorAll(".card").forEach((c,k)=>{const b=c.getBoundingClientRect();let a=before.get(c.dataset.id);
+    if(a&&Math.abs(a.top-b.top)>innerHeight*.8)a=null; // trop loin : un fondu plutôt qu'une traversée d'écran
+    if(a)c.animate([{transform:`translate(${(a.left-b.left)/Z}px,${(a.top-b.top)/Z}px) scale(${a.width/b.width})`,transformOrigin:"top left"},{transform:"none",transformOrigin:"top left"}],{duration:520,easing:"cubic-bezier(.2,.8,.2,1)"});
+    else c.animate([{opacity:0,transform:"translateY(18px) scale(.96)"},{opacity:1,transform:"none"}],{duration:420,delay:Math.min(k,8)*40,easing:"cubic-bezier(.2,.8,.2,1)",fill:"backwards"})})}
   flipNext=false;cycleCards()
 }
 // flèches des filtres : visibles seulement quand il reste des pastilles cachées de ce côté
@@ -1088,6 +1091,7 @@ openFromHash();
   new MutationObserver(()=>{
     const cards=[...document.querySelectorAll("#results .card")];
     if(document.querySelector("#results .grid.bento .card.drop"))return;
+    if(Date.now()-(+document.getElementById("results").dataset.flip||0)<300)return; // les cartes glissent déjà (FLIP)
     cards.forEach((c,i)=>{if(c.getBoundingClientRect().top<innerHeight){c.classList.add("deal");c.style.setProperty("--d",Math.min(i,8)*.06+"s")}});
     prepReveal()}).observe(document.getElementById("results"),{childList:true});
 })();
