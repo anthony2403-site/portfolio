@@ -582,7 +582,7 @@ img{max-width:100%}
           <div><span class="label">à propos</span>
           <h2 class="h2" style="margin-top:8px">qui je suis</h2></div>
         </div>
-        <p class="lead">Je suis graphiste et designer UI, basé à Cannes. Après un BTS Communication et un Bachelor Créa-Design UX/UI à Ynov Sophia, j'ai passé trois ans en alternance. J'ai d'abord été chargé de communication pour Fun City, Lasermaxx et Quizzroom, puis graphiste chez Eau d'Azur.</p>
+        <p class="lead">Je suis graphiste et designer UI, basé à Cannes. Après un BTS Communication et un Bachelor Créa-Design UX/UI à Ynov Sophia, j'ai passé trois ans en alternance, la dernière comme graphiste chez Eau d'Azur.</p>
         <p class="lead">En parallèle, je crée des miniatures YouTube pour des chaînes gaming comme Pickle W40 et Jettgames. Je cherche aujourd'hui un poste de graphiste sur la Côte d'Azur.</p>
         <div class="facts">
           <div>
@@ -681,10 +681,10 @@ const JOBS=[
   {id:"yt",name:"Freelance YouTube",role:"Miniaturiste YouTube",org:"Freelance · créateurs de contenu",date:"freelance",
    tasks:["Création de miniatures YouTube","Adaptation à l'identité visuelle de chaque chaîne"]},
   {id:"eau",name:"Eau d'Azur",role:"Graphiste",org:"Eau d'Azur · Régie de l'eau et de l'assainissement, Métropole Nice Côte d'Azur",date:"sept 2024 — 2025",alt:true,
-   tasks:["Création d'infographies digitales","Design graphique & identité visuelle","Création digitale & multimédia"]}
-  // Fun City : à remettre quand les créations seront ajoutées
-  //   {id:"fun",name:"Fun City · Lasermaxx · Quizzroom",role:"Chargé de communication",org:"Fun City · Lasermaxx · Quizzroom",date:"sept 2022 — 2024",alt:true,
-  //    tasks:["Réalisation de stratégies de communication","Gestion de projets événementiels","Création graphique","Gestion des réseaux sociaux"]}
+   tasks:["Création d'infographies digitales","Design graphique & identité visuelle","Création digitale & multimédia"]},
+  // Fun City : visible dans le parcours seulement ; les filtres l'ajouteront quand des créations seront en ligne
+  {id:"fun",name:"Fun City · Lasermaxx · Quizzroom",role:"Chargé de communication",org:"Fun City · Lasermaxx · Quizzroom",date:"sept 2022 — 2024",alt:true,
+   tasks:["Réalisation de stratégies de communication","Gestion de projets événementiels","Création graphique","Gestion des réseaux sociaux"]}
 ];
 const FMTS=[
   {id:"mini",name:"Miniatures YouTube",ratio:"16/9"},
@@ -704,20 +704,20 @@ const PICKLE="Miniature réalisée pour une vidéo de la chaîne Warhammer 40k P
 // compétences et logiciels mis en avant dans la visionneuse
 const MINI={skills:["Composition & mise en scène","Détourage & photomontage","Typographie d'impact","Colorimétrie & retouche","Lisibilité en petit format"],tools:["Photoshop"]};
 const ITEMS=[
-  {t:"La vraie force de Ferrus Manus",job:"yt",fmt:"mini",client:"Pickle W40",s:"ferrus-manus",...MINI,soon:true,
+  {t:"La vraie force de Ferrus Manus",job:"yt",fmt:"mini",client:"Pickle W40",s:"ferrus-manus",y:2026,...MINI,
     imgs:["assets/pickle-ferrus-b.webp","assets/pickle-ferrus-a.webp"],
     desc:"Deux propositions de miniature pour une vidéo à paraître sur la chaîne Warhammer 40k Pickle W40. La version finale n'est pas encore choisie.",links:[["chaîne Pickle W40",CH.pickle]]},
-  {t:"La vraie force d'Alpharius & Omegon",job:"yt",fmt:"mini",client:"Pickle W40",s:"alpharius-omegon",...MINI,img:"assets/pickle-alpharius-omegon-v2.webp",desc:PICKLE,links:[["voir la vidéo","https://www.youtube.com/watch?v=vvlenP4FqDY"],["chaîne Pickle W40",CH.pickle]]},
-  {t:"La vraie force de Vashtorr l'Arkifane",job:"yt",fmt:"mini",client:"Pickle W40",s:"vashtorr",...MINI,img:"assets/pickle-vashtorr.webp",desc:PICKLE,
+  {t:"La vraie force d'Alpharius & Omegon",job:"yt",fmt:"mini",client:"Pickle W40",s:"alpharius-omegon",y:2026,...MINI,img:"assets/pickle-alpharius-omegon-v2.webp",desc:PICKLE,links:[["voir la vidéo","https://www.youtube.com/watch?v=vvlenP4FqDY"],["chaîne Pickle W40",CH.pickle]]},
+  {t:"La vraie force de Vashtorr l'Arkifane",job:"yt",fmt:"mini",client:"Pickle W40",s:"vashtorr",y:2026,...MINI,img:"assets/pickle-vashtorr.webp",desc:PICKLE,
     links:[["voir la vidéo","https://www.youtube.com/watch?v=8YjCxzUaml4"],["chaîne Pickle W40",CH.pickle]]},
-  {t:"La vraie force de Magnus le Rouge",job:"yt",fmt:"mini",client:"Pickle W40",s:"magnus",...MINI,img:"assets/pickle-magnus.webp",desc:PICKLE,links:[["chaîne Pickle W40",CH.pickle]]},
-  {t:"La vraie force de Guilliman",job:"yt",fmt:"mini",client:"Pickle W40",s:"guilliman",...MINI,img:"assets/pickle-guilliman.webp",desc:PICKLE,links:[["chaîne Pickle W40",CH.pickle]]},
-  {t:"What if : si les Orks s'unissaient !?",job:"yt",fmt:"mini",client:"Pickle W40",s:"orks",...MINI,img:"assets/pickle-orks-v3.webp",
+  {t:"La vraie force de Magnus le Rouge",job:"yt",fmt:"mini",client:"Pickle W40",s:"magnus",y:2026,...MINI,img:"assets/pickle-magnus.webp",desc:PICKLE,links:[["chaîne Pickle W40",CH.pickle]]},
+  {t:"La vraie force de Guilliman",job:"yt",fmt:"mini",client:"Pickle W40",s:"guilliman",y:2026,...MINI,img:"assets/pickle-guilliman.webp",desc:PICKLE,links:[["chaîne Pickle W40",CH.pickle]]},
+  {t:"What if : si les Orks s'unissaient !?",job:"yt",fmt:"mini",client:"Pickle W40",s:"orks",y:2026,...MINI,img:"assets/pickle-orks-v3.webp",
     desc:"Miniature réalisée pour une vidéo de la chaîne Warhammer 40k Pickle W40, en collaboration avec Chauve Burlesque.",links:[["chaîne Pickle W40",CH.pickle]]},
-  {t:"Zangief, le cyclone rouge",job:"yt",fmt:"mini",client:"Pickle W40",s:"zangief",...MINI,soon:true,
+  {t:"Zangief, le cyclone rouge",job:"yt",fmt:"mini",client:"Pickle W40",s:"zangief",y:2026,...MINI,
     imgs:["assets/zangief-a.webp","assets/zangief-b.webp"],
     desc:"Deux propositions de miniature pour une vidéo Street Fighter à paraître. La version finale n'est pas encore choisie.",links:[["chaîne Pickle W40",CH.pickle]]},
-  {t:"Il est de retour en 2026 ! Deck Exodia instoppable",left:true,job:"yt",fmt:"mini",client:"Jettgames",s:"exodia",...MINI,img:"assets/jett-heart-of-gaia.webp",
+  {t:"Il est de retour en 2026 ! Deck Exodia instoppable",left:true,job:"yt",fmt:"mini",client:"Jettgames",s:"exodia",y:2026,...MINI,img:"assets/jett-heart-of-gaia.webp",
     desc:"Miniature réalisée pour une vidéo Yu-Gi-Oh! Master Duel de la chaîne Jettgames.",links:[["voir la vidéo","https://www.youtube.com/watch?v=OEIveG9EdMA"],["chaîne Jettgames",CH.jett]]},
   {t:"Les Eaux Lympiades 2025",y:2025,job:"eau",client:"Eau d'Azur",s:"eaux-lympiades",parts:[
     {n:"Identité & annonces",fmt:"id",s:"eaux-lympiades-identite",set:["assets/eau/annonce-logo.webp","assets/eau/logo-eaux-lympiades.webp?v=2","assets/eau/annonce-personnage.webp","assets/eau/compte-a-rebours.webp","assets/eau/gabarit-infos.webp"]},
@@ -734,7 +734,7 @@ const ITEMS=[
   {t:"Jeu « L'eau à la maison »",y:2025,job:"eau",fmt:"event",client:"Eau d'Azur",s:"jeu-eau-maison",set:["assets/eau/jeu-eau-plateau.webp","assets/eau/jeu-eau-etiquettes.webp","assets/eau/jeu-eau-solution.webp"],tall:true,
     desc:"Planche de jeu avec étiquettes à placer, utilisée lors des interventions d'Eau d'Azur dans les écoles et lors des portes ouvertes : les enfants doivent deviner combien d'eau consomme chaque activité de la maison.",
     skills:["Print","Mise en page","Support pédagogique"],tools:["Illustrator","Photoshop"]},
-  {t:"Panneaux du sentier de Gairaut",job:"eau",fmt:"event",client:"Eau d'Azur",s:"panneaux-gairaut",set:["assets/eau/gairaut-01.webp","assets/eau/gairaut-02.webp","assets/eau/gairaut-03.webp","assets/eau/gairaut-04.webp","assets/eau/gairaut-05.webp","assets/eau/gairaut-06.webp","assets/eau/gairaut-07.webp","assets/eau/gairaut-08.webp","assets/eau/gairaut-09.webp","assets/eau/gairaut-10.webp","assets/eau/gairaut-11.webp","assets/eau/gairaut-12.webp","assets/eau/gairaut-13.webp"],
+  {t:"Panneaux du sentier de Gairaut",job:"eau",fmt:"event",client:"Eau d'Azur",s:"panneaux-gairaut",y:2024,set:["assets/eau/gairaut-01.webp","assets/eau/gairaut-02.webp","assets/eau/gairaut-03.webp","assets/eau/gairaut-04.webp","assets/eau/gairaut-05.webp","assets/eau/gairaut-06.webp","assets/eau/gairaut-07.webp","assets/eau/gairaut-08.webp","assets/eau/gairaut-09.webp","assets/eau/gairaut-10.webp","assets/eau/gairaut-11.webp","assets/eau/gairaut-12.webp","assets/eau/gairaut-13.webp"],
     desc:"Proposition de panneaux pour le parcours pédagogique du canal de Gairaut, sur l'histoire de l'eau à Nice. Plusieurs directions artistiques proposées, avec différentes couleurs et mises en page, puis déclinées sur l'ensemble des panneaux. Les zones blanches sont les emplacements prévus pour les photos. Le projet n'a pas été posé, suite à un changement de demande. Photos d'archives : sources de la Métropole.",
     skills:["Direction artistique","Mise en page","Déclinaison","Signalétique"],tools:["Illustrator","Photoshop"]},
   {t:"Panneaux de chantier · Votre Métropole en action",y:2025,job:"eau",fmt:"event",client:"Eau d'Azur",s:"panneaux-chantier",set:["assets/eau/voirie-nice.webp","assets/eau/voirie-colomars.webp"],tall:true,
@@ -745,7 +745,7 @@ const ITEMS=[
     {n:"Wireframes",fmt:"ui",s:"barois-wireframes",scroll:true,set:["assets/barois/wf/full/accueil.webp","assets/barois/wf/full/prestations-techniques.webp","assets/barois/wf/full/prestations-artistiques.webp","assets/barois/wf/full/installation.webp","assets/barois/wf/full/kit-soiree.webp","assets/barois/wf/full/location.webp","assets/barois/wf/full/a-propos.webp","assets/barois/wf/full/contact.webp","assets/barois/wf/full/tablette-accueil.webp","assets/barois/wf/full/tablette-prestations.webp","assets/barois/wf/full/tablette-produit.webp","assets/barois/wf/full/mobile-accueil.webp","assets/barois/wf/full/mobile-prestations.webp","assets/barois/wf/full/mobile-installation.webp","assets/barois/wf/full/mobile-location.webp","assets/barois/wf/full/mobile-contact.webp"]}],
     desc:"Projet de fin d'année réalisé en équipe pour Barois Events, prestataire de sonorisation, éclairage et location de matériel pour l'événementiel : wireframes puis maquettes du site, toutes les pages en version ordinateur, tablette et mobile.",role:"un peu de tout, surtout l'intégration sur WordPress après les wireframes.",
     skills:["UI design","Responsive","Intégration web","Wireframes"],tools:["Figma","WordPress"]},
-  {t:"Onsurfskate Community · charte graphique",job:"ecole",fmt:"id",client:"Ydays",s:"onsurfskate",set:["assets/onsurf/charte-complete.webp","assets/onsurf/banniere.webp","assets/onsurf/logo-mascotte.webp","assets/onsurf/textile.webp","assets/onsurf/couleurs-typo.webp"],
+  {t:"Onsurfskate Community · charte graphique",job:"ecole",fmt:"id",client:"Ydays",s:"onsurfskate",y:2025,set:["assets/onsurf/charte-complete.webp","assets/onsurf/banniere.webp","assets/onsurf/logo-mascotte.webp","assets/onsurf/textile.webp","assets/onsurf/couleurs-typo.webp"],
     desc:"Projet Ydays (projet d'école hebdomadaire, tous les mercredis) pour Onsurfskate, une marque qui organise aussi des événements de skate, roller, etc. J'ai réalisé la charte graphique : logo et écriteau « ride the moment », mascotte avec casque pour un message de sécurité et rollers pour inclure de nouveaux riders, badges, mises en situation textile, couleurs et typographies.",
     skills:["Charte graphique","Logo","Mascotte","Mise en situation"],tools:["Illustrator","Photoshop"]},
   {t:"Refonte Breizh Cola",y:2025,job:"ecole",client:"Projet d'école",s:"breizh-cola",parts:[
@@ -754,15 +754,15 @@ const ITEMS=[
     {n:"Posts Instagram",fmt:"rs",s:"breizh-cola-instagram",set:["assets/breizh/post-cherry.webp","assets/breizh/post-stevia.webp","assets/breizh/post-zero.webp","assets/breizh/instagram-profil.webp","assets/breizh/instagram-post.webp"]}],
     desc:"Projet d'école (2025) : refonte fictive de la marque Breizh Cola. Nouveau logo décliné en quatre couleurs, une par saveur (Classique, Cherry, Light, Zero), campagne d'affichage « Salut ça gaz ? » et « Sucre ? Stevia » présentée en situation sur abribus, et posts Instagram, un par saveur.",
     skills:["Identité visuelle","Logo","Direction artistique","Typographie","Photomontage","Réseaux sociaux"],tools:["Illustrator","Photoshop"]},
-  {t:"Azur en Selle · campagne vélo",job:"ecole",fmt:"event",client:"Projet d'école",s:"azur-en-selle",set:["assets/velo/affiche-prendre-air.webp","assets/velo/affiche-pas-complique.webp","assets/velo/affiche-bouchons.webp"],tall:true,
+  {t:"Azur en Selle · campagne vélo",job:"ecole",fmt:"event",client:"Projet d'école",s:"azur-en-selle",y:2025,set:["assets/velo/affiche-prendre-air.webp","assets/velo/affiche-pas-complique.webp","assets/velo/affiche-bouchons.webp"],tall:true,
     desc:"Projet d'école : campagne d'affichage pour inciter à utiliser le vélo, avec la promotion d'un camion de réparation de vélos à la gare routière de Sophia Antipolis. Trois affiches : « Envie de prendre l'air ? », « Le vélo c'est pas si compliqué non ? » et « Marre des bouchons ? ».",
     skills:["Illustration","Typographie","Déclinaison de campagne"],tools:["Illustrator","Photoshop"]},
   {t:"Affiche de concert Sabaton",y:2024,job:"ecole",fmt:"event",client:"Projet d'école",s:"sabaton",img:"assets/sabaton-affiche.webp",tall:true,
     desc:"Projet d'école (2024) : affiche de concert fictive pour le groupe Sabaton, « The Legendary Tour – Europe 2025 ». L'exercice consistait à refaire une affiche à partir d'éléments existants (logo officiel et visuel du groupe) : mon travail porte sur la composition et la typographie, avec le choix et le travail des polices.",
     skills:["Composition","Typographie","Travail de la police","Print"],tools:["InDesign"]},
-  {t:"Chromatique · clip vidéo",job:"perso",fmt:"video",client:"Projet perso",s:"chromatique-clip",role:"Création des assets graphiques du clip (le tournage et le montage ne sont pas de moi).",skills:["Création d'assets graphiques","Typographie","Direction artistique"],tools:["Photoshop"],video:"https://www.youtube.com/watch?v=eoXSgYg2Ug0",img:"assets/chromatique-cover.webp",
+  {t:"Chromatique · clip vidéo",job:"perso",fmt:"video",client:"Projet perso",s:"chromatique-clip",y:2026,role:"Création des assets graphiques du clip (le tournage et le montage ne sont pas de moi).",skills:["Création d'assets graphiques","Typographie","Direction artistique"],tools:["Photoshop"],video:"https://www.youtube.com/watch?v=eoXSgYg2Ug0",img:"assets/chromatique-cover.webp",
     desc:`Clip vidéo « Chromatique » réalisé avec Shiraw (${SHIRAW}).`,embed:"eoXSgYg2Ug0",links:[["regarder le clip","https://www.youtube.com/watch?v=eoXSgYg2Ug0"],["@shir4w sur instagram","https://www.instagram.com/shir4w/"]]},
-  {t:"Chromatique · cover Instagram",job:"perso",fmt:"rs",client:"Projet perso",s:"chromatique-cover",skills:["Composition verticale","Typographie","Retouche & texture","Format réseaux sociaux"],tools:["Photoshop"],img:"assets/chromatique-cover.webp",tall:true,
+  {t:"Chromatique · cover Instagram",job:"perso",fmt:"rs",client:"Projet perso",s:"chromatique-cover",y:2026,skills:["Composition verticale","Typographie","Retouche & texture","Format réseaux sociaux"],tools:["Photoshop"],img:"assets/chromatique-cover.webp",tall:true,
     desc:`Visuel vertical créé pour annoncer le clip « Chromatique » sur Instagram, réalisé avec Shiraw (${SHIRAW}).`,links:[["regarder le clip","https://www.youtube.com/watch?v=eoXSgYg2Ug0"],["@shir4w sur instagram","https://www.instagram.com/shir4w/"]]}
 ].map((o,i)=>({...o,id:i}));
 // projets regroupés : une seule carte, des sous-parties (onglets) dans la visionneuse
