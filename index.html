@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Anthony Jacquinot, graphiste et designer UI à Cannes : identité visuelle, infographies, réseaux sociaux et miniatures YouTube.">
+<meta name="description" content="Anthony Jacquinot, graphiste et designer UI à Cannes : identité visuelle, print & affichage, réseaux sociaux, UI et miniatures YouTube.">
 <meta property="og:title" content="Anthony Jacquinot · Graphiste & designer UI">
-<meta property="og:description" content="Anthony Jacquinot, graphiste et designer UI à Cannes : identité visuelle, infographies, réseaux sociaux et miniatures YouTube.">
+<meta property="og:description" content="Anthony Jacquinot, graphiste et designer UI à Cannes : identité visuelle, print & affichage, réseaux sociaux, UI et miniatures YouTube.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://anthonyjacquinot.fr/assets/og-image.png">
 <meta property="og:url" content="https://anthonyjacquinot.fr/">
@@ -439,13 +439,48 @@ img{max-width:100%}
 .setcover .set-tri img{position:static;inset:auto;width:100%;height:100%;object-fit:cover;display:block;filter:none;transform:none}
 .setcover .set-n{position:absolute;z-index:2;left:auto;right:10px;bottom:10px;font-family:var(--f-mono);font-size:11px;font-weight:500;background:#121212;color:#fff;border:1.5px solid #fff;border-radius:6px;padding:2px 8px}
 .set-lb{display:grid;gap:10px;min-width:0}
+::view-transition-group(lbmedia){animation-duration:.45s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.3s}
+.featured{margin:28px 0 8px}
+.feat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:12px}
+.feat-card{display:grid;gap:12px;color:inherit;text-decoration:none}
+.feat-img{display:block;aspect-ratio:16/9;border:2px solid var(--ink);border-radius:16px;overflow:hidden;background:#121212}
+.feat-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.feat-card:hover .feat-img img,.feat-card:focus-visible .feat-img img{transform:scale(1.05)}
+.feat-card:hover .feat-img{border-color:var(--red)}
+.feat-txt{display:grid;gap:4px}
+.feat-txt b{font-family:var(--f-display);font-size:20px;letter-spacing:-.02em;line-height:1.15}
+.feat-txt small{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.feat-txt span{color:var(--muted);font-size:15px;line-height:1.4}
+@container site (max-width:760px){.feat-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:80%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.feat-card{scroll-snap-align:start}}
 #lb-media{min-width:0;max-width:100%}
 .parts{min-width:0;max-width:100%;display:flex;flex-wrap:wrap;gap:8px;padding:2px 2px 12px;margin-bottom:2px}
 .part{flex:0 0 auto;font:600 14px/1 var(--f-body,inherit);padding:9px 14px;border:2px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);cursor:pointer;display:inline-flex;gap:7px;align-items:center}
 .part small{font-family:var(--f-mono);font-size:11px;opacity:.6}
 .part.on{background:var(--red);border-color:var(--red);color:var(--on-red)}
 .part:not(.on):hover{border-color:var(--red);color:var(--red)}
-.set-main{background:#121212;border:2px solid var(--ink);border-radius:14px;overflow:hidden;display:grid;place-items:center}
+.set-main{position:relative;background:#121212;border:2px solid var(--ink);border-radius:14px;overflow:hidden;display:grid;place-items:center}
+.set-view{width:100%;display:grid;place-items:center}
+.set-main:not(.scroll) #set-big{cursor:zoom-in}
+.set-count{position:absolute;left:10px;bottom:10px;font-family:var(--f-mono);font-size:11px;background:#121212;color:#fff;border:1.5px solid #fff;border-radius:6px;padding:2px 8px;pointer-events:none}
+.set-arr{position:absolute;top:50%;translate:0 -50%;width:40px;height:40px;border-radius:50%;border:2px solid #fff;background:rgb(18 18 18 / .7);color:#fff;font-size:24px;line-height:1;cursor:pointer;display:grid;place-items:center;opacity:0;transition:opacity .2s}
+.set-arr.prev{left:10px}.set-arr.next{right:10px}
+.set-main:hover .set-arr,.set-arr:focus-visible{opacity:1}
+@media (hover:none){.set-arr{display:none}}
+.set-zoom{position:absolute;right:10px;bottom:10px;width:34px;height:34px;border-radius:8px;border:1.5px solid #fff;background:#121212;color:#fff;font-size:16px;cursor:pointer}
+.set-main.scroll{place-items:stretch}
+.set-main.scroll .set-view{height:62vh;overflow-y:auto;overscroll-behavior:contain;display:block;scrollbar-width:thin;padding:0 0 0}
+.set-main.scroll .set-view img{width:100%;max-height:none;object-fit:initial}
+.set-main.scroll .set-view.dev-tab{width:min(100%,560px);margin:0 auto;border-inline:10px solid #2a2a2e}
+.set-main.scroll .set-view.dev-mob{width:min(100%,330px);margin:0 auto;border-inline:8px solid #2a2a2e}
+.set-hint{position:absolute;left:50%;bottom:12px;translate:-50% 0;font-family:var(--f-mono);font-size:11px;background:var(--red);color:var(--on-red);border-radius:999px;padding:4px 10px;pointer-events:none;transition:opacity .3s;animation:hint 1.6s ease-in-out infinite}
+.set-main.scrolled .set-hint{opacity:0}
+@keyframes hint{50%{translate:-50% 4px}}
+.set-th.top img{object-position:top}
+.zoom{position:fixed;inset:0;z-index:80;background:rgb(10 10 10 / .94);overflow:auto;display:grid;place-items:center;padding:16px;outline:none}
+.zoom img{max-width:100%;max-height:calc(100vh - 32px);cursor:zoom-in;display:block}
+.zoom img.big{max-width:none;max-height:none;width:auto;cursor:zoom-out}
+.zoom-x{position:fixed;top:14px;right:14px;background:#fff;color:#121212}
 .set-main img{display:block;width:100%;max-height:62vh;object-fit:contain}
 .set-main.tall img{width:auto;max-width:100%;height:62vh}
 .set-strip{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px}
@@ -487,15 +522,15 @@ img{max-width:100%}
       <div>
         <span class="sticker">dispo · graphiste sur la côte d'azur</span>
         <h1>graphiste &amp; designer ui.</h1>
-        <p class="lead">Identité visuelle, infographies, réseaux sociaux et miniatures YouTube. Des visuels clairs et percutants, pensés pour leur public.</p>
+        <p class="lead">Identité visuelle, print &amp; affichage, réseaux sociaux, UI et miniatures YouTube. Des visuels clairs et percutants, pensés pour leur public.</p>
         <div class="ctas"><a class="btn fill" href="#creations">voir mes créations</a><a class="btn" href="#contact">me contacter</a></div>
       </div>
       <div class="pile" id="pile">
         <a class="pc" data-p="1" href="#vashtorr"><img src="assets/thumbs/pickle-vashtorr.webp" alt="La vraie force de Vashtorr l'Arkifane"></a>
-        <a class="pc" data-p="2" href="#zangief"><img src="assets/thumbs/zangief-a.webp" alt="Zangief, le cyclone rouge"></a>
-        <a class="pc" data-p="3" href="#exodia"><img src="assets/thumbs/jett-heart-of-gaia.webp" alt="Il est de retour en 2026 ! Deck Exodia instoppable"></a>
-        <a class="pc" data-p="4" href="#alpharius-omegon"><img src="assets/thumbs/pickle-alpharius-omegon-v2.webp" alt="La vraie force d'Alpharius &amp; Omegon"></a>
-        <a class="pc" data-p="5" href="#ferrus-manus"><img src="assets/thumbs/pickle-ferrus-b.webp" alt="La vraie force de Ferrus Manus"></a>
+        <a class="pc" data-p="2" href="#eaux-lympiades"><img src="assets/thumbs/hero-eaux-lympiades.webp" alt="Les Eaux Lympiades 2025"></a>
+        <a class="pc" data-p="3" href="#barois-maquettes"><img src="assets/thumbs/hero-barois.webp" alt="Site web Barois Events"></a>
+        <a class="pc" data-p="4" href="#zangief"><img src="assets/thumbs/zangief-a.webp" alt="Zangief, le cyclone rouge"></a>
+        <a class="pc" data-p="5" href="#breizh-cola"><img src="assets/thumbs/hero-breizh.webp" alt="Refonte Breizh Cola"></a>
         <a class="stk stk-count" href="#creations"><b id="nb-proj">10</b>projets ↓</a>
       </div>
     </div>
@@ -509,6 +544,7 @@ img{max-width:100%}
           <h2 class="h2" style="margin-top:8px">mes projets</h2>
         </div>
       </div>
+      <div class="featured" id="featured" aria-label="Projets à la une"></div>
       <div class="filters">
         <div class="frow"><span class="label">poste</span><div class="chips-wrap"><button class="chip-arrow prev" type="button" aria-label="Voir les filtres précédents" hidden><span>‹</span></button><div class="chips" id="f-job"></div><button class="chip-arrow next" type="button" aria-label="Voir plus de filtres" hidden><span>›</span></button></div></div>
         <div class="frow"><span class="label">type</span><div class="chips-wrap"><button class="chip-arrow prev" type="button" aria-label="Voir les filtres précédents" hidden><span>‹</span></button><div class="chips" id="f-fmt"></div><button class="chip-arrow next" type="button" aria-label="Voir plus de filtres" hidden><span>›</span></button></div></div>
@@ -625,6 +661,7 @@ img{max-width:100%}
     </div>
   </div>
 </div>
+<div class="zoom" id="zoom" hidden tabindex="-1" role="dialog" aria-label="Image agrandie"><img alt=""><button type="button" class="btn sm zoom-x">fermer</button></div>
 <div class="lb" id="lb" hidden>
   <div class="lb-box" role="dialog" aria-modal="true" aria-labelledby="lb-title">
     <div class="lb-top">
@@ -682,36 +719,36 @@ const ITEMS=[
     desc:"Deux propositions de miniature pour une vidéo Street Fighter à paraître. La version finale n'est pas encore choisie.",links:[["chaîne Pickle W40",CH.pickle]]},
   {t:"Il est de retour en 2026 ! Deck Exodia instoppable",left:true,job:"yt",fmt:"mini",client:"Jettgames",s:"exodia",...MINI,img:"assets/jett-heart-of-gaia.webp",
     desc:"Miniature réalisée pour une vidéo Yu-Gi-Oh! Master Duel de la chaîne Jettgames.",links:[["voir la vidéo","https://www.youtube.com/watch?v=OEIveG9EdMA"],["chaîne Jettgames",CH.jett]]},
-  {t:"Les Eaux Lympiades 2025",job:"eau",client:"Eau d'Azur",s:"eaux-lympiades",parts:[
+  {t:"Les Eaux Lympiades 2025",y:2025,job:"eau",client:"Eau d'Azur",s:"eaux-lympiades",parts:[
     {n:"Identité & annonces",fmt:"id",s:"eaux-lympiades-identite",set:["assets/eau/annonce-logo.webp","assets/eau/logo-eaux-lympiades.webp?v=2","assets/eau/annonce-personnage.webp","assets/eau/compte-a-rebours.webp","assets/eau/gabarit-infos.webp"]},
     {n:"Posts réseaux sociaux",fmt:"rs",s:"posts-eaux-lympiades",set:["assets/eau/post-kit.webp","assets/eau/post-tombola.webp","assets/eau/post-capitaines.webp"]},
     {n:"Bons cadeaux",fmt:"event",s:"bons-cadeaux",set:["assets/eau/bon-tennis.webp","assets/eau/bon-padel.webp"]}],
     desc:"Les Eaux Lympiades, un événement interne d'Eau d'Azur à l'hippodrome de Cagnes-sur-Mer. Identité visuelle (logo-écusson, charte graphique, visuels d'annonce), posts à destination des agents pour préparer l'événement (équipement, tombola, équipes) et bons cadeaux Tennis & Padel imprimés pour les lots de la tombola. Les coordonnées personnelles ont été floutées.",
     skills:["Création de logo","Charte graphique","Déclinaison multi-supports","Mise en page","Print"],tools:["Illustrator","Photoshop"]},
-  {t:"10 km Prom'Classic · campagne interne",job:"eau",fmt:"event",client:"Eau d'Azur",s:"prom-classic",set:["assets/eau/prom-classic-1.webp","assets/eau/prom-classic-2.webp","assets/eau/prom-classic-3.webp"],
+  {t:"10 km Prom'Classic · campagne interne",y:2025,job:"eau",fmt:"event",client:"Eau d'Azur",s:"prom-classic",set:["assets/eau/prom-classic-1.webp","assets/eau/prom-classic-2.webp","assets/eau/prom-classic-3.webp"],
     desc:"Campagne interne pour inciter les agents à participer au 10 km Prom'Classic de Nice du 5 janvier 2025 : annonce de la course, photos des participants et inscription par QR code. Campagne diffusée sur l'intranet.",
     skills:["Communication interne","Composition","Photomontage"],tools:["Illustrator","Photoshop"]},
-  {t:"Campagne publicitaire été 2025",job:"eau",fmt:"event",client:"Eau d'Azur",s:"campagne-hydratation",set:["assets/eau/hydratation-01.webp","assets/eau/hydratation-02.webp","assets/eau/hydratation-03.webp","assets/eau/hydratation-04.webp","assets/eau/hydratation-05.webp","assets/eau/hydratation-06.webp","assets/eau/hydratation-07.webp","assets/eau/hydratation-08.webp","assets/eau/hydratation-09.webp","assets/eau/hydratation-10.webp"],tall:true,
+  {t:"Campagne publicitaire été 2025",y:2025,job:"eau",fmt:"event",client:"Eau d'Azur",s:"campagne-hydratation",set:["assets/eau/hydratation-01.webp","assets/eau/hydratation-02.webp","assets/eau/hydratation-03.webp","assets/eau/hydratation-04.webp","assets/eau/hydratation-05.webp","assets/eau/hydratation-06.webp","assets/eau/hydratation-07.webp","assets/eau/hydratation-08.webp","assets/eau/hydratation-09.webp","assets/eau/hydratation-10.webp"],tall:true,
     desc:"Campagne d'affichage de l'été 2025 : une série de 10 visuels habillés de formes fluides en transparence.",
     skills:["Photomontage","Direction artistique","Déclinaison de campagne","Retouche photo"],tools:["Photoshop","Illustrator"]},
-  {t:"Jeu « L'eau à la maison »",job:"eau",fmt:"event",client:"Eau d'Azur",s:"jeu-eau-maison",set:["assets/eau/jeu-eau-plateau.webp","assets/eau/jeu-eau-etiquettes.webp","assets/eau/jeu-eau-solution.webp"],tall:true,
+  {t:"Jeu « L'eau à la maison »",y:2025,job:"eau",fmt:"event",client:"Eau d'Azur",s:"jeu-eau-maison",set:["assets/eau/jeu-eau-plateau.webp","assets/eau/jeu-eau-etiquettes.webp","assets/eau/jeu-eau-solution.webp"],tall:true,
     desc:"Planche de jeu avec étiquettes à placer, utilisée lors des interventions d'Eau d'Azur dans les écoles et lors des portes ouvertes : les enfants doivent deviner combien d'eau consomme chaque activité de la maison.",
     skills:["Print","Mise en page","Support pédagogique"],tools:["Illustrator","Photoshop"]},
   {t:"Panneaux du sentier de Gairaut",job:"eau",fmt:"event",client:"Eau d'Azur",s:"panneaux-gairaut",set:["assets/eau/gairaut-01.webp","assets/eau/gairaut-02.webp","assets/eau/gairaut-03.webp","assets/eau/gairaut-04.webp","assets/eau/gairaut-05.webp","assets/eau/gairaut-06.webp","assets/eau/gairaut-07.webp","assets/eau/gairaut-08.webp","assets/eau/gairaut-09.webp","assets/eau/gairaut-10.webp","assets/eau/gairaut-11.webp","assets/eau/gairaut-12.webp","assets/eau/gairaut-13.webp"],
     desc:"Proposition de panneaux pour le parcours pédagogique du canal de Gairaut, sur l'histoire de l'eau à Nice. Plusieurs directions artistiques proposées, avec différentes couleurs et mises en page, puis déclinées sur l'ensemble des panneaux. Les zones blanches sont les emplacements prévus pour les photos. Le projet n'a pas été posé, suite à un changement de demande. Photos d'archives : sources de la Métropole.",
     skills:["Direction artistique","Mise en page","Déclinaison","Signalétique"],tools:["Illustrator","Photoshop"]},
-  {t:"Panneaux de chantier · Votre Métropole en action",job:"eau",fmt:"event",client:"Eau d'Azur",s:"panneaux-chantier",set:["assets/eau/voirie-nice.webp","assets/eau/voirie-colomars.webp"],tall:true,
+  {t:"Panneaux de chantier · Votre Métropole en action",y:2025,job:"eau",fmt:"event",client:"Eau d'Azur",s:"panneaux-chantier",set:["assets/eau/voirie-nice.webp","assets/eau/voirie-colomars.webp"],tall:true,
     desc:"Panneaux de voirie au format 120 × 160 cm, posés sur les chantiers de renouvellement du réseau d'eau potable à Nice et à Colomars en 2025.",
     skills:["Print grand format","Mise en page","Déclinaison"],tools:["Illustrator","InDesign"]},
-  {t:"Site web Barois Events",job:"ecole",client:"Projet de fin d'année",s:"barois-events",parts:[
-    {n:"Maquettes",fmt:"ui",s:"barois-maquettes",set:["assets/barois/barois-cover.webp","assets/barois/barois-accueil-1.webp","assets/barois/barois-accueil-2.webp","assets/barois/barois-accueil-3.webp","assets/barois/barois-prestations-techniques.webp","assets/barois/barois-prestations-artistiques.webp","assets/barois/barois-installation.webp","assets/barois/barois-kit-soiree.webp","assets/barois/barois-location.webp","assets/barois/barois-produit.webp","assets/barois/barois-a-propos.webp","assets/barois/barois-contact.webp","assets/barois/barois-tablette.webp","assets/barois/barois-mobile.webp"]},
-    {n:"Wireframes",fmt:"ui",s:"barois-wireframes",set:["assets/barois/wf/accueil-1.webp","assets/barois/wf/accueil-2.webp","assets/barois/wf/accueil-3.webp","assets/barois/wf/prestations-techniques.webp","assets/barois/wf/prestations-artistiques.webp","assets/barois/wf/installation.webp","assets/barois/wf/kit-soiree.webp","assets/barois/wf/location.webp","assets/barois/wf/a-propos.webp","assets/barois/wf/contact.webp","assets/barois/wf/tablette.webp","assets/barois/wf/mobile.webp"]}],
+  {t:"Site web Barois Events",y:2025,job:"ecole",client:"Projet de fin d'année",s:"barois-events",parts:[
+    {n:"Maquettes",fmt:"ui",s:"barois-maquettes",scroll:true,set:["assets/barois/barois-cover.webp","assets/barois/full/accueil.webp","assets/barois/full/prestations-techniques.webp","assets/barois/full/prestations-artistiques.webp","assets/barois/full/installation.webp","assets/barois/full/kit-soiree.webp","assets/barois/full/location.webp","assets/barois/full/produit.webp","assets/barois/full/a-propos.webp","assets/barois/full/contact.webp","assets/barois/full/tablette-accueil.webp","assets/barois/full/tablette-prestations.webp","assets/barois/full/tablette-produit.webp","assets/barois/full/mobile-accueil.webp","assets/barois/full/mobile-prestations.webp","assets/barois/full/mobile-installation.webp","assets/barois/full/mobile-location.webp","assets/barois/full/mobile-a-propos.webp","assets/barois/full/mobile-contact.webp"]},
+    {n:"Wireframes",fmt:"ui",s:"barois-wireframes",scroll:true,set:["assets/barois/wf/full/accueil.webp","assets/barois/wf/full/prestations-techniques.webp","assets/barois/wf/full/prestations-artistiques.webp","assets/barois/wf/full/installation.webp","assets/barois/wf/full/kit-soiree.webp","assets/barois/wf/full/location.webp","assets/barois/wf/full/a-propos.webp","assets/barois/wf/full/contact.webp","assets/barois/wf/full/tablette-accueil.webp","assets/barois/wf/full/tablette-prestations.webp","assets/barois/wf/full/tablette-produit.webp","assets/barois/wf/full/mobile-accueil.webp","assets/barois/wf/full/mobile-prestations.webp","assets/barois/wf/full/mobile-installation.webp","assets/barois/wf/full/mobile-location.webp","assets/barois/wf/full/mobile-contact.webp"]}],
     desc:"Projet de fin d'année réalisé en équipe pour Barois Events, prestataire de sonorisation, éclairage et location de matériel pour l'événementiel : wireframes puis maquettes du site, toutes les pages en version ordinateur, tablette et mobile.",role:"un peu de tout, surtout l'intégration sur WordPress après les wireframes.",
     skills:["UI design","Responsive","Intégration web","Wireframes"],tools:["Figma","WordPress"]},
   {t:"Onsurfskate Community · charte graphique",job:"ecole",fmt:"id",client:"Ydays",s:"onsurfskate",set:["assets/onsurf/charte-complete.webp","assets/onsurf/banniere.webp","assets/onsurf/logo-mascotte.webp","assets/onsurf/textile.webp","assets/onsurf/couleurs-typo.webp"],
     desc:"Projet Ydays (projet d'école hebdomadaire, tous les mercredis) pour Onsurfskate, une marque qui organise aussi des événements de skate, roller, etc. J'ai réalisé la charte graphique : logo et écriteau « ride the moment », mascotte avec casque pour un message de sécurité et rollers pour inclure de nouveaux riders, badges, mises en situation textile, couleurs et typographies.",
     skills:["Charte graphique","Logo","Mascotte","Mise en situation"],tools:["Illustrator","Photoshop"]},
-  {t:"Refonte Breizh Cola",job:"ecole",client:"Projet d'école",s:"breizh-cola",parts:[
+  {t:"Refonte Breizh Cola",y:2025,job:"ecole",client:"Projet d'école",s:"breizh-cola",parts:[
     {n:"Logo & gamme",fmt:"id",s:"breizh-cola-logo",set:["assets/breizh/logo-gamme.webp","assets/breizh/logo-classique.webp","assets/breizh/logo-cherry.webp","assets/breizh/logo-light.webp","assets/breizh/logo-zero.webp"]},
     {n:"Campagne d'affichage",fmt:"event",s:"breizh-cola-affiches",tall:true,set:["assets/breizh/mockup-salut-1.webp","assets/breizh/affiche-salut.webp","assets/breizh/affiche-stevia.webp","assets/breizh/mockup-stevia-1.webp","assets/breizh/affiche-salut-bulles.webp","assets/breizh/mockup-stevia-2.webp","assets/breizh/affiche-salut-v2.webp","assets/breizh/mockup-stevia-nuit.webp","assets/breizh/mockup-salut-nuit.webp","assets/breizh/banniere.webp"]},
     {n:"Posts Instagram",fmt:"rs",s:"breizh-cola-instagram",set:["assets/breizh/post-cherry.webp","assets/breizh/post-stevia.webp","assets/breizh/post-zero.webp","assets/breizh/instagram-profil.webp","assets/breizh/instagram-post.webp"]}],
@@ -720,7 +757,7 @@ const ITEMS=[
   {t:"Azur en Selle · campagne vélo",job:"ecole",fmt:"event",client:"Projet d'école",s:"azur-en-selle",set:["assets/velo/affiche-prendre-air.webp","assets/velo/affiche-pas-complique.webp","assets/velo/affiche-bouchons.webp"],tall:true,
     desc:"Projet d'école : campagne d'affichage pour inciter à utiliser le vélo, avec la promotion d'un camion de réparation de vélos à la gare routière de Sophia Antipolis. Trois affiches : « Envie de prendre l'air ? », « Le vélo c'est pas si compliqué non ? » et « Marre des bouchons ? ».",
     skills:["Illustration","Typographie","Déclinaison de campagne"],tools:["Illustrator","Photoshop"]},
-  {t:"Affiche de concert Sabaton",job:"ecole",fmt:"event",client:"Projet d'école",s:"sabaton",img:"assets/sabaton-affiche.webp",tall:true,
+  {t:"Affiche de concert Sabaton",y:2024,job:"ecole",fmt:"event",client:"Projet d'école",s:"sabaton",img:"assets/sabaton-affiche.webp",tall:true,
     desc:"Projet d'école (2024) : affiche de concert fictive pour le groupe Sabaton, « The Legendary Tour – Europe 2025 ». L'exercice consistait à refaire une affiche à partir d'éléments existants (logo officiel et visuel du groupe) : mon travail porte sur la composition et la typographie, avec le choix et le travail des polices.",
     skills:["Composition","Typographie","Travail de la police","Print"],tools:["InDesign"]},
   {t:"Chromatique · clip vidéo",job:"perso",fmt:"video",client:"Projet perso",s:"chromatique-clip",role:"Création des assets graphiques du clip (le tournage et le montage ne sont pas de moi).",skills:["Création d'assets graphiques","Typographie","Direction artistique"],tools:["Photoshop"],video:"https://www.youtube.com/watch?v=eoXSgYg2Ug0",img:"assets/chromatique-cover.webp",
@@ -749,32 +786,51 @@ function chips(el,list,key){
   el.innerHTML=(solo?list:key==="fmt"?list.concat([tout]):[tout].concat(list)).map(o=>{
     const n=count(o);
     return `<button class="chip" data-v="${solo?"all":o.id}" aria-pressed="${solo||state[key]===o.id}">${o.name}<small>${n}</small></button>`}).join("");
-  el.onclick=e=>{const b=e.target.closest(".chip");if(!b)return;state[key]=b.dataset.v;dropNext=true;render()};
+  el.onclick=e=>{const b=e.target.closest(".chip");if(!b)return;state[key]=b.dataset.v;flipNext=true;render()};
 }
 const TH=p=>p.replace("assets/","assets/thumbs/");
-function setLb(set,tall,t){return `<div class="set-lb"><div class="set-main${tall?" tall":""}"><img id="set-big" src="${set[0]}" alt="${t} · visuel 1"></div>
-    <div class="set-strip">${set.map((u,n)=>`<button type="button" class="set-th${n?"":" on"}" data-src="${u}" aria-label="Visuel ${n+1}"><img src="${TH(u)}" alt="" loading="lazy"></button>`).join("")}</div></div>`}
+// galerie de la visionneuse : image principale + compteur + flèches, vignettes dessous.
+// mode « scroll » : pages web complètes qui défilent dans un cadre (ordinateur, tablette, mobile)
+const devOf=u=>/mobile-/.test(u)?"mob":/tablette-/.test(u)?"tab":"desk";
+function setLb(set,tall,t,scroll){const n=set.length,one=n===1;
+  return `<div class="set-lb" data-n="${n}"><div class="set-main${tall?" tall":""}${scroll?" scroll":""}" data-i="0">
+    <div class="set-view${scroll?" dev-"+devOf(set[0]):""}"><img id="set-big" src="${set[0]}" alt="${t} · visuel 1" data-t="${t}"></div>
+    ${scroll?`<span class="set-hint">faire défiler ↓</span>`:`<button type="button" class="set-zoom" aria-label="Agrandir l'image">⤢</button>`}
+    ${one?"":`<button type="button" class="set-arr prev" aria-label="Visuel précédent">‹</button><button type="button" class="set-arr next" aria-label="Visuel suivant">›</button><span class="set-count">1 / ${n}</span>`}</div>
+    ${one?"":`<div class="set-strip">${set.map((u,k)=>`<button type="button" class="set-th${k?"":" on"}${scroll?" top":""}" data-src="${u}" aria-label="Visuel ${k+1}"><img src="${TH(u)}" alt="" loading="lazy"></button>`).join("")}</div>`}</div>`}
+// affiche le visuel n de la galerie ouverte
+function goSet(n){const lb=$("#lb-media .set-lb");if(!lb)return false;const ths=[...lb.querySelectorAll(".set-th")],N=ths.length;
+  if(!N||n<0||n>=N)return false;const main=lb.querySelector(".set-main"),big=$("#set-big"),u=ths[n].dataset.src;
+  main.dataset.i=n;big.src=u;big.alt=big.dataset.t+" · visuel "+(n+1);
+  const v=lb.querySelector(".set-view");if(main.classList.contains("scroll")){v.className="set-view dev-"+devOf(u);v.scrollTop=0;main.classList.remove("scrolled")}
+  ths.forEach((x,k)=>x.classList.toggle("on",k===n));ths[n].scrollIntoView({block:"nearest",inline:"nearest",behavior:"smooth"});
+  const c=lb.querySelector(".set-count");if(c)c.textContent=`${n+1} / ${N}`;
+  // précharge le suivant
+  if(ths[n+1]){const im=new Image();im.src=ths[n+1].dataset.src}
+  return true}
+const curSet=()=>{const m=$("#lb-media .set-main");return m?+m.dataset.i:-1};
 function visual(i,inLb){
   if(i.parts&&!inLb)return `<div class="thumb vidcover setcover"><div class="set-tri">${i.parts.slice(0,3).map(p=>`<img src="${TH(p.set[0])}" alt="" loading="lazy">`).join("")}</div><span class="set-n">${i.parts.length} parties · ${i.nVis} visuels</span></div>`;
   if(i.parts&&inLb){const p=i.parts[lbPart]||i.parts[0];
-    return `<div class="parts" role="tablist">${i.parts.map((q,n)=>`<button type="button" role="tab" class="part${q===p?" on":""}" aria-selected="${q===p}" data-part="${n}">${q.n}<small>${q.set.length}</small></button>`).join("")}</div>`+setLb(p.set,p.tall,i.t+" · "+p.n)}
+    return `<div class="parts" role="tablist">${i.parts.map((q,n)=>`<button type="button" role="tab" class="part${q===p?" on":""}" aria-selected="${q===p}" data-part="${n}">${q.n}<small>${q.set.length}</small></button>`).join("")}</div>`+setLb(p.set,p.tall,i.t+" · "+p.n,p.scroll)}
   if(i.set&&!inLb){const n=i.set.length;
     const cov=i.tall?`<div class="set-tri">${i.set.slice(0,3).map(u=>`<img src="${TH(u)}" alt="" loading="lazy">`).join("")}</div>`
       :`<img class="bg" src="${TH(i.set[0])}" alt="" loading="lazy"><img class="fg" src="${TH(i.set[0])}" alt="${i.t}" loading="lazy">`;
     return `<div class="thumb vidcover setcover">${cov}<span class="set-n">${n} visuels</span></div>`}
-  if(i.set&&inLb)return setLb(i.set,i.tall,i.t);
+  if(i.set&&inLb)return setLb(i.set,i.tall,i.t,i.scroll);
   if(i.imgs)return `<div class="thumb duo">${i.imgs.map((u,n)=>`<figure><img src="${inLb?u:TH(u)}" alt="${i.t} · version ${"AB"[n]}" loading="lazy"><figcaption>version ${"AB"[n]}</figcaption></figure>`).join("")}</div>`;
   const src=i.img&&(inLb?i.img:TH(i.img));
   if(i.video&&i.img){const inner=`<img class="bg" src="${TH(i.img)}" alt="" loading="lazy"><img class="fg" src="${src}" alt="${i.t}" loading="lazy"><i></i><span>youtube · clip</span>`;
     return inLb?`<a class="thumb vidcover" href="${i.video}" target="_blank" rel="noopener" aria-label="Regarder le clip sur YouTube">${inner}</a>`:`<div class="thumb vidcover">${inner}</div>`}
   // visuel vertical : affiché en entier dans la grille, sur un fond flouté
   if(i.img&&i.tall&&!inLb) return `<div class="thumb vidcover tallbox"><img class="bg" src="${src}" alt="" loading="lazy"><img class="fg" src="${src}" alt="${i.t}" loading="lazy"></div>`;
+  if(i.img&&inLb&&!i.video) return setLb([i.img],i.tall,i.t);
   if(i.img) return `<img class="thumb${i.tall?" tall":""}" src="${src}" alt="${i.t}" loading="lazy">`;
   if(i.video) return `<div class="thumb vid"><i></i><span>youtube · clip</span></div>`;
   return `<div class="thumb todo"><span>${fmtOf(i.fmt).name.toLowerCase()} · à venir</span></div>`}
-function card(i,k){return `<button class="card${bentoOn&&k===0&&i.img?" feat":""}${i.imgs?" duo-card":""}${i.left?" col1":""}" data-id="${i.id}">${visual(i)}<h3>${i.t}</h3><div class="meta">${i.client} · ${i.fmts.map(f=>fmtOf(f).name.toLowerCase()).join(" + ")}${i.soon?' · <b style="color:var(--red);font-weight:500">à paraître</b>':''}</div></button>`}
+function card(i,k){const cyc=i.set&&!i.parts&&!i.tall&&i.set.length>1?` data-cyc="${i.set.slice(0,6).map(TH).join("|")}"`:"";return `<button${cyc} class="card${bentoOn&&k===0&&i.img?" feat":""}${i.imgs?" duo-card":""}${i.left?" col1":""}" data-id="${i.id}">${visual(i)}<h3>${i.t}</h3><div class="meta">${i.client}${i.y?" · "+i.y:""} · ${i.fmts.map(f=>fmtOf(f).name.toLowerCase()).join(" + ")}${i.soon?' · <b style="color:var(--red);font-weight:500">à paraître</b>':''}</div></button>`}
 let current=[];
-let bentoOn=false,dropNext=false;
+let bentoOn=false,dropNext=false,flipNext=false;
 // hauteur de chaque carte en « lignes » de 8 px : la grille peut alors combler les trous (grid-auto-flow: dense)
 function layoutBento(){document.querySelectorAll(".grid.bento").forEach(g=>{const gap=28;
   g.querySelectorAll(".card").forEach(c=>{c.style.gridRowEnd="";
@@ -789,6 +845,8 @@ function render(){
   $("#count").textContent=`${current.length} projet${current.length>1?"s":""} · classés par poste`;
   $("#d-grid").setAttribute("aria-pressed",state.view==="grid");$("#d-group").setAttribute("aria-pressed",state.view==="group");
   const r=$("#results");
+  // positions avant le changement de filtre, pour faire glisser les cartes vers leur nouvelle place
+  const before=new Map();if(flipNext)r.querySelectorAll(".card").forEach(c=>before.set(c.dataset.id,c.getBoundingClientRect()));
   if(!current.length){r.innerHTML=`<div class="empty">Aucun projet pour cette combinaison.</div>`;return}
   // vue « Tout » : grille bento, les cartes s'emboîtent sans trous et la plus récente est en grand
   bentoOn=state.fmt==="all"&&state.view==="grid";
@@ -797,12 +855,16 @@ function render(){
     if(bentoOn){const jobs=[...new Set(current.map(i=>i.job))];let k=0;
       r.innerHTML=jobs.map(j=>`<div class="grid bento">${current.filter(i=>i.job===j).map(i=>card(i,k++)).join("")}</div>`).join("")}
     else r.innerHTML=`<div class="grid">${current.map(card).join("")}</div>`;
-    if(bentoOn){layoutBento();if(dropNext&&!matchMedia("(prefers-reduced-motion:reduce)").matches){
+    if(bentoOn){layoutBento();if(dropNext&&!flipNext&&!matchMedia("(prefers-reduced-motion:reduce)").matches){
       r.querySelectorAll(".card").forEach((c,k)=>{c.style.setProperty("--d",Math.min(k,10)*.055+"s");c.classList.add("drop")})}}
     dropNext=false}
   else{r.innerHTML=JOBS_FILTER.filter(j=>current.some(i=>i.job===j.id)).map(j=>{
     const its=current.filter(i=>i.job===j.id);
     return `<div class="group"><div class="group-head"><h3>${j.role} · ${j.name}</h3><span class="count">${j.date} · ${its.length} projet${its.length>1?"s":""}</span></div><div class="grid">${its.map(card).join("")}</div></div>`}).join("")}
+  if(flipNext&&!matchMedia("(prefers-reduced-motion:reduce)").matches)r.querySelectorAll(".card").forEach((c,k)=>{const a=before.get(c.dataset.id),b=c.getBoundingClientRect();
+    if(a)c.animate([{transform:`translate(${a.left-b.left}px,${a.top-b.top}px) scale(${a.width/b.width})`,transformOrigin:"top left"},{transform:"none",transformOrigin:"top left"}],{duration:520,easing:"cubic-bezier(.2,.8,.2,1)"});
+    else c.animate([{opacity:0,transform:"translateY(18px) scale(.96)"},{opacity:1,transform:"none"}],{duration:420,delay:Math.min(k,8)*40,easing:"cubic-bezier(.2,.8,.2,1)",fill:"backwards"})});
+  flipNext=false;cycleCards()
 }
 // flèches des filtres : visibles seulement quand il reste des pastilles cachées de ce côté
 function arrows(){document.querySelectorAll(".chips-wrap").forEach(w=>{const c=w.querySelector(".chips");
@@ -813,8 +875,26 @@ document.querySelectorAll(".chips-wrap").forEach(w=>{const c=w.querySelector(".c
   w.querySelector(".prev").onclick=()=>c.scrollBy({left:-c.clientWidth*.7,behavior:"smooth"});
   w.querySelector(".next").onclick=()=>c.scrollBy({left:c.clientWidth*.7,behavior:"smooth"})});
 addEventListener("resize",arrows);
-$("#results").onclick=e=>{const c=e.target.closest(".card");if(c)openLb(+c.dataset.id)};
+// survol d'une carte à plusieurs visuels : les images défilent doucement
+function cycleCards(){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;document.querySelectorAll("#results .card[data-cyc]").forEach(c=>{
+  const list=c.dataset.cyc.split("|"),fg=c.querySelector(".fg"),bg=c.querySelector(".bg");let t=null,k=0;if(!fg)return;
+  list.slice(1).forEach(u=>{const im=new Image();c.addEventListener("pointerenter",()=>{im.src=u},{once:true})});
+  const show=u=>{fg.animate([{opacity:.25},{opacity:1}],{duration:380});fg.src=u;if(bg)bg.src=u};
+  c.addEventListener("pointerenter",e=>{if(e.pointerType!=="mouse")return;clearInterval(t);t=setInterval(()=>{k=(k+1)%list.length;show(list[k])},1100)});
+  c.addEventListener("pointerleave",()=>{clearInterval(t);t=null;if(k){k=0;show(list[0])}})})}
+$("#results").onclick=e=>{const c=e.target.closest(".card");if(!c)return;const id=+c.dataset.id,th=c.querySelector(".thumb,img");
+  // la vignette s'agrandit jusqu'à la visionneuse (navigateurs compatibles)
+  if(!document.startViewTransition||matchMedia("(prefers-reduced-motion:reduce)").matches||!th){openLb(id);return}
+  th.style.viewTransitionName="lbmedia";
+  const vt=document.startViewTransition(()=>{th.style.viewTransitionName="";openLb(id);const m=$("#lb-media .set-main")||$("#lb-media .thumb")||$("#lb-media");m.style.viewTransitionName="lbmedia"});
+  vt.finished.finally(()=>{document.querySelectorAll("[style*=view-transition-name]").forEach(x=>x.style.viewTransitionName="")})};
 $("#d-grid").onclick=()=>{state.view="grid";render()};
+// projets à la une : trois facettes (identité & print, UI, événementiel)
+const FEATURED=[["breizh-cola","assets/thumbs/hero-breizh.webp","Logo, affiches et posts pour une refonte de marque."],
+  ["barois-events","assets/thumbs/hero-barois.webp","Wireframes, maquettes et intégration WordPress d'un site responsive."],
+  ["eaux-lympiades","assets/thumbs/hero-eaux-lympiades.webp","Identité, annonces et supports d'un événement interne."]];
+$("#featured").innerHTML=`<span class="label">à la une</span><div class="feat-grid">${FEATURED.map(([slug,img,line])=>{const i=ITEMS.find(x=>x.s===slug);
+  return `<a class="feat-card" href="#${slug}"><span class="feat-img"><img src="${img}" alt="${i.t}" loading="lazy"></span><span class="feat-txt"><b>${i.t}</b><small>${i.client}${i.y?" · "+i.y:""}</small><span>${line}</span></span></a>`}).join("")}</div>`;
 $("#d-group").onclick=()=>{state.view="group";render()};
 
 $("#timeline").innerHTML=JOBS.map(j=>{const n=ITEMS.filter(i=>i.job===j.id).length;
@@ -833,11 +913,11 @@ function openFromHash(){const h=location.hash.slice(1);let part=0;
   const i=ITEMS.find(x=>x.s===h||(x.parts&&x.parts.some((p,n)=>p.s===h&&((part=n),true))));if(!i)return;
   state.fmt="all";state.job="all";render();openLb(i.id,part);$("#creations").scrollIntoView()}
 function showLb(){const i=current[lbIdx],f=fmtOf(i.fmt);
-  $("#lb-eyebrow").textContent=`${i.client} · ${f.name.toLowerCase()}`;$("#lb-title").textContent=i.t;
+  $("#lb-eyebrow").textContent=`${i.client}${i.y?" · "+i.y:""} · ${f.name.toLowerCase()}`;$("#lb-title").textContent=i.t;
   $("#lb-media").innerHTML=visual(i,true);
   $("#lb-media").querySelectorAll(".part").forEach(b=>b.onclick=()=>{lbPart=+b.dataset.part;showLb()});
-  if(i.parts)$("#lb-eyebrow").textContent=`${i.client} · ${fmtOf(i.parts[lbPart].fmt).name.toLowerCase()}`;
-  $("#lb-media").querySelectorAll(".set-th").forEach((b,n,all)=>b.onclick=()=>{const big=$("#set-big");big.src=b.dataset.src;big.alt=i.t+" · visuel "+(n+1);all.forEach(x=>x.classList.toggle("on",x===b))});
+  if(i.parts)$("#lb-eyebrow").textContent=`${i.client}${i.y?" · "+i.y:""} · ${fmtOf(i.parts[lbPart].fmt).name.toLowerCase()}`;
+  bindSet();
   if(EMBED_VIDEOS&&i.embed) $("#lb-media").innerHTML=`<iframe class="thumb" src="https://www.youtube-nocookie.com/embed/${i.embed}" title="${i.t}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="border:0"></iframe>`;
   $("#lb-desc").innerHTML=(i.desc||"Visuel à venir. Contexte à rédiger : client, objectif, contraintes, résultat.")+(i.role?`<br><strong style="color:var(--ink)">Mon rôle :</strong> ${i.role}`:"");
   $("#lb-skills").innerHTML=(i.skills?`<div><span class="lb-k">compétences</span><div class="lb-chips">${i.skills.map(x=>`<span>${x}</span>`).join("")}</div></div>`:"")
@@ -850,11 +930,32 @@ function showLb(){const i=current[lbIdx],f=fmtOf(i.fmt);
   if(slug)history.replaceState(null,"","#"+slug);
   else if(location.hash)history.replaceState(null,"",location.pathname+location.search)}
 $("#lb-close").onclick=closeLb;
+$("#zoom").onclick=e=>{if(!e.target.closest(".zoom img")||e.target.closest(".zoom-x"))closeZoom();else e.target.classList.toggle("big")};
 $("#lb").onclick=e=>{if(e.target.id==="lb")closeLb()};
 $("#lb-prev").onclick=()=>{lbIdx=(lbIdx-1+current.length)%current.length;lbPart=partFor(current[lbIdx]);showLb()};
 $("#lb-next").onclick=()=>{lbIdx=(lbIdx+1)%current.length;lbPart=partFor(current[lbIdx]);showLb()};
+// flèches du clavier : visuel suivant dans la galerie, puis projet suivant une fois au bout
 document.addEventListener("keydown",e=>{if($("#lb").hidden)return;
-  if(e.key==="Escape")closeLb();if(e.key==="ArrowRight")$("#lb-next").click();if(e.key==="ArrowLeft")$("#lb-prev").click()});
+  if(!$("#zoom").hidden){if(e.key==="Escape")closeZoom();return}
+  if(e.key==="Escape")closeLb();
+  if(e.key==="ArrowRight"&&!goSet(curSet()+1))$("#lb-next").click();
+  if(e.key==="ArrowLeft"&&!goSet(curSet()-1))$("#lb-prev").click()});
+function bindSet(){const lb=$("#lb-media .set-lb");if(!lb)return;const main=lb.querySelector(".set-main");
+  lb.querySelectorAll(".set-th").forEach((b,n)=>b.onclick=()=>goSet(n));
+  const pv=lb.querySelector(".set-arr.prev"),nx=lb.querySelector(".set-arr.next");
+  if(pv)pv.onclick=()=>goSet(curSet()-1)||goSet(+lb.dataset.n-1);
+  if(nx)nx.onclick=()=>goSet(curSet()+1)||goSet(0);
+  const z=lb.querySelector(".set-zoom");if(z)z.onclick=openZoom;
+  if(!main.classList.contains("scroll"))$("#set-big").onclick=openZoom;
+  else{const v=lb.querySelector(".set-view");v.addEventListener("scroll",()=>main.classList.toggle("scrolled",v.scrollTop>20),{passive:true})}
+  // balayage au doigt (pas en mode pages défilantes, où le doigt sert à faire défiler)
+  let x0=null,y0=0;
+  main.addEventListener("touchstart",e=>{if(main.classList.contains("scroll"))return;x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+  main.addEventListener("touchend",e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;
+    if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.3){dx<0?(goSet(curSet()+1)||goSet(0)):(goSet(curSet()-1)||goSet(+lb.dataset.n-1))}},{passive:true})}
+// zoom plein écran : l'image en grand, on se déplace dedans
+function openZoom(){const big=$("#set-big");if(!big)return;const z=$("#zoom"),im=z.querySelector("img");im.src=big.src;im.alt=big.alt;z.hidden=false;z.scrollTo(0,0);z.focus()}
+function closeZoom(){$("#zoom").hidden=true}
 
 // jour / nuit : suit le système par défaut, le bouton force l'un ou l'autre
 const mq=matchMedia("(prefers-color-scheme: dark)");
