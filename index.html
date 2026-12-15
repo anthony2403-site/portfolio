@@ -152,9 +152,9 @@ section{scroll-margin-top:72px} /* les ancres ne passent pas sous l'en-tête col
 .stk{position:absolute;z-index:6;text-decoration:none;font-family:var(--f-display);font-weight:900;color:#121212;text-transform:lowercase;letter-spacing:-.02em}
 .stk-count{top:1%;left:76%;width:92px;aspect-ratio:1;border-radius:50%;background:#121212;color:#f7f7f4;display:grid;place-content:center;text-align:center;font-size:13px;line-height:1;transform:rotate(-10deg)}
 .stk-count{z-index:35}  /* au-dessus des miniatures, même survolées ou déplacées */
-.eyes{display:flex!important;justify-content:center;gap:5px;margin:0 auto 7px;transform-origin:50% 60%}
-.eyes i{position:relative;display:block;width:21px;height:25px;border-radius:50%;background:#fff;overflow:hidden}
-.eyes i::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:11px;margin:-5.5px 0 0 -5px;border-radius:50%;background:#121212;
+.eyes{display:flex!important;justify-content:center;gap:4px;margin:0 auto 6px;transform-origin:50% 60%}
+.eyes i{position:relative;display:block;width:16px;height:30px;border-radius:999px;background:linear-gradient(100deg,#fff 55%,#dcdcdc);box-shadow:inset -2px -3px 0 rgb(0 0 0 / .12);overflow:hidden}
+.eyes i::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:12px;margin:-6px 0 0 -5px;border-radius:50%;background:#121212;
   box-shadow:inset 2px -2px 0 #2b2b2b;translate:var(--ex,0px) var(--ey,0px);transition:translate .12s ease-out}
 .eyes i::before{content:"";position:absolute;z-index:1;left:55%;top:36%;width:3px;height:3px;border-radius:50%;background:#fff;translate:var(--ex,0px) var(--ey,0px);transition:translate .12s ease-out}
 
@@ -436,7 +436,7 @@ img{max-width:100%}
   .eyes{animation:blink 4.6s infinite}
   @keyframes blink{0%,92%,100%{scale:1 1}95%{scale:1 .08}}
   .eyes:not(.track) i::after,.eyes:not(.track) i::before{animation:look 7s ease-in-out infinite}
-  @keyframes look{0%,18%,100%{translate:0 0}24%,40%{translate:-5px 2px}48%,64%{translate:5px 3px}70%,84%{translate:1px -5px}}
+  @keyframes look{0%,18%,100%{translate:0 0}24%,40%{translate:-3px 4px}48%,64%{translate:3px 5px}70%,84%{translate:1px -7px}}
   @keyframes pop{from{opacity:0;scale:.4}to{opacity:1;scale:1}}
   .stk:hover{scale:1.08;transition:scale .2s}
   .anim-entry .site-head .brand > span:last-child{animation:slideIn .5s cubic-bezier(.2,.8,.2,1) .55s both}
@@ -1278,7 +1278,7 @@ openFromHash();
   (function(){const eyes=document.querySelector(".stk-count .eyes");if(!eyes||reduce||!matchMedia("(pointer:fine)").matches)return;let raf=0,ev=null;
     addEventListener("pointermove",e=>{ev=e;if(!raf)raf=requestAnimationFrame(()=>{raf=0;const r=eyes.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
       const dx=ev.clientX-(r.left+r.width/2),dy=ev.clientY-(r.top+r.height/2),d=Math.hypot(dx,dy)||1,m=Math.min(5,d/30);
-      eyes.classList.add("track");eyes.style.setProperty("--ex",(dx/d*m).toFixed(1)+"px");eyes.style.setProperty("--ey",(dy/d*m).toFixed(1)+"px")})},{passive:true})})();
+      eyes.classList.add("track");eyes.style.setProperty("--ex",(dx/d*m*.6).toFixed(1)+"px");eyes.style.setProperty("--ey",(dy/d*m*1.6).toFixed(1)+"px")})},{passive:true})})();
   function stickers(){root.classList.remove("anim-1");void root.offsetWidth;root.classList.add("anim-1");setTimeout(wave,1300)}
 
   // --- écran d'entrée
