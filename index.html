@@ -223,17 +223,38 @@ section{scroll-margin-top:72px} /* les ancres ne passent pas sous l'en-tête col
 
 /* ---------- à propos ---------- */
 .about{border-top:var(--stroke) solid var(--ink)}
-.services{border-bottom:var(--stroke) solid var(--ink)}
+/* services : bande bleu électrique, chiffres clés animés, liste en index avec aperçu au survol */
+.services{background:var(--red);color:var(--on-red);border-top:var(--stroke) solid var(--ink);border-bottom:var(--stroke) solid var(--ink);position:relative;overflow:hidden}
+.services .lead{color:var(--on-red);opacity:.88}
 .svc-lead{max-width:60ch;margin-top:14px}
-.svc-grid{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
-@container site (max-width:1150px){.svc-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.svc{grid-column:span 2}.svc:nth-child(4){grid-column:2/span 2}}
-@container site (max-width:760px){.svc-grid{grid-template-columns:1fr}.svc,.svc:nth-child(4){grid-column:auto}}
-.svc{display:flex;flex-direction:column;gap:8px;border:var(--stroke) solid var(--ink);border-radius:18px;padding:20px;min-width:0;transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s}
-.svc:hover{transform:translateY(-4px) rotate(-.6deg);box-shadow:0 8px 0 -2px var(--ink)}
-.svc-n{font-family:var(--f-mono);font-size:12px;color:var(--red)}
-.svc h3{font-size:22px;letter-spacing:-.02em}
-.svc p{margin:0;color:var(--muted);font-size:15px;line-height:1.5;flex:1}
-.svc-a{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:44px 0 0;border-top:var(--stroke) solid var(--on-red)}
+.kpis>div{padding:22px 22px 4px 0}
+.kpis>div+div{padding-left:22px;border-left:var(--stroke) solid var(--on-red)}
+.kpis dt{font-family:var(--f-display);font-weight:900;font-size:clamp(44px,7.5cqi,96px);line-height:.9;letter-spacing:-.045em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpis dt i{font-style:normal;font-size:.45em;letter-spacing:-.02em;margin-left:.12em;vertical-align:.95em}
+.kpis dd{margin:10px 0 0;font-size:15px;line-height:1.4;opacity:.88;max-width:26ch}
+.svc-list{list-style:none;margin:48px 0 0;padding:0;border-top:var(--stroke) solid var(--on-red)}
+.svc{display:grid;grid-template-columns:56px minmax(0,1.15fr) minmax(0,1fr) auto;gap:8px 28px;align-items:center;padding:22px 16px;margin:0 -16px;border-bottom:1.5px solid rgb(255 255 255 / .55);border-radius:4px;
+  transition:background .25s,color .25s}
+.svc-n{font-family:var(--f-mono);font-size:13px}
+.svc-t{font-size:clamp(26px,3.6cqi,46px);font-weight:900;letter-spacing:-.035em;line-height:1;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.svc-d{margin:0;font-size:15px;line-height:1.45;opacity:.9}
+.svc-a{display:flex;gap:8px}
+.services .btn{color:var(--on-red)}
+.services .btn.fill{background:var(--on-red);color:var(--red);border-color:var(--on-red)}
+@media (hover:hover){
+  .svc:hover{background:var(--on-red);color:var(--red)}
+  .svc:hover .svc-t{transform:translateX(12px)}
+  .svc:hover .btn{color:var(--red)}
+  .svc:hover .btn.fill{background:var(--red);color:var(--on-red);border-color:var(--red)}
+}
+.svc-peek{position:absolute;left:0;top:0;width:min(260px,22cqi);aspect-ratio:4/3;object-fit:cover;border:3px solid #121212;border-radius:14px;background:#121212;
+  box-shadow:0 18px 30px -10px rgb(0 0 0 / .45);pointer-events:none;opacity:0;z-index:3;transform:translate(var(--dx,24px),-60%) scale(.6) rotate(-6deg);transition:opacity .2s,transform .35s cubic-bezier(.2,.9,.3,1.3)}
+.svc-peek.on{opacity:1;transform:translate(var(--dx,24px),-60%) scale(1) rotate(var(--rot,-4deg))}
+@container site (max-width:900px){.svc{grid-template-columns:44px minmax(0,1fr) auto}.svc-d{grid-column:2/-1;grid-row:2}}
+@container site (max-width:620px){
+  .kpis{grid-template-columns:1fr}.kpis>div+div{padding-left:0;border-left:0;border-top:1.5px solid rgb(255 255 255 / .55)}.kpis>div{padding:18px 0 14px}
+  .svc{grid-template-columns:36px minmax(0,1fr);padding:20px 0;margin:0}.svc-d,.svc-a{grid-column:2}.svc-a{margin-top:6px}}
 .about .wrap{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(28px,6cqi,80px);align-items:start}
 .avatar{aspect-ratio:1;display:grid;place-items:center}
 .avatar .tile{width:100%}
@@ -588,19 +609,45 @@ img{max-width:100%}
       <span class="label">services</span>
       <h2 class="h2" style="margin-top:8px">ce que je propose</h2>
       <p class="lead svc-lead">En poste ou en freelance, à Cannes, Nice et sur toute la Côte d'Azur. Les miniatures YouTube se font entièrement à distance.</p>
-      <ul class="svc-grid">
-        <li class="svc"><span class="svc-n">01</span><h3>Miniatures YouTube</h3><p>Mise en scène, détourage, typographie d'impact, lisibilité en petit format. Plus de 156 000 vues cumulées sur les vidéos sorties.</p>
-          <div class="svc-a"><button type="button" class="btn sm" data-fmt="mini">exemples</button><a class="btn sm fill" href="#contact" data-objet="Miniatures YouTube">en parler</a></div></li>
-        <li class="svc"><span class="svc-n">02</span><h3>Identité visuelle</h3><p>Logo, charte graphique et déclinaisons, de la première piste aux supports finaux.</p>
-          <div class="svc-a"><button type="button" class="btn sm" data-fmt="id">exemples</button><a class="btn sm fill" href="#contact" data-objet="Identité visuelle">en parler</a></div></li>
-        <li class="svc"><span class="svc-n">03</span><h3>Print & affichage</h3><p>Affiches, campagnes, panneaux grand format, supports pédagogiques, fichiers prêts pour l'impression.</p>
-          <div class="svc-a"><button type="button" class="btn sm" data-fmt="event">exemples</button><a class="btn sm fill" href="#contact" data-objet="Print & affichage">en parler</a></div></li>
-        <li class="svc"><span class="svc-n">04</span><h3>Réseaux sociaux</h3><p>Posts et visuels aux bons formats, dans l'identité de la marque.</p>
-          <div class="svc-a"><button type="button" class="btn sm" data-fmt="rs">exemples</button><a class="btn sm fill" href="#contact" data-objet="Réseaux sociaux">en parler</a></div></li>
-        <li class="svc"><span class="svc-n">05</span><h3>UI & site web</h3><p>Wireframes et maquettes sur Figma, puis intégration sur WordPress.</p>
-          <div class="svc-a"><button type="button" class="btn sm" data-fmt="ui">exemples</button><a class="btn sm fill" href="#contact" data-objet="Site web">en parler</a></div></li>
+      <dl class="kpis">
+        <div><dt><span class="num" data-to="156000">156&nbsp;000</span><i>+</i></dt><dd>vues cumulées sur mes miniatures YouTube</dd></div>
+        <div><dt><span class="num" data-to="21" id="st-proj">21</span></dt><dd>projets en ligne sur ce portfolio</dd></div>
+        <div><dt><span class="num" data-to="3">3</span><i>ans</i></dt><dd>d'alternance en communication et graphisme</dd></div>
+      </dl>
+      <ul class="svc-list">
+        <li class="svc" data-img="assets/thumbs/pickle-vashtorr.webp">
+          <span class="svc-n">01</span>
+          <h3 class="svc-t">Miniatures YouTube</h3>
+          <p class="svc-d">Mise en scène, détourage, typo d'impact. Pensées pour rester lisibles en tout petit.</p>
+          <div class="svc-a"><button type="button" class="btn sm" data-fmt="mini">exemples</button><a class="btn sm fill" href="#contact" data-objet="Miniatures YouTube">en parler</a></div>
+        </li>
+        <li class="svc" data-img="assets/thumbs/breizh/logo-gamme.webp">
+          <span class="svc-n">02</span>
+          <h3 class="svc-t">Identité visuelle</h3>
+          <p class="svc-d">Logo, charte graphique et déclinaisons, de la première piste aux supports finaux.</p>
+          <div class="svc-a"><button type="button" class="btn sm" data-fmt="id">exemples</button><a class="btn sm fill" href="#contact" data-objet="Identité visuelle">en parler</a></div>
+        </li>
+        <li class="svc" data-img="assets/thumbs/velo/affiche-prendre-air.webp">
+          <span class="svc-n">03</span>
+          <h3 class="svc-t">Print & affichage</h3>
+          <p class="svc-d">Affiches, campagnes, panneaux grand format, fichiers prêts pour l'impression.</p>
+          <div class="svc-a"><button type="button" class="btn sm" data-fmt="event">exemples</button><a class="btn sm fill" href="#contact" data-objet="Print & affichage">en parler</a></div>
+        </li>
+        <li class="svc" data-img="assets/thumbs/eau/post-kit.webp">
+          <span class="svc-n">04</span>
+          <h3 class="svc-t">Réseaux sociaux</h3>
+          <p class="svc-d">Posts et visuels aux bons formats, dans l'identité de la marque.</p>
+          <div class="svc-a"><button type="button" class="btn sm" data-fmt="rs">exemples</button><a class="btn sm fill" href="#contact" data-objet="Réseaux sociaux">en parler</a></div>
+        </li>
+        <li class="svc" data-img="assets/thumbs/hero-barois.webp">
+          <span class="svc-n">05</span>
+          <h3 class="svc-t">UI & site web</h3>
+          <p class="svc-d">Wireframes et maquettes sur Figma, puis intégration sur WordPress.</p>
+          <div class="svc-a"><button type="button" class="btn sm" data-fmt="ui">exemples</button><a class="btn sm fill" href="#contact" data-objet="Site web">en parler</a></div>
+        </li>
       </ul>
     </div>
+    <img class="svc-peek" id="svc-peek" alt="" aria-hidden="true">
   </section>
 
   <section id="parcours">
@@ -955,6 +1002,21 @@ $("#d-group").onclick=()=>{state.view="group";render()};
 $("#timeline").innerHTML=JOBS.map(j=>{const n=ITEMS.filter(i=>i.job===j.id).length;
   const act=n?`<button class="btn sm" data-job="${j.id}">voir les ${n} projets →</button>`:`<span class="none">—</span>`;
   return `<li class="row"><span class="date">${j.date}</span><div><h3>${j.role}${j.alt?' <span class="pill">alternance</span>':''}</h3><p class="org">${j.org}</p><ul>${j.tasks.map(t=>`<li>${t}</li>`).join("")}</ul></div>${act}</li>`}).join("");
+// services : chiffres qui défilent quand la bande arrive à l'écran
+(function(){const els=[...document.querySelectorAll(".kpis .num")],fmt=n=>Math.round(n).toLocaleString("fr-FR").replace(/\u202f|\s/g,"\u00a0");
+  const pj=document.getElementById("st-proj");pj.dataset.to=ITEMS.length;pj.textContent=ITEMS.length;
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches||!("IntersectionObserver" in window))return;
+  els.forEach(el=>el.textContent=fmt(0));
+  const run=el=>{const to=+el.dataset.to,t0=performance.now(),D=1600+Math.min(800,to/200);
+    const step=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,4);el.textContent=fmt(to*e);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.disconnect();els.forEach((el,k)=>setTimeout(()=>run(el),k*140))}}),{threshold:.35});
+  io.observe(document.querySelector(".kpis"))})();
+// services : un exemple du travail apparaît et suit la souris au survol d'une ligne
+(function(){const sec=$("#services"),peek=$("#svc-peek");if(!matchMedia("(hover:hover) and (pointer:fine)").matches)return;
+  document.querySelectorAll(".svc").forEach((li,k)=>{const im=new Image();li.addEventListener("pointerenter",()=>{im.src=li.dataset.img;peek.src=li.dataset.img;peek.style.setProperty("--rot",(k%2?4:-4)+"deg");peek.classList.add("on")},{passive:true})});
+  sec.addEventListener("pointermove",e=>{const r=sec.getBoundingClientRect(),z=parseFloat(getComputedStyle(document.documentElement).zoom)||1;
+    const x=(e.clientX-r.left)/z;peek.style.setProperty("--dx",x>r.width/z*.55?"calc(-100% - 24px)":"24px");peek.style.left=x+"px";peek.style.top=(e.clientY-r.top)/z+"px"},{passive:true});
+  sec.querySelector(".svc-list").addEventListener("pointerleave",()=>peek.classList.remove("on"))})();
 // services : « voir des exemples » filtre les créations, « en parler » pré-remplit l'objet du message
 $("#services").addEventListener("click",e=>{const f=e.target.closest("[data-fmt]"),o=e.target.closest("[data-objet]");
   if(f){state.job="all";state.fmt=f.dataset.fmt;flipNext=false;render();$("#creations").scrollIntoView({behavior:"smooth"})}
@@ -1166,7 +1228,7 @@ openFromHash();
   function show(el){if(!el.classList.contains("pending"))return;el.classList.add("shown");el.classList.remove("pending");if(rio)rio.unobserve(el)}
   rio="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting||e.boundingClientRect.top<0)requestAnimationFrame(()=>show(e.target))}),{rootMargin:"0px 0px -8% 0px"}):null;
   function prepReveal(){if(!rio)return;
-    [".work .label,.work .h2,.filters,.bar","#results .card",".services .label,.services .h2,.svc-lead",".svc","#parcours .label,#parcours .h2",".rows .row",
+    [".work .label,.work .h2,.filters,.bar","#results .card",".services .label,.services .h2,.svc-lead",".kpis>div",".svc","#parcours .label,#parcours .h2",".rows .row",
      ".about .avatar,.about .about-head,.about .lead,.about .facts,.about .tags",".contact .label,.contact .h2,.contact .lead,.contact .mail,.contact .social,.contact form"]
     .forEach(sel=>{let k=0;document.querySelectorAll(sel).forEach(el=>{if(!el.classList.contains("rv")&&el.getBoundingClientRect().top>innerHeight){
       el.classList.add("rv","pending");el.style.setProperty("--d",(k++%5)*.07+"s");rio.observe(el)}})})}
