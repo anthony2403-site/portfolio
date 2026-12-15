@@ -716,7 +716,9 @@ const ITEMS=[
   {t:"Post réseaux sociaux",job:"fun",fmt:"rs",client:"Fun City"},
   {t:"Affiche événement",job:"fun",fmt:"event",client:"Lasermaxx"},
   {t:"Visuel Quizzroom",job:"fun",fmt:"rs",client:"Quizzroom"},
-  {t:"Maquette UI",job:"ecole",fmt:"ui",client:"Bachelor Ynov"}
+  {t:"Site web Barois Events",job:"ecole",fmt:"ui",client:"Projet de fin d'année",s:"barois-events",set:["assets/barois/barois-cover.webp","assets/barois/barois-accueil-1.webp","assets/barois/barois-accueil-2.webp","assets/barois/barois-accueil-3.webp","assets/barois/barois-prestations-techniques.webp","assets/barois/barois-prestations-artistiques.webp","assets/barois/barois-installation.webp","assets/barois/barois-kit-soiree.webp","assets/barois/barois-location.webp","assets/barois/barois-produit.webp","assets/barois/barois-a-propos.webp","assets/barois/barois-contact.webp","assets/barois/barois-tablette.webp","assets/barois/barois-mobile.webp"],
+    desc:"Projet de fin d'année réalisé en équipe : maquettes du site de Barois Events, prestataire de sonorisation, éclairage et location de matériel pour l'événementiel. Toutes les pages ont été conçues en version ordinateur, tablette et mobile.",
+    skills:["UI design","Responsive","Webdesign"],tools:["Figma"]}
 ].map((o,i)=>({...o,id:i}));
 const JOBS_FILTER=JOBS.filter(j=>ITEMS.some(i=>i.job===j.id)).concat([{id:"perso",name:"Projets perso",role:"Projets perso",date:"vidéo"},{id:"ecole",name:"Projets d'école",role:"Projets d'école",date:"Sophia Ynov Campus"}]);
 
