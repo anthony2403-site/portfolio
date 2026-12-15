@@ -740,9 +740,11 @@ function chips(el,list,key){
   const pool=key==="fmt"?ITEMS.filter(i=>state.job==="all"||i.job===state.job):ITEMS;
   const count=o=>pool.filter(i=>o.id==="all"||(key==="fmt"?hasF(i,o.id):i[key]===o.id)).length;
   if(key==="fmt")list=list.filter(o=>count(o)>0);
-  el.innerHTML=(key==="fmt"?list.concat([tout]):[tout].concat(list)).map(o=>{
+  // un seul type pour ce poste (ex. que des miniatures) : pas de « Tout », la seule pastille est active
+  const solo=key==="fmt"&&list.length===1;
+  el.innerHTML=(solo?list:key==="fmt"?list.concat([tout]):[tout].concat(list)).map(o=>{
     const n=count(o);
-    return `<button class="chip" data-v="${o.id}" aria-pressed="${state[key]===o.id}">${o.name}<small>${n}</small></button>`}).join("");
+    return `<button class="chip" data-v="${solo?"all":o.id}" aria-pressed="${solo||state[key]===o.id}">${o.name}<small>${n}</small></button>`}).join("");
   el.onclick=e=>{const b=e.target.closest(".chip");if(!b)return;state[key]=b.dataset.v;dropNext=true;render()};
 }
 const TH=p=>p.replace("assets/","assets/thumbs/");
