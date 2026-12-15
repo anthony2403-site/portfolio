@@ -428,6 +428,23 @@ img{max-width:100%}
   .cvm-acts{grid-column:2;align-self:end;flex-direction:column}.cvm-acts .btn{width:100%}}
 @media (prefers-reduced-motion:no-preference){.cvm:not([hidden]){animation:fadeIn .25s both}.cvm:not([hidden]) .cvm-box{animation:lbIn .42s cubic-bezier(.2,.9,.3,1.2) both}}
 </style>
+<style>
+/* projets en série : couverture + visionneuse à vignettes */
+.setcover{position:relative}
+.setcover .fg{object-fit:contain}
+.set-tri{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#121212}
+.setcover .set-tri img{position:static;inset:auto;width:100%;height:100%;object-fit:cover;display:block;filter:none;transform:none}
+.setcover .set-n{position:absolute;z-index:2;left:auto;right:10px;bottom:10px;font-family:var(--f-mono);font-size:11px;font-weight:500;background:#121212;color:#fff;border:1.5px solid #fff;border-radius:6px;padding:2px 8px}
+.set-lb{display:grid;gap:10px}
+.set-main{background:#121212;border:2px solid var(--ink);border-radius:14px;overflow:hidden;display:grid;place-items:center}
+.set-main img{display:block;width:100%;max-height:62vh;object-fit:contain}
+.set-main.tall img{width:auto;max-width:100%;height:62vh}
+.set-strip{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px}
+.set-th{flex:0 0 auto;width:84px;height:56px;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;cursor:pointer;background:#121212;opacity:.6;transition:opacity .15s}
+.set-th img{width:100%;height:100%;object-fit:cover;display:block}
+.set-th.on,.set-th:hover{opacity:1;border-color:var(--red)}
+.set-main.tall + .set-strip .set-th{width:56px;height:70px}
+</style>
 </head>
 <body>
 
@@ -628,7 +645,7 @@ const FMTS=[
   {id:"info",name:"Infographies",ratio:"4/5"},
   {id:"id",name:"Identité visuelle",ratio:"4/3"},
   {id:"rs",name:"Réseaux sociaux",ratio:"1/1"},
-  {id:"event",name:"Événementiel / print",ratio:"3/4"},
+  {id:"event",name:"Print & affichage",ratio:"3/4"},
   {id:"ui",name:"UI / Web",ratio:"16/10"}
 ];
 // Lecture des vidéos dans la visionneuse : bloquée dans l'aperçu Claude, à passer à true une fois le site hébergé.
@@ -659,9 +676,21 @@ const ITEMS=[
   {t:"La vraie force de Guilliman",job:"yt",fmt:"mini",client:"Pickle W40",s:"guilliman",...MINI,img:"assets/pickle-guilliman.webp",desc:PICKLE,links:[["chaîne Pickle W40",CH.pickle]]},
   {t:"Il est de retour en 2026 ! Deck Exodia instoppable",job:"yt",fmt:"mini",client:"Jettgames",s:"exodia",...MINI,img:"assets/jett-heart-of-gaia.webp",
     desc:"Miniature réalisée pour une vidéo Yu-Gi-Oh! Master Duel de la chaîne Jettgames.",links:[["voir la vidéo","https://www.youtube.com/watch?v=OEIveG9EdMA"],["chaîne Jettgames",CH.jett]]},
-  {t:"Infographie",job:"eau",fmt:"info",client:"Eau d'Azur"},
-  {t:"Identité visuelle",job:"eau",fmt:"id",client:"Eau d'Azur"},
-  {t:"Création digitale",job:"eau",fmt:"rs",client:"Eau d'Azur"},
+  {t:"Les Eaux Lympiades 2025",job:"eau",fmt:"id",client:"Eau d'Azur",s:"eaux-lympiades",set:["assets/eau/annonce-logo.webp","assets/eau/logo-eaux-lympiades.webp","assets/eau/annonce-personnage.webp","assets/eau/compte-a-rebours.webp","assets/eau/gabarit-infos.webp"],
+    desc:"Identité visuelle des Eaux Lympiades, la journée sportive des 10 ans d'Eau d'Azur à l'hippodrome de Cagnes-sur-Mer : logo-écusson, charte graphique et visuels d'annonce.",
+    skills:["Création de logo","Charte graphique","Déclinaison multi-supports","Composition"],tools:["Illustrator","Photoshop"]},
+  {t:"Eaux Lympiades · posts réseaux sociaux",job:"eau",fmt:"rs",client:"Eau d'Azur",s:"posts-eaux-lympiades",set:["assets/eau/post-kit.webp","assets/eau/post-tombola.webp","assets/eau/post-capitaines.webp"],
+    desc:"Série de posts pour informer les agents avant l'événement : équipement à prévoir, tombola, organisation des équipes. Les coordonnées personnelles ont été floutées.",
+    skills:["Mise en page","Hiérarchie de l'information","Déclinaison de charte","Retouche"],tools:["Photoshop","Illustrator"]},
+  {t:"Plan des activités",job:"eau",fmt:"info",client:"Eau d'Azur",s:"plan-activites",set:["assets/eau/plan-legende-bleu.webp","assets/eau/plan-legende.webp","assets/eau/plan.webp"],
+    desc:"Plan illustré du site des Eaux Lympiades avec ses zones d'activités, sa légende et ses pictogrammes, décliné en plusieurs versions.",
+    skills:["Infographie","Pictogrammes","Signalétique","Lisibilité"],tools:["Illustrator"]},
+  {t:"Bons cadeaux Tennis & Padel",job:"eau",fmt:"event",client:"Eau d'Azur",s:"bons-cadeaux",set:["assets/eau/bon-tennis.webp","assets/eau/bon-padel.webp"],
+    desc:"Bons cadeaux imprimés pour les lots de la tombola des Eaux Lympiades.",
+    skills:["Print","Déclinaison","Composition"],tools:["Illustrator","Photoshop"]},
+  {t:"Campagne d'affichage · l'eau du quotidien",job:"eau",fmt:"event",client:"Eau d'Azur",s:"campagne-hydratation",set:["assets/eau/hydratation-01.webp","assets/eau/hydratation-02.webp","assets/eau/hydratation-03.webp","assets/eau/hydratation-04.webp","assets/eau/hydratation-05.webp","assets/eau/hydratation-06.webp","assets/eau/hydratation-07.webp","assets/eau/hydratation-08.webp","assets/eau/hydratation-09.webp","assets/eau/hydratation-10.webp"],tall:true,
+    desc:"Campagne d'affichage autour de l'eau au quotidien : une série de 10 visuels où des formes fluides en transparence viennent habiller chaque photo.",
+    skills:["Photomontage","Direction artistique","Déclinaison de campagne","Retouche photo"],tools:["Photoshop","Illustrator"]},
   {t:"Post réseaux sociaux",job:"fun",fmt:"rs",client:"Fun City"},
   {t:"Affiche événement",job:"fun",fmt:"event",client:"Lasermaxx"},
   {t:"Visuel Quizzroom",job:"fun",fmt:"rs",client:"Quizzroom"},
@@ -686,6 +715,12 @@ function chips(el,list,key){
 }
 const TH=p=>p.replace("assets/","assets/thumbs/");
 function visual(i,inLb){
+  if(i.set&&!inLb){const n=i.set.length;
+    const cov=i.tall?`<div class="set-tri">${i.set.slice(0,3).map(u=>`<img src="${TH(u)}" alt="" loading="lazy">`).join("")}</div>`
+      :`<img class="bg" src="${TH(i.set[0])}" alt="" loading="lazy"><img class="fg" src="${TH(i.set[0])}" alt="${i.t}" loading="lazy">`;
+    return `<div class="thumb vidcover setcover">${cov}<span class="set-n">${n} visuels</span></div>`}
+  if(i.set&&inLb){return `<div class="set-lb"><div class="set-main${i.tall?" tall":""}"><img id="set-big" src="${i.set[0]}" alt="${i.t} · visuel 1"></div>
+    <div class="set-strip">${i.set.map((u,n)=>`<button type="button" class="set-th${n?"":" on"}" data-src="${u}" aria-label="Visuel ${n+1}"><img src="${TH(u)}" alt="" loading="lazy"></button>`).join("")}</div></div>`}
   if(i.imgs)return `<div class="thumb duo">${i.imgs.map((u,n)=>`<figure><img src="${inLb?u:TH(u)}" alt="${i.t} · version ${"AB"[n]}" loading="lazy"><figcaption>version ${"AB"[n]}</figcaption></figure>`).join("")}</div>`;
   const src=i.img&&(inLb?i.img:TH(i.img));
   if(i.video&&i.img){const inner=`<img class="bg" src="${TH(i.img)}" alt="" loading="lazy"><img class="fg" src="${src}" alt="${i.t}" loading="lazy"><i></i><span>youtube · clip</span>`;
@@ -751,6 +786,7 @@ function openFromHash(){const i=ITEMS.find(x=>x.s&&"#"+x.s===location.hash);if(!
 function showLb(){const i=current[lbIdx],f=fmtOf(i.fmt);
   $("#lb-eyebrow").textContent=`${i.client} · ${f.name.toLowerCase()}`;$("#lb-title").textContent=i.t;
   $("#lb-media").innerHTML=visual(i,true);
+  $("#lb-media").querySelectorAll(".set-th").forEach((b,n,all)=>b.onclick=()=>{const big=$("#set-big");big.src=b.dataset.src;big.alt=i.t+" · visuel "+(n+1);all.forEach(x=>x.classList.toggle("on",x===b))});
   if(EMBED_VIDEOS&&i.embed) $("#lb-media").innerHTML=`<iframe class="thumb" src="https://www.youtube-nocookie.com/embed/${i.embed}" title="${i.t}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="border:0"></iframe>`;
   $("#lb-desc").innerHTML=(i.desc||"Visuel à venir. Contexte à rédiger : client, objectif, contraintes, résultat.")+(i.role?`<br><strong style="color:var(--ink)">Mon rôle :</strong> ${i.role}`:"");
   $("#lb-skills").innerHTML=(i.skills?`<div><span class="lb-k">compétences</span><div class="lb-chips">${i.skills.map(x=>`<span>${x}</span>`).join("")}</div></div>`:"")
@@ -809,7 +845,7 @@ $("#form").onsubmit=async e=>{e.preventDefault();
     out.textContent="L'envoi n'a pas fonctionné. Réessayez dans un instant, ou écrivez-moi directement à l'adresse ci-contre.";out.classList.add("err");
   }finally{out.hidden=false;btn.disabled=false;btn.textContent="envoyer"}};
 render();
-$("#nb-proj").textContent=ITEMS.filter(i=>i.img||i.imgs).length;   // projets avec un visuel
+$("#nb-proj").textContent=ITEMS.filter(i=>i.img||i.imgs||i.set).length;   // projets avec un visuel
 // « mon cv » : choix entre la version graphique et la version texte
 (function(){const m=document.getElementById("cvm");let last=null;
   const open=e=>{e.preventDefault();last=e.currentTarget;if(document.getElementById("head").classList.contains("open"))setMenu(false);m.hidden=false;document.getElementById("cvm-close").focus()};
