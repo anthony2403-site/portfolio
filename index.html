@@ -695,7 +695,7 @@ const ITEMS=[
 ].map((o,i)=>({...o,id:i}));
 const JOBS_FILTER=JOBS.filter(j=>ITEMS.some(i=>i.job===j.id)).concat([{id:"perso",name:"Projets perso",role:"Projets perso",date:"vidéo"},{id:"ecole",name:"Projets d'école",role:"Projets d'école",date:"Sophia Ynov Campus"}]);
 
-const state={job:"all",fmt:"mini",view:"grid"};
+const state={job:"all",fmt:"all",view:"grid"};
 const $=s=>document.querySelector(s);
 const fmtOf=id=>FMTS.find(f=>f.id===id);
 
