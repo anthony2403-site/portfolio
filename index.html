@@ -238,6 +238,7 @@ section{scroll-margin-top:72px} /* les ancres ne passent pas sous l'en-tête col
   transition:background .25s,color .25s}
 .svc-n{font-family:var(--f-mono);font-size:13px}
 .svc-t{font-size:clamp(26px,3.6cqi,46px);font-weight:900;letter-spacing:-.035em;line-height:1;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.svc-e{display:inline-block;font-size:.78em;margin-right:.3em;vertical-align:.04em;transition:transform .35s cubic-bezier(.2,.9,.3,1.4)}
 .svc-d{margin:0;font-size:15px;line-height:1.45;opacity:.9}
 .svc-a{display:flex;gap:8px}
 .services .btn{color:var(--on-red)}
@@ -245,6 +246,7 @@ section{scroll-margin-top:72px} /* les ancres ne passent pas sous l'en-tête col
 @media (hover:hover){
   .svc:hover{background:var(--on-red);color:var(--red)}
   .svc:hover .svc-t{transform:translateX(12px)}
+  .svc:hover .svc-e{transform:rotate(-12deg) scale(1.18)}
   .svc:hover .btn{color:var(--red)}
   .svc:hover .btn.fill{background:var(--red);color:var(--on-red);border-color:var(--red)}
 }
@@ -617,31 +619,31 @@ img{max-width:100%}
       <ul class="svc-list">
         <li class="svc" data-img="assets/thumbs/pickle-vashtorr.webp">
           <span class="svc-n">01</span>
-          <h3 class="svc-t">Miniatures YouTube</h3>
+          <h3 class="svc-t"><span class="svc-e" aria-hidden="true">🎬</span>Miniatures YouTube</h3>
           <p class="svc-d">Mise en scène, détourage, typo d'impact. Pensées pour rester lisibles en tout petit.</p>
           <div class="svc-a"><button type="button" class="btn sm" data-fmt="mini">exemples</button><a class="btn sm fill" href="#contact" data-objet="Miniatures YouTube">en parler</a></div>
         </li>
         <li class="svc" data-img="assets/thumbs/breizh/logo-gamme.webp">
           <span class="svc-n">02</span>
-          <h3 class="svc-t">Identité visuelle</h3>
+          <h3 class="svc-t"><span class="svc-e" aria-hidden="true">🎨</span>Identité visuelle</h3>
           <p class="svc-d">Logo, charte graphique et déclinaisons, de la première piste aux supports finaux.</p>
           <div class="svc-a"><button type="button" class="btn sm" data-fmt="id">exemples</button><a class="btn sm fill" href="#contact" data-objet="Identité visuelle">en parler</a></div>
         </li>
         <li class="svc" data-img="assets/thumbs/velo/affiche-prendre-air.webp">
           <span class="svc-n">03</span>
-          <h3 class="svc-t">Print & affichage</h3>
+          <h3 class="svc-t"><span class="svc-e" aria-hidden="true">🖨️</span>Print & affichage</h3>
           <p class="svc-d">Affiches, campagnes, panneaux grand format, fichiers prêts pour l'impression.</p>
           <div class="svc-a"><button type="button" class="btn sm" data-fmt="event">exemples</button><a class="btn sm fill" href="#contact" data-objet="Print & affichage">en parler</a></div>
         </li>
         <li class="svc" data-img="assets/thumbs/eau/post-kit.webp">
           <span class="svc-n">04</span>
-          <h3 class="svc-t">Réseaux sociaux</h3>
+          <h3 class="svc-t"><span class="svc-e" aria-hidden="true">📱</span>Réseaux sociaux</h3>
           <p class="svc-d">Posts et visuels aux bons formats, dans l'identité de la marque.</p>
           <div class="svc-a"><button type="button" class="btn sm" data-fmt="rs">exemples</button><a class="btn sm fill" href="#contact" data-objet="Réseaux sociaux">en parler</a></div>
         </li>
         <li class="svc" data-img="assets/thumbs/hero-barois.webp">
           <span class="svc-n">05</span>
-          <h3 class="svc-t">UI & site web</h3>
+          <h3 class="svc-t"><span class="svc-e" aria-hidden="true">💻</span>UI & site web</h3>
           <p class="svc-d">Wireframes et maquettes sur Figma, puis intégration sur WordPress.</p>
           <div class="svc-a"><button type="button" class="btn sm" data-fmt="ui">exemples</button><a class="btn sm fill" href="#contact" data-objet="Site web">en parler</a></div>
         </li>
