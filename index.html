@@ -475,7 +475,12 @@ img{max-width:100%}
 .set-main.scroll .set-view.dev-mob{width:min(100%,330px);margin:0 auto;border-inline:8px solid #2a2a2e}
 .set-hint{position:absolute;left:50%;bottom:12px;translate:-50% 0;font-family:var(--f-mono);font-size:11px;background:var(--red);color:var(--on-red);border-radius:999px;padding:4px 10px;pointer-events:none;transition:opacity .3s;animation:hint 1.6s ease-in-out infinite}
 .set-main.scrolled .set-hint{opacity:0}
-@keyframes hint{50%{translate:-50% 4px}}
+/* image de couverture dans un cadre « scroll » : centrée, pas de défilement */
+.set-main.scroll .set-view.dev-cover{display:grid;place-items:center;overflow:hidden;height:auto;max-height:62vh}
+.set-main.scroll .set-view.dev-cover img{max-height:100%;object-fit:contain}
+.set-main.scroll:has(.dev-cover) .set-hint{opacity:0}
+@media (max-width:520px){.set-hint{left:auto;right:12px;translate:none}}
+@keyframes hint{50%{transform:translateY(4px)}}
 .set-th.top img{object-position:top}
 .zoom{position:fixed;inset:0;z-index:80;background:rgb(10 10 10 / .94);overflow:auto;display:grid;place-items:center;padding:16px;outline:none}
 .zoom img{max-width:100%;max-height:calc(100vh - 32px);cursor:zoom-in;display:block}
@@ -791,7 +796,7 @@ function chips(el,list,key){
 const TH=p=>p.replace("assets/","assets/thumbs/");
 // galerie de la visionneuse : image principale + compteur + flèches, vignettes dessous.
 // mode « scroll » : pages web complètes qui défilent dans un cadre (ordinateur, tablette, mobile)
-const devOf=u=>/mobile-/.test(u)?"mob":/tablette-/.test(u)?"tab":"desk";
+const devOf=u=>/cover/.test(u)?"cover":/mobile-/.test(u)?"mob":/tablette-/.test(u)?"tab":"desk";
 function setLb(set,tall,t,scroll){const n=set.length,one=n===1;
   return `<div class="set-lb" data-n="${n}"><div class="set-main${tall?" tall":""}${scroll?" scroll":""}" data-i="0">
     <div class="set-view${scroll?" dev-"+devOf(set[0]):""}"><img id="set-big" src="${set[0]}" alt="${t} · visuel 1" data-t="${t}"></div>
@@ -906,7 +911,7 @@ $("#timeline").onclick=e=>{const b=e.target.closest("[data-job]");if(!b)return;s
 let lbIdx=0,lbPart=0;
 // avec un filtre de type, un projet regroupé s'ouvre sur la partie correspondante
 const partFor=i=>i.parts&&state.fmt!=="all"?Math.max(0,i.parts.findIndex(p=>p.fmt===state.fmt)):0;
-function openLb(id,part){lbIdx=current.findIndex(i=>i.id===id);lbPart=part??partFor(current[lbIdx]);showLb();$("#lb").hidden=false;$("#lb-close").focus()}
+function openLb(id,part){lbIdx=current.findIndex(i=>i.id===id);lbPart=part??partFor(current[lbIdx]);showLb();$("#lb").hidden=false;$("#lb-close").focus({focusVisible:false})}
 function closeLb(){$("#lb").hidden=true;$("#lb-media").innerHTML="";if(location.hash)history.replaceState(null,"",location.pathname+location.search)}
 // #vashtorr, #magnus… : ouvre directement le projet
 function openFromHash(){const h=location.hash.slice(1);let part=0;
