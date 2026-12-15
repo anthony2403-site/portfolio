@@ -245,7 +245,7 @@ section{scroll-margin-top:72px} /* les ancres ne passent pas sous l'en-tête col
 .services{background:var(--red);color:var(--on-red);border-top:var(--stroke) solid var(--ink);border-bottom:var(--stroke) solid var(--ink);position:relative;overflow:hidden}
 .services .lead{color:var(--on-red);opacity:.88}
 .svc-lead{max-width:60ch;margin-top:14px}
-.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:44px 0 0;border-top:var(--stroke) solid var(--on-red)}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin:44px 0 0;border-top:var(--stroke) solid var(--on-red)}
 .kpis>div{padding:22px 22px 4px 0}
 .kpis>div+div{padding-left:22px;border-left:var(--stroke) solid var(--on-red)}
 .kpis dt{font-family:var(--f-display);font-weight:900;font-size:clamp(44px,7.5cqi,96px);line-height:.9;letter-spacing:-.045em;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -600,7 +600,7 @@ img{max-width:100%}
         <a class="pc" data-p="3" href="#barois-maquettes"><img src="assets/thumbs/hero-barois.webp" alt="Site web Barois Events"></a>
         <a class="pc" data-p="4" href="#zangief"><img src="assets/thumbs/zangief-a.webp" alt="Zangief, le cyclone rouge"></a>
         <a class="pc" data-p="5" href="#breizh-cola"><img src="assets/thumbs/hero-breizh.webp" alt="Refonte Breizh Cola"></a>
-        <a class="stk stk-count" href="#creations"><b id="nb-proj">10</b>projets ↓</a>
+        <a class="stk stk-count" href="#creations"><b aria-hidden="true">✦</b>mes<br>projets ↓</a>
       </div>
     </div>
   </section>
@@ -635,7 +635,6 @@ img{max-width:100%}
       <p class="lead svc-lead">En poste ou en freelance, à Cannes, Nice et sur toute la Côte d'Azur. Les miniatures YouTube se font entièrement à distance.</p>
       <dl class="kpis">
         <div><dt><span class="num" data-to="156000">156&nbsp;000</span><i>+</i></dt><dd>vues cumulées sur mes miniatures YouTube</dd></div>
-        <div><dt><span class="num" data-to="20" id="st-proj">20</span></dt><dd>projets en ligne sur ce portfolio</dd></div>
         <div><dt><span class="num" data-to="3">3</span><i>ans</i></dt><dd>d'alternance en communication et graphisme</dd></div>
       </dl>
       <ul class="svc-list">
@@ -914,7 +913,7 @@ function chips(el,list,key){
   const solo=key==="fmt"&&list.length===1;
   el.innerHTML=(solo?list:key==="fmt"?list.concat([tout]):[tout].concat(list)).map(o=>{
     const n=count(o);
-    return `<button class="chip" data-v="${solo?"all":o.id}" aria-pressed="${solo||state[key]===o.id}">${o.name}<small>${n}</small></button>`}).join("");
+    return `<button class="chip" data-v="${solo?"all":o.id}" aria-pressed="${solo||state[key]===o.id}">${o.name}</button>`}).join("");
   el.onclick=e=>{const b=e.target.closest(".chip");if(!b)return;state[key]=b.dataset.v;flipNext=true;render()};
 }
 const TH=p=>p.replace("assets/","assets/thumbs/");
@@ -1025,7 +1024,7 @@ function render(){
   if(!chipsReady){chipsReady=true;requestAnimationFrame(arrows)}
   else requestAnimationFrame(()=>{document.querySelectorAll(".chips .chip[aria-pressed=\"true\"]").forEach(b=>{const c=b.parentElement;if(b.offsetLeft<c.scrollLeft||b.offsetLeft+b.offsetWidth>c.scrollLeft+c.clientWidth)c.scrollTo({left:b.offsetLeft-24,behavior:"smooth"})});arrows()});
   current=ITEMS.filter(i=>(state.job==="all"||i.job===state.job)&&(state.fmt==="all"||hasF(i,state.fmt)));
-  $("#count").textContent=`${current.length} projet${current.length>1?"s":""} · classés par poste`;
+  $("#count").textContent=state.view==="group"?"une sélection · classée par poste":"une sélection · en grille";
   $("#d-grid").setAttribute("aria-pressed",state.view==="grid");$("#d-group").setAttribute("aria-pressed",state.view==="group");
   const r=$("#results");
   // positions avant le changement de filtre, pour faire glisser les cartes vers leur nouvelle place
@@ -1043,7 +1042,7 @@ function render(){
     dropNext=false}
   else{r.innerHTML=JOBS_FILTER.filter(j=>current.some(i=>i.job===j.id)).map(j=>{
     const its=current.filter(i=>i.job===j.id);
-    return `<div class="group"><div class="group-head"><h3>${j.role===j.name?j.role:j.role+" · "+j.name}</h3><span class="count">${j.date} · ${its.length} projet${its.length>1?"s":""}</span></div><div class="grid">${its.map(card).join("")}</div></div>`}).join("")}
+    return `<div class="group"><div class="group-head"><h3>${j.role===j.name?j.role:j.role+" · "+j.name}</h3><span class="count">${j.date}</span></div><div class="grid">${its.map(card).join("")}</div></div>`}).join("")}
   // le site est agrandi (zoom) sur les grands écrans : on ramène les écarts mesurés à l'échelle des cartes
   const Z=parseFloat(getComputedStyle(document.documentElement).zoom)||1;
   if(flipNext&&!matchMedia("(prefers-reduced-motion:reduce)").matches){r.dataset.flip=Date.now();r.querySelectorAll(".card").forEach((c,k)=>{const b=c.getBoundingClientRect();let a=before.get(c.dataset.id);
@@ -1078,11 +1077,11 @@ $("#d-grid").onclick=()=>{state.view="grid";render()};
 $("#d-group").onclick=()=>{state.view="group";render()};
 
 $("#timeline").innerHTML=JOBS.map(j=>{const n=ITEMS.filter(i=>i.job===j.id).length;
-  const act=n?`<button class="btn sm" data-job="${j.id}">voir les ${n} projets →</button>`:`<span class="none">—</span>`;
+  const act=n?`<button class="btn sm" data-job="${j.id}">voir les projets →</button>`:`<span class="none">—</span>`;
   return `<li class="row"><span class="date">${j.date}</span><div><h3>${j.role}${j.alt?' <span class="pill">alternance</span>':''}</h3><p class="org">${j.org}</p><ul>${j.tasks.map(t=>`<li>${t}</li>`).join("")}</ul></div>${act}</li>`}).join("");
 // services : chiffres qui défilent quand la bande arrive à l'écran
 (function(){const els=[...document.querySelectorAll(".kpis .num")],fmt=n=>Math.round(n).toLocaleString("fr-FR").replace(/\u202f|\s/g,"\u00a0");
-  const pj=document.getElementById("st-proj");pj.dataset.to=ITEMS.length;pj.textContent=ITEMS.length;
+  
   if(matchMedia("(prefers-reduced-motion:reduce)").matches||!("IntersectionObserver" in window))return;
   els.forEach(el=>el.textContent=fmt(0));
   const run=el=>{const to=+el.dataset.to,t0=performance.now(),D=1600+Math.min(800,to/200);
@@ -1217,7 +1216,6 @@ $("#form").onsubmit=async e=>{e.preventDefault();
     out.textContent="L'envoi n'a pas fonctionné. Réessayez dans un instant, ou écrivez-moi directement à l'adresse ci-contre.";out.classList.add("err");
   }finally{out.hidden=false;btn.disabled=false;btn.textContent="envoyer"}};
 render();
-$("#nb-proj").textContent=ITEMS.filter(i=>i.img||i.imgs||i.set).length;   // projets avec un visuel
 // « mon cv » : choix entre la version graphique et la version texte
 (function(){const m=document.getElementById("cvm");let last=null;
   const open=e=>{e.preventDefault();last=e.currentTarget;if(document.getElementById("head").classList.contains("open"))setMenu(false);m.hidden=false;document.getElementById("cvm-close").focus()};
