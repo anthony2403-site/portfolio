@@ -842,7 +842,7 @@ function visual(i,inLb){
   return `<div class="thumb todo"><span>${fmtOf(i.fmt).name.toLowerCase()} · à venir</span></div>`}
 function card(i,k){const cyc=i.set&&!i.parts&&!i.tall&&i.set.length>1?` data-cyc="${i.set.slice(0,6).map(TH).join("|")}"`:"";return `<button${cyc} class="card${bentoOn&&k===0&&i.img?" feat":""}${i.imgs?" duo-card":""}${i.left?" col1":""}" data-id="${i.id}">${visual(i)}<h3>${i.t}</h3><div class="meta">${i.client}${i.y?" · "+i.y:""} · ${i.fmts.map(f=>fmtOf(f).name.toLowerCase()).join(" + ")}${i.soon?' · <b style="color:var(--red);font-weight:500">à paraître</b>':''}</div></button>`}
 let current=[];
-let bentoOn=false,dropNext=false,flipNext=false;
+let bentoOn=false,dropNext=false,flipNext=false,chipsReady=false;
 // hauteur de chaque carte en « lignes » de 8 px : la grille peut alors combler les trous (grid-auto-flow: dense)
 function layoutBento(){document.querySelectorAll(".grid.bento").forEach(g=>{const gap=28;
   g.querySelectorAll(".card").forEach(c=>{c.style.gridRowEnd="";
@@ -852,7 +852,10 @@ function render(){
   // si le type choisi n'existe pas pour ce poste, on affiche tout
   if(state.fmt!=="all"&&!ITEMS.some(i=>(state.job==="all"||i.job===state.job)&&hasF(i,state.fmt)))state.fmt="all";
   chips($("#f-job"),JOBS_FILTER,"job"); chips($("#f-fmt"),FMTS,"fmt");
-  requestAnimationFrame(()=>{document.querySelectorAll(".chips .chip[aria-pressed=\"true\"]").forEach(b=>{const c=b.parentElement;if(b.offsetLeft<c.scrollLeft||b.offsetLeft+b.offsetWidth>c.scrollLeft+c.clientWidth)c.scrollTo({left:b.offsetLeft-24,behavior:"smooth"})});arrows()});
+  // le filtre choisi reste visible dans sa rangée, mais pas au premier affichage : un défilement au chargement
+  // fausse la mesure de vitesse de Google (LCP) et montrerait la fin de la rangée des types
+  if(!chipsReady){chipsReady=true;requestAnimationFrame(arrows)}
+  else requestAnimationFrame(()=>{document.querySelectorAll(".chips .chip[aria-pressed=\"true\"]").forEach(b=>{const c=b.parentElement;if(b.offsetLeft<c.scrollLeft||b.offsetLeft+b.offsetWidth>c.scrollLeft+c.clientWidth)c.scrollTo({left:b.offsetLeft-24,behavior:"smooth"})});arrows()});
   current=ITEMS.filter(i=>(state.job==="all"||i.job===state.job)&&(state.fmt==="all"||hasF(i,state.fmt)));
   $("#count").textContent=`${current.length} projet${current.length>1?"s":""} · classés par poste`;
   $("#d-grid").setAttribute("aria-pressed",state.view==="grid");$("#d-group").setAttribute("aria-pressed",state.view==="group");
