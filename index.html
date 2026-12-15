@@ -724,7 +724,7 @@ const ITEMS=[
     skills:["Charte graphique","Logo","Mascotte","Mise en situation"],tools:["Illustrator","Photoshop"]},
   {t:"Affiche de concert Sabaton",job:"ecole",fmt:"event",client:"Projet d'école",s:"sabaton",img:"assets/sabaton-affiche.webp",tall:true,
     desc:"Projet d'école (2024) : affiche de concert fictive pour le groupe Sabaton, « The Legendary Tour – Europe 2025 ». L'exercice consistait à refaire une affiche à partir d'éléments existants (logo officiel et visuel du groupe) : mon travail porte sur la composition et la typographie, avec le choix et le travail des polices.",
-    skills:["Composition","Typographie","Travail de la police","Print"],tools:["Photoshop"]}
+    skills:["Composition","Typographie","Travail de la police","Print"],tools:["InDesign"]}
 ].map((o,i)=>({...o,id:i}));
 // projets regroupés : une seule carte, des sous-parties (onglets) dans la visionneuse
 ITEMS.forEach(i=>{if(i.parts){i.fmts=[...new Set(i.parts.map(p=>p.fmt))];i.fmt=i.fmts[0];i.set=i.parts[0].set;
