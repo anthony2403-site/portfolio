@@ -173,6 +173,8 @@ section{scroll-margin-top:72px} /* les ancres ne passent pas sous l'en-tête col
 .lb .thumb.duo{gap:14px}
 .lb .thumb.duo img{border-color:var(--ink)}
 .grid.bento{grid-auto-flow:row dense;grid-auto-rows:8px;row-gap:0}
+.grid.bento + .grid.bento{margin-top:8px}
+.grid.bento .card.col1{grid-column-start:1}
 .grid.bento .card{margin-bottom:28px}
 .grid.bento .card.feat{grid-column:span 2}
 .grid.bento .card.feat h3{font-size:22px}
@@ -678,7 +680,7 @@ const ITEMS=[
   {t:"Zangief, le cyclone rouge",job:"yt",fmt:"mini",client:"Pickle W40",s:"zangief",...MINI,soon:true,
     imgs:["assets/zangief-a.webp","assets/zangief-b.webp"],
     desc:"Deux propositions de miniature pour une vidéo Street Fighter à paraître. La version finale n'est pas encore choisie.",links:[["chaîne Pickle W40",CH.pickle]]},
-  {t:"Il est de retour en 2026 ! Deck Exodia instoppable",job:"yt",fmt:"mini",client:"Jettgames",s:"exodia",...MINI,img:"assets/jett-heart-of-gaia.webp",
+  {t:"Il est de retour en 2026 ! Deck Exodia instoppable",left:true,job:"yt",fmt:"mini",client:"Jettgames",s:"exodia",...MINI,img:"assets/jett-heart-of-gaia.webp",
     desc:"Miniature réalisée pour une vidéo Yu-Gi-Oh! Master Duel de la chaîne Jettgames.",links:[["voir la vidéo","https://www.youtube.com/watch?v=OEIveG9EdMA"],["chaîne Jettgames",CH.jett]]},
   {t:"Les Eaux Lympiades 2025",job:"eau",client:"Eau d'Azur",s:"eaux-lympiades",parts:[
     {n:"Identité & annonces",fmt:"id",s:"eaux-lympiades-identite",set:["assets/eau/annonce-logo.webp","assets/eau/logo-eaux-lympiades.webp?v=2","assets/eau/annonce-personnage.webp","assets/eau/compte-a-rebours.webp","assets/eau/gabarit-infos.webp"]},
@@ -770,7 +772,7 @@ function visual(i,inLb){
   if(i.img) return `<img class="thumb${i.tall?" tall":""}" src="${src}" alt="${i.t}" loading="lazy">`;
   if(i.video) return `<div class="thumb vid"><i></i><span>youtube · clip</span></div>`;
   return `<div class="thumb todo"><span>${fmtOf(i.fmt).name.toLowerCase()} · à venir</span></div>`}
-function card(i,k){return `<button class="card${bentoOn&&k===0&&i.img?" feat":""}${i.imgs?" duo-card":""}" data-id="${i.id}">${visual(i)}<h3>${i.t}</h3><div class="meta">${i.client} · ${i.fmts.map(f=>fmtOf(f).name.toLowerCase()).join(" + ")}${i.soon?' · <b style="color:var(--red);font-weight:500">à paraître</b>':''}</div></button>`}
+function card(i,k){return `<button class="card${bentoOn&&k===0&&i.img?" feat":""}${i.imgs?" duo-card":""}${i.left?" col1":""}" data-id="${i.id}">${visual(i)}<h3>${i.t}</h3><div class="meta">${i.client} · ${i.fmts.map(f=>fmtOf(f).name.toLowerCase()).join(" + ")}${i.soon?' · <b style="color:var(--red);font-weight:500">à paraître</b>':''}</div></button>`}
 let current=[];
 let bentoOn=false,dropNext=false;
 // hauteur de chaque carte en « lignes » de 8 px : la grille peut alors combler les trous (grid-auto-flow: dense)
@@ -790,7 +792,11 @@ function render(){
   if(!current.length){r.innerHTML=`<div class="empty">Aucun projet pour cette combinaison.</div>`;return}
   // vue « Tout » : grille bento, les cartes s'emboîtent sans trous et la plus récente est en grand
   bentoOn=state.fmt==="all"&&state.view==="grid";
-  if(state.view==="grid"){r.innerHTML=`<div class="grid${bentoOn?" bento":""}">${current.map(card).join("")}</div>`;
+  if(state.view==="grid"){
+    // « Tout » : une grille par poste, pour que les projets d'un poste ne se mélangent pas avec ceux du suivant
+    if(bentoOn){const jobs=[...new Set(current.map(i=>i.job))];let k=0;
+      r.innerHTML=jobs.map(j=>`<div class="grid bento">${current.filter(i=>i.job===j).map(i=>card(i,k++)).join("")}</div>`).join("")}
+    else r.innerHTML=`<div class="grid">${current.map(card).join("")}</div>`;
     if(bentoOn){layoutBento();if(dropNext&&!matchMedia("(prefers-reduced-motion:reduce)").matches){
       r.querySelectorAll(".card").forEach((c,k)=>{c.style.setProperty("--d",Math.min(k,10)*.055+"s");c.classList.add("drop")})}}
     dropNext=false}
