@@ -57,6 +57,9 @@ def gallery(i):
     if i.get("parts"):
         out = []
         for k, p in enumerate(i["parts"]):
+            if p.get("embed"):
+                out.append(f'<h2>{E(p["n"])}</h2><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{p["embed"]}" title="{E(t)} · {E(p["n"])}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>')
+                continue
             out.append(f'<h2>{E(p["n"])} <small>{len(p["set"])} visuel{"s" if len(p["set"]) > 1 else ""}</small></h2>')
             out.append('<div class="g' + (" tall" if p.get("tall") else "") + (" pages" if p.get("scroll") else "") + '">' +
                        "".join(img_tag(u, f'{t} · {p["n"]} · visuel {n + 1}', eager=(k == 0 and n == 0)) for n, u in enumerate(p["set"])) + "</div>")
@@ -205,6 +208,16 @@ for n, i in enumerate(items):
     d = out_dir / slug; d.mkdir(parents=True, exist_ok=True)
     (d / "index.html").write_text(page, encoding="utf-8")
     urls.append(f"{SITE}/projets/{slug}/")
+
+# anciennes adresses de projets fusionnés : redirection vers la nouvelle page (pas de 404, pas de doublon pour Google)
+REDIRECTS = {"chromatique-clip": "chromatique", "chromatique-cover": "chromatique"}
+for old, new in REDIRECTS.items():
+    d = out_dir / old; d.mkdir(parents=True, exist_ok=True)
+    (d / "index.html").write_text(f"""<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Redirection</title>
+<link rel="canonical" href="{SITE}/projets/{new}/"><meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url=/projets/{new}/"></head>
+<body><p><a href="/projets/{new}/">Voir le projet</a></p></body></html>
+""", encoding="utf-8")
 
 today = datetime.date.today().isoformat()
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',

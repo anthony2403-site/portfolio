@@ -635,7 +635,7 @@ img{max-width:100%}
       <p class="lead svc-lead">En poste ou en freelance, à Cannes, Nice et sur toute la Côte d'Azur. Les miniatures YouTube se font entièrement à distance.</p>
       <dl class="kpis">
         <div><dt><span class="num" data-to="156000">156&nbsp;000</span><i>+</i></dt><dd>vues cumulées sur mes miniatures YouTube</dd></div>
-        <div><dt><span class="num" data-to="21" id="st-proj">21</span></dt><dd>projets en ligne sur ce portfolio</dd></div>
+        <div><dt><span class="num" data-to="20" id="st-proj">20</span></dt><dd>projets en ligne sur ce portfolio</dd></div>
         <div><dt><span class="num" data-to="3">3</span><i>ans</i></dt><dd>d'alternance en communication et graphisme</dd></div>
       </dl>
       <ul class="svc-list">
@@ -885,10 +885,13 @@ const ITEMS=byRecent([
   {t:"Affiche de concert Sabaton",y:2024,job:"ecole",fmt:"event",client:"Projet d'école",s:"sabaton",brief:{demande:"Créer une affiche de concert fictive, à partir d'éléments existants du groupe.",role:"La composition et la typographie, sur InDesign.",livre:"Une affiche de concert pour « The Legendary Tour – Europe 2025 »."},img:"assets/sabaton-affiche.webp",tall:true,
     desc:"Projet d'école (2024) : affiche de concert fictive pour le groupe Sabaton, « The Legendary Tour – Europe 2025 ». L'exercice consistait à refaire une affiche à partir d'éléments existants (logo officiel et visuel du groupe) : mon travail porte sur la composition et la typographie, avec le choix et le travail des polices.",
     skills:["Composition","Typographie","Travail de la police","Print"],tools:["InDesign"]},
-  {t:"Chromatique · clip vidéo",job:"perso",fmt:"video",client:"Projet perso",s:"chromatique-clip",y:2026,role:"Création des assets graphiques du clip (le tournage et le montage ne sont pas de moi).",skills:["Création d'assets graphiques","Typographie","Direction artistique"],tools:["Photoshop"],video:"https://www.youtube.com/watch?v=eoXSgYg2Ug0",img:"assets/chromatique-cover.webp",
-    desc:`Clip vidéo « Chromatique » réalisé avec Shiraw (${SHIRAW}).`,embed:"eoXSgYg2Ug0",links:[["regarder le clip","https://www.youtube.com/watch?v=eoXSgYg2Ug0"],["@shir4w sur instagram","https://www.instagram.com/shir4w/"]]},
-  {t:"Chromatique · cover Instagram",job:"perso",fmt:"rs",client:"Projet perso",s:"chromatique-cover",y:2026,skills:["Composition verticale","Typographie","Retouche & texture","Format réseaux sociaux"],tools:["Photoshop"],img:"assets/chromatique-cover.webp",tall:true,
-    desc:`Visuel vertical créé pour annoncer le clip « Chromatique » sur Instagram, réalisé avec Shiraw (${SHIRAW}).`,links:[["regarder le clip","https://www.youtube.com/watch?v=eoXSgYg2Ug0"],["@shir4w sur instagram","https://www.instagram.com/shir4w/"]]}
+  {t:"Chromatique · clip TKKF",job:"perso",client:"Projet perso",s:"chromatique",y:2026,video:"https://www.youtube.com/watch?v=eoXSgYg2Ug0",img:"assets/chromatique-cover.webp",
+    brief:{demande:"Le clip « Chromatique » du chanteur TKKF : créer ses éléments graphiques, puis le visuel pour l'annoncer sur Instagram.",role:"Les assets graphiques du clip et la cover. Le montage est de Shiraw, le tournage n'est pas de moi.",livre:"Les éléments graphiques du clip et une cover verticale pour Instagram."},
+    parts:[{n:"Clip vidéo",fmt:"video",s:"chromatique-clip",set:["assets/chromatique-cover.webp"],embed:"eoXSgYg2Ug0"},
+      {n:"Cover Instagram",fmt:"rs",s:"chromatique-cover",set:["assets/chromatique-cover.webp"],tall:true}],
+    desc:`Clip « Chromatique » du chanteur TKKF, monté par Shiraw (${SHIRAW}). J'ai créé les assets graphiques du clip, puis la cover verticale qui l'annonce sur Instagram.`,
+    skills:["Création d'assets graphiques","Direction artistique","Typographie","Retouche & texture","Format réseaux sociaux"],tools:["Photoshop"],
+    links:[["regarder le clip","https://www.youtube.com/watch?v=eoXSgYg2Ug0"],["@shir4w sur instagram","https://www.instagram.com/shir4w/"]]}
 ]).map((o,i)=>({...o,id:i}));
 // projets regroupés : une seule carte, des sous-parties (onglets) dans la visionneuse
 ITEMS.forEach(i=>{if(i.parts){i.fmts=[...new Set(i.parts.map(p=>p.fmt))];i.fmt=i.fmts[0];i.set=i.parts[0].set;
@@ -935,9 +938,10 @@ function goSet(n){const lb=$("#lb-media .set-lb");if(!lb)return false;const ths=
   return true}
 const curSet=()=>{const m=$("#lb-media .set-main");return m?+m.dataset.i:-1};
 function visual(i,inLb){
+  if(i.parts&&!inLb&&i.video&&i.img)return `<div class="thumb vidcover"><img class="bg" src="${TH(i.img)}" alt="" loading="lazy"><img class="fg" src="${TH(i.img)}" alt="${i.t}" loading="lazy"><i></i><span>clip + cover</span></div>`;
   if(i.parts&&!inLb)return `<div class="thumb vidcover setcover"><div class="set-tri">${i.parts.slice(0,3).map(p=>`<img src="${TH(p.set[0])}" alt="" loading="lazy">`).join("")}</div><span class="set-n">${i.parts.length} parties · ${i.nVis} visuels</span></div>`;
   if(i.parts&&inLb){const p=i.parts[lbPart]||i.parts[0];
-    return `<div class="parts" role="tablist">${i.parts.map((q,n)=>`<button type="button" role="tab" class="part${q===p?" on":""}" aria-selected="${q===p}" data-part="${n}">${q.n}<small>${q.set.length}</small></button>`).join("")}</div>`+setLb(p.set,p.tall,i.t+" · "+p.n,p.scroll)}
+    return `<div class="parts" role="tablist">${i.parts.map((q,n)=>`<button type="button" role="tab" class="part${q===p?" on":""}" aria-selected="${q===p}" data-part="${n}">${q.n}<small>${q.embed?"▶":q.set.length}</small></button>`).join("")}</div>`+(p.embed&&EMBED_VIDEOS?`<iframe class="thumb" src="https://www.youtube-nocookie.com/embed/${p.embed}" title="${i.t} · ${p.n}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="border:0"></iframe>`:setLb(p.set,p.tall,i.t+" · "+p.n,p.scroll))}
   if(i.set&&!inLb){const n=i.set.length;
     const cov=i.tall?`<div class="set-tri">${i.set.slice(0,3).map(u=>`<img src="${TH(u)}" alt="" loading="lazy">`).join("")}</div>`
       :`<img class="bg" src="${TH(i.set[0])}" alt="" loading="lazy"><img class="fg" src="${TH(i.set[0])}" alt="${i.t}" loading="lazy">`;
