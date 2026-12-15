@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="google-site-verification" content="QNOH4NPN4RjL1sNsxbPH2q7k3gcA_5nCRbm4N2E7RbQ">
-<meta name="description" content="Anthony Jacquinot, graphiste et designer UI à Cannes : identité visuelle, print & affichage, réseaux sociaux, UI et miniatures YouTube.">
+<meta name="description" content="Anthony Jacquinot, graphiste et designer UI à Cannes, en poste ou en freelance : miniatures YouTube, identité visuelle, print & affichage, réseaux sociaux et sites web.">
 <meta property="og:title" content="Anthony Jacquinot · Graphiste & designer UI">
 <meta property="og:description" content="Anthony Jacquinot, graphiste et designer UI à Cannes : identité visuelle, print & affichage, réseaux sociaux, UI et miniatures YouTube.">
 <meta property="og:type" content="website">
@@ -223,6 +223,17 @@ section{scroll-margin-top:72px} /* les ancres ne passent pas sous l'en-tête col
 
 /* ---------- à propos ---------- */
 .about{border-top:var(--stroke) solid var(--ink)}
+.services{border-bottom:var(--stroke) solid var(--ink)}
+.svc-lead{max-width:60ch;margin-top:14px}
+.svc-grid{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+@container site (max-width:1150px){.svc-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.svc{grid-column:span 2}.svc:nth-child(4){grid-column:2/span 2}}
+@container site (max-width:760px){.svc-grid{grid-template-columns:1fr}.svc,.svc:nth-child(4){grid-column:auto}}
+.svc{display:flex;flex-direction:column;gap:8px;border:var(--stroke) solid var(--ink);border-radius:18px;padding:20px;min-width:0;transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s}
+.svc:hover{transform:translateY(-4px) rotate(-.6deg);box-shadow:0 8px 0 -2px var(--ink)}
+.svc-n{font-family:var(--f-mono);font-size:12px;color:var(--red)}
+.svc h3{font-size:22px;letter-spacing:-.02em}
+.svc p{margin:0;color:var(--muted);font-size:15px;line-height:1.5;flex:1}
+.svc-a{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .about .wrap{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(28px,6cqi,80px);align-items:start}
 .avatar{aspect-ratio:1;display:grid;place-items:center}
 .avatar .tile{width:100%}
@@ -412,7 +423,7 @@ img{max-width:100%}
   .site-head.open .mnav a{animation:menuIn .5s cubic-bezier(.2,.9,.3,1.3) both}
   .site-head.open .mnav a:nth-child(1){animation-delay:.06s}.site-head.open .mnav a:nth-child(2){animation-delay:.11s}
   .site-head.open .mnav a:nth-child(3){animation-delay:.16s}.site-head.open .mnav a:nth-child(4){animation-delay:.21s}
-  .site-head.open .mnav a:nth-child(5){animation-delay:.26s}
+  .site-head.open .mnav a:nth-child(5){animation-delay:.26s}.site-head.open .mnav a:nth-child(6){animation-delay:.31s}
   @keyframes menuIn{from{opacity:0;transform:translateY(-14px) rotate(-3deg)}to{opacity:1;transform:none}}
   @keyframes wave{25%{transform:rotate(-10deg)}50%{transform:rotate(8deg)}75%{transform:rotate(-4deg)}}
   .pile .pc img{translate:0 var(--py,0px)}
@@ -512,7 +523,7 @@ img{max-width:100%}
     <div class="wrap">
       <a class="brand" href="#top" aria-label="Anthony Jacquinot, accueil"><span class="tile"><span class="mark"></span></span><span>anthony<br>jacquinot</span></a>
       <nav class="nav" aria-label="Sections">
-        <a href="#creations">créations</a><a href="#parcours">parcours</a><a href="#apropos">à propos</a>
+        <a href="#creations">créations</a><a href="#services">services</a><a href="#parcours">parcours</a><a href="#apropos">à propos</a>
       </nav>
       <div class="head-right">
         <button class="theme-btn" id="theme" aria-label="Passer en mode nuit">
@@ -525,7 +536,7 @@ img{max-width:100%}
       </div>
     </div>
     <div class="mnav" id="mnav"><div class="mnav-in wrap">
-      <a href="#creations">créations</a><a href="#parcours">parcours</a><a href="#apropos">à propos</a><a href="#contact">contact</a><a href="assets/cv-anthony-jacquinot.pdf?v=26" data-cv>mon cv</a>
+      <a href="#creations">créations</a><a href="#services">services</a><a href="#parcours">parcours</a><a href="#apropos">à propos</a><a href="#contact">contact</a><a href="assets/cv-anthony-jacquinot.pdf?v=26" data-cv>mon cv</a>
     </div></div>
   </header>
 
@@ -569,6 +580,26 @@ img{max-width:100%}
         </div>
       </div>
       <div id="results"></div>
+    </div>
+  </section>
+
+  <section class="services" id="services">
+    <div class="wrap">
+      <span class="label">services</span>
+      <h2 class="h2" style="margin-top:8px">ce que je propose</h2>
+      <p class="lead svc-lead">En poste ou en freelance, à Cannes, Nice et sur toute la Côte d'Azur. Les miniatures YouTube se font entièrement à distance.</p>
+      <ul class="svc-grid">
+        <li class="svc"><span class="svc-n">01</span><h3>Miniatures YouTube</h3><p>Mise en scène, détourage, typographie d'impact, lisibilité en petit format. Plus de 156 000 vues cumulées sur les vidéos sorties.</p>
+          <div class="svc-a"><button type="button" class="btn sm" data-fmt="mini">exemples</button><a class="btn sm fill" href="#contact" data-objet="Miniatures YouTube">en parler</a></div></li>
+        <li class="svc"><span class="svc-n">02</span><h3>Identité visuelle</h3><p>Logo, charte graphique et déclinaisons, de la première piste aux supports finaux.</p>
+          <div class="svc-a"><button type="button" class="btn sm" data-fmt="id">exemples</button><a class="btn sm fill" href="#contact" data-objet="Identité visuelle">en parler</a></div></li>
+        <li class="svc"><span class="svc-n">03</span><h3>Print & affichage</h3><p>Affiches, campagnes, panneaux grand format, supports pédagogiques, fichiers prêts pour l'impression.</p>
+          <div class="svc-a"><button type="button" class="btn sm" data-fmt="event">exemples</button><a class="btn sm fill" href="#contact" data-objet="Print & affichage">en parler</a></div></li>
+        <li class="svc"><span class="svc-n">04</span><h3>Réseaux sociaux</h3><p>Posts et visuels aux bons formats, dans l'identité de la marque.</p>
+          <div class="svc-a"><button type="button" class="btn sm" data-fmt="rs">exemples</button><a class="btn sm fill" href="#contact" data-objet="Réseaux sociaux">en parler</a></div></li>
+        <li class="svc"><span class="svc-n">05</span><h3>UI & site web</h3><p>Wireframes et maquettes sur Figma, puis intégration sur WordPress.</p>
+          <div class="svc-a"><button type="button" class="btn sm" data-fmt="ui">exemples</button><a class="btn sm fill" href="#contact" data-objet="Site web">en parler</a></div></li>
+      </ul>
     </div>
   </section>
 
@@ -637,7 +668,7 @@ img{max-width:100%}
         <label for="c-name">Nom<input id="c-name" name="nom" placeholder="Votre nom" required></label>
         <label for="c-mail">E-mail<input id="c-mail" name="email" type="email" placeholder="vous@exemple.fr" required></label>
         <label for="c-type">Objet
-          <select id="c-type" name="objet"><option>Offre d'emploi</option><option>Miniatures YouTube</option><option>Identité visuelle</option><option>Autre</option></select>
+          <select id="c-type" name="objet"><option>Offre d'emploi</option><option>Miniatures YouTube</option><option>Identité visuelle</option><option>Print & affichage</option><option>Réseaux sociaux</option><option>Site web</option><option>Autre</option></select>
         </label>
         <label for="c-msg">Message<textarea id="c-msg" name="message" required placeholder="Décrivez votre besoin"></textarea></label>
         <button class="btn fill" type="submit">envoyer</button>
@@ -924,6 +955,10 @@ $("#d-group").onclick=()=>{state.view="group";render()};
 $("#timeline").innerHTML=JOBS.map(j=>{const n=ITEMS.filter(i=>i.job===j.id).length;
   const act=n?`<button class="btn sm" data-job="${j.id}">voir les ${n} projets →</button>`:`<span class="none">—</span>`;
   return `<li class="row"><span class="date">${j.date}</span><div><h3>${j.role}${j.alt?' <span class="pill">alternance</span>':''}</h3><p class="org">${j.org}</p><ul>${j.tasks.map(t=>`<li>${t}</li>`).join("")}</ul></div>${act}</li>`}).join("");
+// services : « voir des exemples » filtre les créations, « en parler » pré-remplit l'objet du message
+$("#services").addEventListener("click",e=>{const f=e.target.closest("[data-fmt]"),o=e.target.closest("[data-objet]");
+  if(f){state.job="all";state.fmt=f.dataset.fmt;flipNext=false;render();$("#creations").scrollIntoView({behavior:"smooth"})}
+  if(o){const sel=$("#c-type");[...sel.options].forEach(x=>{if(x.text===o.dataset.objet)sel.value=x.value})}});
 $("#timeline").onclick=e=>{const b=e.target.closest("[data-job]");if(!b)return;state.job=b.dataset.job;state.fmt="all";render();
   $("#creations").scrollIntoView({behavior:"smooth"})};
 
@@ -1131,7 +1166,7 @@ openFromHash();
   function show(el){if(!el.classList.contains("pending"))return;el.classList.add("shown");el.classList.remove("pending");if(rio)rio.unobserve(el)}
   rio="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting||e.boundingClientRect.top<0)requestAnimationFrame(()=>show(e.target))}),{rootMargin:"0px 0px -8% 0px"}):null;
   function prepReveal(){if(!rio)return;
-    [".work .label,.work .h2,.filters,.bar","#results .card","#parcours .label,#parcours .h2",".rows .row",
+    [".work .label,.work .h2,.filters,.bar","#results .card",".services .label,.services .h2,.svc-lead",".svc","#parcours .label,#parcours .h2",".rows .row",
      ".about .avatar,.about .about-head,.about .lead,.about .facts,.about .tags",".contact .label,.contact .h2,.contact .lead,.contact .mail,.contact .social,.contact form"]
     .forEach(sel=>{let k=0;document.querySelectorAll(sel).forEach(el=>{if(!el.classList.contains("rv")&&el.getBoundingClientRect().top>innerHeight){
       el.classList.add("rv","pending");el.style.setProperty("--d",(k++%5)*.07+"s");rio.observe(el)}})})}
