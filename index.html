@@ -815,6 +815,7 @@ const FMTS=[
 const EMBED_VIDEOS=true;
 const SHIRAW=`<a href="https://www.instagram.com/shir4w/" target="_blank" rel="noopener">@shir4w</a>`;
 const CH={jett:"https://www.youtube.com/@jjetgames2869",pickle:"https://www.youtube.com/@Picklemile"};
+const MINI_ROLE="Assez libre sur l'idée et la mise en scène, en respectant la DA déjà en place sur la chaîne, puis ajustements selon les demandes du créateur.";
 const PICKLE="Miniature réalisée pour une vidéo de la chaîne Warhammer 40k Pickle W40.";
 // ordre = du plus récent au plus ancien
 // compétences et logiciels mis en avant dans la visionneuse
@@ -823,20 +824,20 @@ const MINI={skills:["Composition & mise en scène","Détourage & photomontage","
 function byRecent(L){const jo=[...new Set(L.map(o=>o.job))];
   return L.map((o,k)=>[o,k]).sort((a,b)=>jo.indexOf(a[0].job)-jo.indexOf(b[0].job)||(b[0].y||0)-(a[0].y||0)||a[1]-b[1]).map(x=>x[0])}
 const ITEMS=byRecent([
-  {t:"La vraie force de Ferrus Manus",job:"yt",fmt:"mini",client:"Pickle W40",s:"ferrus-manus",y:2026,...MINI,
+  {t:"La vraie force de Ferrus Manus",job:"yt",fmt:"mini",role:MINI_ROLE,client:"Pickle W40",s:"ferrus-manus",y:2026,...MINI,
     imgs:["assets/pickle-ferrus-b.webp","assets/pickle-ferrus-a.webp"],
     desc:"Deux propositions de miniature pour une vidéo à paraître sur la chaîne Warhammer 40k Pickle W40. La version finale n'est pas encore choisie.",links:[["chaîne Pickle W40",CH.pickle]]},
-  {t:"La vraie force d'Alpharius & Omegon",job:"yt",fmt:"mini",client:"Pickle W40",s:"alpharius-omegon",views:"23 k",y:2026,...MINI,img:"assets/pickle-alpharius-omegon-v2.webp",desc:PICKLE,links:[["voir la vidéo","https://www.youtube.com/watch?v=vvlenP4FqDY"],["chaîne Pickle W40",CH.pickle]]},
-  {t:"La vraie force de Vashtorr l'Arkifane",job:"yt",fmt:"mini",client:"Pickle W40",s:"vashtorr",views:"30 k",y:2026,...MINI,img:"assets/pickle-vashtorr.webp",desc:PICKLE,
+  {t:"La vraie force d'Alpharius & Omegon",job:"yt",fmt:"mini",role:MINI_ROLE,client:"Pickle W40",s:"alpharius-omegon",views:"23 k",y:2026,...MINI,img:"assets/pickle-alpharius-omegon-v2.webp",desc:PICKLE,links:[["voir la vidéo","https://www.youtube.com/watch?v=vvlenP4FqDY"],["chaîne Pickle W40",CH.pickle]]},
+  {t:"La vraie force de Vashtorr l'Arkifane",job:"yt",fmt:"mini",role:MINI_ROLE,client:"Pickle W40",s:"vashtorr",views:"30 k",y:2026,...MINI,img:"assets/pickle-vashtorr.webp",desc:PICKLE,
     links:[["voir la vidéo","https://www.youtube.com/watch?v=8YjCxzUaml4"],["chaîne Pickle W40",CH.pickle]]},
-  {t:"La vraie force de Magnus le Rouge",job:"yt",fmt:"mini",client:"Pickle W40",s:"magnus",views:"29 k",y:2026,...MINI,img:"assets/pickle-magnus.webp",desc:PICKLE,links:[["chaîne Pickle W40",CH.pickle]]},
-  {t:"La vraie force de Guilliman",job:"yt",fmt:"mini",client:"Pickle W40",s:"guilliman",views:"32 k",y:2026,...MINI,img:"assets/pickle-guilliman.webp",desc:PICKLE,links:[["chaîne Pickle W40",CH.pickle]]},
-  {t:"What if : si les Orks s'unissaient !?",job:"yt",fmt:"mini",client:"Pickle W40",s:"orks",views:"14 k",y:2026,...MINI,img:"assets/pickle-orks-v3.webp",
+  {t:"La vraie force de Magnus le Rouge",job:"yt",fmt:"mini",role:MINI_ROLE,client:"Pickle W40",s:"magnus",views:"29 k",y:2026,...MINI,img:"assets/pickle-magnus.webp",desc:PICKLE,links:[["chaîne Pickle W40",CH.pickle]]},
+  {t:"La vraie force de Guilliman",job:"yt",fmt:"mini",role:MINI_ROLE,client:"Pickle W40",s:"guilliman",views:"32 k",y:2026,...MINI,img:"assets/pickle-guilliman.webp",desc:PICKLE,links:[["chaîne Pickle W40",CH.pickle]]},
+  {t:"What if : si les Orks s'unissaient !?",job:"yt",fmt:"mini",role:MINI_ROLE,client:"Pickle W40",s:"orks",views:"14 k",y:2026,...MINI,img:"assets/pickle-orks-v3.webp",
     desc:"Miniature réalisée pour une vidéo de la chaîne Warhammer 40k Pickle W40, en collaboration avec Chauve Burlesque.",links:[["chaîne Pickle W40",CH.pickle]]},
-  {t:"Zangief, le cyclone rouge",job:"yt",fmt:"mini",client:"Pickle W40",s:"zangief",y:2026,...MINI,
+  {t:"Zangief, le cyclone rouge",job:"yt",fmt:"mini",role:MINI_ROLE,client:"Pickle W40",s:"zangief",y:2026,...MINI,
     imgs:["assets/zangief-a.webp","assets/zangief-b.webp"],
     desc:"Deux propositions de miniature pour une vidéo Street Fighter à paraître. La version finale n'est pas encore choisie.",links:[["chaîne Pickle W40",CH.pickle]]},
-  {t:"Il est de retour en 2026 ! Deck Exodia instoppable",left:true,job:"yt",fmt:"mini",client:"Jettgames",s:"exodia",views:"28 k",y:2026,...MINI,img:"assets/jett-heart-of-gaia.webp",
+  {t:"Il est de retour en 2026 ! Deck Exodia instoppable",left:true,job:"yt",fmt:"mini",role:MINI_ROLE,client:"Jettgames",s:"exodia",views:"28 k",y:2026,...MINI,img:"assets/jett-heart-of-gaia.webp",
     desc:"Miniature réalisée pour une vidéo Yu-Gi-Oh! Master Duel de la chaîne Jettgames.",links:[["voir la vidéo","https://www.youtube.com/watch?v=OEIveG9EdMA"],["chaîne Jettgames",CH.jett]]},
   {t:"Les Eaux Lympiades 2025",y:2025,job:"eau",client:"Eau d'Azur",s:"eaux-lympiades",
     brief:{demande:"Habiller l'événement interne d'Eau d'Azur à l'hippodrome de Cagnes-sur-Mer.",role:"Projet d'équipe : j'ai réalisé tous les livrables graphiques présentés ici.",livre:"Logo-écusson et charte, visuels d'annonce, posts intranet pour les agents, bons cadeaux imprimés."},
