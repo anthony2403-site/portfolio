@@ -100,7 +100,7 @@ section{padding-block:clamp(56px,9cqi,112px)}
 .is-dark .theme-btn .sun{display:none}
 .is-dark .theme-btn .moon{display:block}
 .nav{display:flex;gap:4px;font-weight:500}
-.nav a{text-decoration:none;padding:8px 14px;border-radius:10px}
+.nav a{text-decoration:none;padding:8px 14px;border-radius:10px;white-space:nowrap}
 .nav a:hover{background:var(--soft)}
 .burger{display:none;border:var(--stroke) solid var(--ink);background:none;border-radius:10px;width:44px;height:44px;cursor:pointer}
 .burger{position:relative}
@@ -118,12 +118,13 @@ section{padding-block:clamp(56px,9cqi,112px)}
 .mnav a{display:block;padding:14px 0;text-decoration:none;font-family:var(--f-display);font-weight:800;font-size:22px;text-transform:lowercase}
 .mnav a:last-child{border-bottom:0}
 section{scroll-margin-top:72px} /* les ancres ne passent pas sous l'en-tête collant */
-@container site (min-width:701px){.site-head .mnav{display:none!important}}
+@container site (min-width:781px){.site-head .mnav{display:none!important}}
 
 /* ---------- hero (rouge) ---------- */
 .hero{background:var(--red);color:var(--on-red);border-bottom:var(--stroke) solid var(--ink);padding-block:clamp(48px,8cqi,96px)}
 .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,5cqi,64px);align-items:center}
 .hero h1{font-size:clamp(46px,9cqi,112px);font-weight:900;line-height:.9;text-transform:lowercase;letter-spacing:-.04em}
+.hero h1 .w{display:inline-block;white-space:nowrap}
 .hero h1 .l{display:inline-block;transition:font-variation-settings .35s cubic-bezier(.2,.8,.2,1)}
 .hero .lead{color:var(--on-red);opacity:.85}
 .sticker{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--on-red);border-radius:999px;padding:5px 14px;font-weight:600;font-size:14px;margin-bottom:22px;background:#fff0;}
@@ -336,9 +337,16 @@ footer .brand .tile{width:40px}
 /* ---------- responsive (sur le cadre) ---------- */
 @container site (max-width:920px){
   .cv-btn{display:none}
+  .nav a{padding:8px 9px}
+  .hero h1{font-size:clamp(46px,7.6cqi,112px)}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .row{grid-template-columns:130px minmax(0,1fr)}
   .row > :last-child{grid-column:2}
+}
+@container site (max-width:780px){
+  .nav,.head-cta{display:none}
+  .burger{display:block}
+  .site-head .mnav{display:grid}
 }
 @container site (max-width:700px){
   .nav,.head-cta{display:none}
