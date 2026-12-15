@@ -118,7 +118,7 @@ section{padding-block:clamp(56px,9cqi,112px)}
 .mnav a{display:block;padding:14px 0;text-decoration:none;font-family:var(--f-display);font-weight:800;font-size:22px;text-transform:lowercase}
 .mnav a:last-child{border-bottom:0}
 section{scroll-margin-top:72px} /* les ancres ne passent pas sous l'en-tête collant */
-@container site (min-width:781px){.site-head .mnav{display:none!important}}
+@container site (min-width:921px){.site-head .mnav{display:none!important}}
 
 /* ---------- hero (rouge) ---------- */
 .hero{background:var(--red);color:var(--on-red);border-bottom:var(--stroke) solid var(--ink);padding-block:clamp(48px,8cqi,96px)}
@@ -198,6 +198,23 @@ section{scroll-margin-top:72px} /* les ancres ne passent pas sous l'en-tête col
   .grid.bento .card.drop:nth-child(odd){--r:-5deg}
   @keyframes tetris{from{opacity:0;transform:translateY(-90px) rotate(var(--r,5deg))}55%{opacity:1}to{opacity:1;transform:none}}
 }
+/* case libre en fin de grille : une invitation à me contacter */
+.filler{align-self:stretch;min-height:200px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:14px;padding:26px;border-radius:18px;
+  border:2.5px dashed rgb(255 255 255 / .28);color:var(--night-ink);text-decoration:none;position:relative;overflow:hidden;transition:border-color .25s,background .25s}
+.filler b{font-family:var(--f-display);font-weight:900;font-size:clamp(22px,2.6cqi,30px);line-height:1.02;letter-spacing:-.03em;text-transform:lowercase;max-width:15ch;position:relative}
+.filler span{font-weight:600;display:inline-flex;align-items:center;gap:10px;position:relative}
+.filler span i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--red);color:#fff;font-style:normal;transition:transform .3s cubic-bezier(.2,.9,.3,1.4)}
+.filler .fl-orb{position:absolute;width:180px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgb(51 85 255 / .55),transparent 68%);right:-50px;top:-50px;pointer-events:none}
+.filler .fl-st{position:absolute;right:22px;bottom:18px;font-size:30px;line-height:1;pointer-events:none}
+.filler:hover{border-color:var(--red);background:rgb(51 85 255 / .12)}
+.filler:hover span i{transform:translateX(6px) rotate(-8deg)}
+@media (prefers-reduced-motion:no-preference){
+  .filler .fl-orb{animation:orb 7s ease-in-out infinite alternate}
+  .filler .fl-st{animation:float 2.6s ease-in-out infinite}
+  .filler b em{font-style:normal;display:inline-block;animation:wig 2.8s ease-in-out infinite}
+}
+@keyframes orb{to{transform:translate(-90px,120px) scale(1.35)}}
+@keyframes wig{0%,70%,100%{rotate:0deg}78%{rotate:-8deg}86%{rotate:7deg}93%{rotate:-3deg}}
 .card{display:block;width:100%;text-align:left;border:0;background:none;padding:0;cursor:pointer;color:inherit}
 .thumb{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;border:2px solid var(--night-line);background:#222;transition:transform .2s ease,border-color .2s ease}
 .card:hover .thumb{transform:translateY(-4px) rotate(-.6deg);border-color:var(--red)}
@@ -259,10 +276,13 @@ section{scroll-margin-top:72px} /* les ancres ne passent pas sous l'en-tête col
   .kpis{grid-template-columns:1fr}.kpis>div+div{padding-left:0;border-left:0;border-top:1.5px solid rgb(255 255 255 / .55)}.kpis>div{padding:18px 0 14px}
   .svc{grid-template-columns:36px minmax(0,1fr);padding:20px 0;margin:0}.svc-d,.svc-a{grid-column:2}.svc-a{margin-top:6px}}
 .about .wrap{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(28px,6cqi,80px);align-items:start}
-.avatar{aspect-ratio:1;display:grid;place-items:center}
-.avatar .tile{width:100%}
+.avatar{margin:0;position:relative;rotate:-2.5deg;transition:rotate .4s cubic-bezier(.2,.9,.3,1.3)}
+.avatar img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border:var(--stroke) solid var(--ink);border-radius:24px;box-shadow:8px 8px 0 var(--ink)}
+.avatar:hover{rotate:0deg}
+.avatar .me-tag{position:absolute;right:-14px;bottom:22px;background:var(--paper);color:var(--ink);border:var(--stroke) solid var(--ink);border-radius:999px;padding:6px 14px;
+  font-family:var(--f-display);font-weight:800;font-size:16px;rotate:6deg;box-shadow:3px 3px 0 var(--ink)}
 .about-head{display:flex;align-items:center;gap:16px}
-.about-mini{display:none;width:76px}
+.about-mini{display:none;width:76px;height:76px;border-radius:50%;border:var(--stroke) solid var(--ink);object-fit:cover}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:32px;border:var(--stroke) solid var(--ink);border-radius:16px;overflow:hidden}
 .stat{padding:18px;border-left:var(--stroke) solid var(--ink)}
 .stat:first-child{border-left:0}
@@ -337,13 +357,12 @@ footer .brand .tile{width:40px}
 /* ---------- responsive (sur le cadre) ---------- */
 @container site (max-width:920px){
   .cv-btn{display:none}
-  .nav a{padding:8px 9px}
   .hero h1{font-size:clamp(46px,7.6cqi,112px)}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .row{grid-template-columns:130px minmax(0,1fr)}
   .row > :last-child{grid-column:2}
 }
-@container site (max-width:780px){
+@container site (max-width:920px){
   .nav,.head-cta{display:none}
   .burger{display:block}
   .site-head .mnav{display:grid}
@@ -423,14 +442,9 @@ img{max-width:100%}
   .gate-btn:hover .tile{transform:scale(1.05) rotate(-3deg)}
   .gate-btn:focus-visible{outline:3px solid var(--red);outline-offset:10px;border-radius:24px}
   .gate-name{font-family:var(--f-display);font-weight:900;font-size:clamp(22px,min(5vw,6vh),40px);line-height:.92;letter-spacing:-.03em;text-align:center;margin:0}
-  .gate-cta{font:inherit;font-weight:600;font-size:16px;display:inline-flex;align-items:center;gap:10px;border:2.5px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:12px;padding:13px 22px;cursor:pointer;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
-  .gate-cta:hover{transform:translateY(-2px)}
-  .gate-cta span{display:inline-block;transition:transform .2s}
-  .gate-cta:hover span{transform:translateX(4px)}
-  .gate-cta:focus-visible{outline:3px solid var(--red);outline-offset:3px}
   .gate.go{background:transparent;transition:background .5s ease .25s}
   .gate.go .float{animation:none}
-  .gate.go .gate-cta,.gate.go .gate-name{opacity:0;transition:opacity .2s}
+  .gate.go .gate-name{opacity:0;transition:opacity .2s}
 
   /* pendant la visite */
   .press{animation:press .38s cubic-bezier(.2,.9,.3,1.4)}
@@ -675,10 +689,10 @@ img{max-width:100%}
 
   <section class="about" id="apropos">
     <div class="wrap">
-      <div class="avatar"><span class="tile"><span class="mark"></span></span></div>
+      <figure class="avatar"><img src="assets/photo-anthony.webp" width="720" height="720" alt="Portrait d'Anthony Jacquinot" loading="lazy" decoding="async"><figcaption class="me-tag" aria-hidden="true">c'est moi !</figcaption></figure>
       <div>
         <div class="about-head">
-          <span class="tile about-mini" aria-hidden="true"><span class="mark"></span></span>
+          <img class="about-mini" src="assets/photo-anthony-sm.webp" width="180" height="180" alt="" loading="lazy" decoding="async">
           <div><span class="label">à propos</span>
           <h2 class="h2" style="margin-top:8px">qui je suis</h2></div>
         </div>
@@ -690,7 +704,7 @@ img{max-width:100%}
             <dl class="kv">
               <dt>Photo</dt><dd>Photoshop, Lightroom</dd>
               <dt>Vidéo</dt><dd>Premiere Pro, After Effects</dd>
-              <dt>Design</dt><dd>Illustrator, InDesign, Figma, WordPress</dd>
+              <dt>Design</dt><dd>Illustrator, InDesign, Figma, WordPress, Webflow</dd>
             </dl>
           </div>
           <div>
@@ -743,8 +757,7 @@ img{max-width:100%}
 <div class="gate" id="gate">
   <button class="gate-btn" id="gate-btn" type="button" aria-label="Entrer sur le portfolio d'Anthony Jacquinot"><span class="float"><span class="tile" id="gate-tile"><span class="mark"></span></span></span></button>
   <p class="gate-name">anthony<br>jacquinot</p>
-  <button class="gate-cta" id="gate-cta" type="button">découvrir mes travaux <span aria-hidden="true">→</span></button>
-</div>
+  </div>
 
 <div class="cvm" id="cvm" hidden>
   <div class="cvm-box" role="dialog" aria-modal="true" aria-labelledby="cvm-title">
@@ -944,10 +957,23 @@ function card(i,k){const cyc=i.set&&!i.parts&&!i.tall&&i.set.length>1?` data-cyc
 let current=[];
 let bentoOn=false,dropNext=false,flipNext=false,chipsReady=false;
 // hauteur de chaque carte en « lignes » de 8 px : la grille peut alors combler les trous (grid-auto-flow: dense)
+// fin de grille incomplète : la place libre devient une carte « et si c'était ton projet ? »
+const FILL={yt:["besoin d'une miniature qui donne <em>envie</em> de cliquer&nbsp;?","Miniatures YouTube","🎬"],
+  _:["et si le prochain projet, c'était <em>le tien&nbsp;?</em>","","✦"]};
+function fillHoles(){document.querySelectorAll("#results .grid:not(.bento)").forEach(g=>{g.querySelectorAll(".filler").forEach(f=>f.remove());
+  const cols=getComputedStyle(g).gridTemplateColumns.split(" ").length,cards=[...g.children];if(cols<2||!cards.length)return;
+  const gr=g.getBoundingClientRect(),cw=gr.width/cols,lastTop=Math.max(...cards.map(c=>c.getBoundingClientRect().top));
+  let used=-1;cards.forEach(c=>{const r=c.getBoundingClientRect();if(r.bottom>lastTop+4)used=Math.max(used,Math.round((r.right-gr.left)/cw)-1)});
+  if(used>=cols-1)return;
+  const job=(ITEMS[+cards[0].dataset.id]||{}).job,[t,obj,st]=FILL[g.closest(".group")&&job==="yt"?"yt":"_"]||FILL._;
+  const a=document.createElement("a");a.className="filler";a.href="#contact";if(obj)a.dataset.objet=obj;
+  a.innerHTML=`<i class="fl-orb"></i><b>${t}</b><span><i>→</i>on en parle</span><em class="fl-st" aria-hidden="true">${st}</em>`;
+  a.style.gridColumn=(used+2)+" / -1";g.appendChild(a)})}
+$("#results").addEventListener("click",e=>{const f=e.target.closest(".filler[data-objet]");if(f){const sel=$("#c-type");[...sel.options].forEach(x=>{if(x.text===f.dataset.objet)sel.value=x.value})}});
 function layoutBento(){document.querySelectorAll(".grid.bento").forEach(g=>{const gap=28;
   g.querySelectorAll(".card").forEach(c=>{c.style.gridRowEnd="";
     c.style.gridRowEnd="span "+Math.ceil((c.offsetHeight+gap)/8)})})}
-if("ResizeObserver" in window){let t;new ResizeObserver(()=>{clearTimeout(t);t=setTimeout(layoutBento,60)}).observe(document.documentElement)}
+if("ResizeObserver" in window){let t;new ResizeObserver(()=>{clearTimeout(t);t=setTimeout(()=>{layoutBento();fillHoles()},60)}).observe(document.documentElement)}
 function render(){
   // si le type choisi n'existe pas pour ce poste, on affiche tout
   if(state.fmt!=="all"&&!ITEMS.some(i=>(state.job==="all"||i.job===state.job)&&hasF(i,state.fmt)))state.fmt="all";
@@ -982,7 +1008,7 @@ function render(){
     if(a&&Math.abs(a.top-b.top)>innerHeight*.8)a=null; // trop loin : un fondu plutôt qu'une traversée d'écran
     if(a)c.animate([{transform:`translate(${(a.left-b.left)/Z}px,${(a.top-b.top)/Z}px) scale(${a.width/b.width})`,transformOrigin:"top left"},{transform:"none",transformOrigin:"top left"}],{duration:520,easing:"cubic-bezier(.2,.8,.2,1)"});
     else c.animate([{opacity:0,transform:"translateY(18px) scale(.96)"},{opacity:1,transform:"none"}],{duration:420,delay:Math.min(k,8)*40,easing:"cubic-bezier(.2,.8,.2,1)",fill:"backwards"})})}
-  flipNext=false;cycleCards()
+  flipNext=false;cycleCards();fillHoles()
 }
 // flèches des filtres : visibles seulement quand il reste des pastilles cachées de ce côté
 function arrows(){document.querySelectorAll(".chips-wrap").forEach(w=>{const c=w.querySelector(".chips");
@@ -1199,16 +1225,16 @@ openFromHash();
     const a=gtile.animate([{transform:"scale(1)"},{transform:"scale(.86) rotate(4deg)",offset:.18},{transform:"scale(1.12) rotate(-3deg)",offset:.38},
       {transform:`translate(${dx}px,${dy}px) scale(${k}) rotate(0deg)`}],{duration:900,easing:"cubic-bezier(.6,0,.25,1)",fill:"forwards"});
     a.onfinish=()=>{gate.hidden=true;headTile.style.opacity="";prepReveal()}}
-  gbtn.onclick=enter;document.getElementById("gate-cta").onclick=enter;
+  gbtn.onclick=enter;
   gbtn.addEventListener("pointermove",e=>{if(gate.classList.contains("go"))return;const r=gbtn.getBoundingClientRect();
     const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;gtile.style.transform=`rotateY(${x*22}deg) rotateX(${-y*22}deg) scale(1.04)`});
   gbtn.addEventListener("pointerleave",()=>{if(!gate.classList.contains("go"))gtile.style.transform=""});
   function showIntro(){if(reduce)return;gtile.getAnimations().forEach(x=>x.cancel());gtile.style.transition="";gtile.style.transform="";
     gate.classList.remove("go");gate.hidden=false;root.classList.remove("anim-1","anim-entry");scrollTo(0,0);root.classList.add("gating");
-    clearTimeout(autoT);autoT=setTimeout(enter,8000)}
+    clearTimeout(autoT);autoT=setTimeout(enter,1300)}
   // #intro tapé dans l'adresse, même sur une page déjà ouverte
   addEventListener("hashchange",()=>{if(location.hash==="#intro"){history.replaceState(null,"",location.pathname+location.search);showIntro()}});
-  if(root.classList.contains("gating"))autoT=setTimeout(enter,8000);   // entre tout seul si personne ne clique
+  if(root.classList.contains("gating"))autoT=setTimeout(enter,1300);   // entre tout seul : aucun clic nécessaire
   else{gate.hidden=true;if(!reduce&&!location.hash)stickers()}
 
   if(reduce)return;
