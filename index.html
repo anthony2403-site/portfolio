@@ -283,6 +283,7 @@ footer .brand .tile{width:40px}
 .lb-brief p{margin:0;font-size:15px;line-height:1.4}
 @media (max-width:640px){.lb-brief{order:1}#lb-desc,.lb-skills,.lb-links,.lb-nav{order:2}} /* sur téléphone, les visuels d'abord */
 .lb-brief .lb-k{margin-bottom:3px;color:var(--red)}
+.meta .views{color:var(--red);font-weight:600}
 .lb-k{display:block;font-family:var(--f-mono);font-size:12px;color:var(--muted);margin-bottom:6px}
 .lb-chips{display:flex;flex-wrap:wrap;gap:6px}
 .lb-chips span{border:1.5px solid var(--ink);border-radius:8px;padding:3px 10px;font-size:14px;font-weight:500}
@@ -682,7 +683,7 @@ img{max-width:100%}
 <script>
 const JOBS=[
   {id:"yt",name:"Freelance YouTube",role:"Miniaturiste YouTube",org:"Freelance · créateurs de contenu",date:"freelance",
-   tasks:["Création de miniatures YouTube","Adaptation à l'identité visuelle de chaque chaîne"]},
+   tasks:["Création de miniatures YouTube","Adaptation à l'identité visuelle de chaque chaîne","Plus de 128 000 vues cumulées sur les vidéos sorties (décembre 2026)"]},
   {id:"eau",name:"Eau d'Azur",role:"Graphiste",org:"Eau d'Azur · Régie de l'eau et de l'assainissement, Métropole Nice Côte d'Azur",date:"sept 2024 — 2025",alt:true,
    tasks:["Création d'infographies digitales","Design graphique & identité visuelle","Création digitale & multimédia"]},
   // Fun City : visible dans le parcours seulement ; les filtres l'ajouteront quand des créations seront en ligne
@@ -713,12 +714,12 @@ const ITEMS=byRecent([
   {t:"La vraie force de Ferrus Manus",job:"yt",fmt:"mini",client:"Pickle W40",s:"ferrus-manus",y:2026,...MINI,
     imgs:["assets/pickle-ferrus-b.webp","assets/pickle-ferrus-a.webp"],
     desc:"Deux propositions de miniature pour une vidéo à paraître sur la chaîne Warhammer 40k Pickle W40. La version finale n'est pas encore choisie.",links:[["chaîne Pickle W40",CH.pickle]]},
-  {t:"La vraie force d'Alpharius & Omegon",job:"yt",fmt:"mini",client:"Pickle W40",s:"alpharius-omegon",y:2026,...MINI,img:"assets/pickle-alpharius-omegon-v2.webp",desc:PICKLE,links:[["voir la vidéo","https://www.youtube.com/watch?v=vvlenP4FqDY"],["chaîne Pickle W40",CH.pickle]]},
-  {t:"La vraie force de Vashtorr l'Arkifane",job:"yt",fmt:"mini",client:"Pickle W40",s:"vashtorr",y:2026,...MINI,img:"assets/pickle-vashtorr.webp",desc:PICKLE,
+  {t:"La vraie force d'Alpharius & Omegon",job:"yt",fmt:"mini",client:"Pickle W40",s:"alpharius-omegon",views:"23 k",y:2026,...MINI,img:"assets/pickle-alpharius-omegon-v2.webp",desc:PICKLE,links:[["voir la vidéo","https://www.youtube.com/watch?v=vvlenP4FqDY"],["chaîne Pickle W40",CH.pickle]]},
+  {t:"La vraie force de Vashtorr l'Arkifane",job:"yt",fmt:"mini",client:"Pickle W40",s:"vashtorr",views:"30 k",y:2026,...MINI,img:"assets/pickle-vashtorr.webp",desc:PICKLE,
     links:[["voir la vidéo","https://www.youtube.com/watch?v=8YjCxzUaml4"],["chaîne Pickle W40",CH.pickle]]},
-  {t:"La vraie force de Magnus le Rouge",job:"yt",fmt:"mini",client:"Pickle W40",s:"magnus",y:2026,...MINI,img:"assets/pickle-magnus.webp",desc:PICKLE,links:[["chaîne Pickle W40",CH.pickle]]},
-  {t:"La vraie force de Guilliman",job:"yt",fmt:"mini",client:"Pickle W40",s:"guilliman",y:2026,...MINI,img:"assets/pickle-guilliman.webp",desc:PICKLE,links:[["chaîne Pickle W40",CH.pickle]]},
-  {t:"What if : si les Orks s'unissaient !?",job:"yt",fmt:"mini",client:"Pickle W40",s:"orks",y:2026,...MINI,img:"assets/pickle-orks-v3.webp",
+  {t:"La vraie force de Magnus le Rouge",job:"yt",fmt:"mini",client:"Pickle W40",s:"magnus",views:"29 k",y:2026,...MINI,img:"assets/pickle-magnus.webp",desc:PICKLE,links:[["chaîne Pickle W40",CH.pickle]]},
+  {t:"La vraie force de Guilliman",job:"yt",fmt:"mini",client:"Pickle W40",s:"guilliman",views:"32 k",y:2026,...MINI,img:"assets/pickle-guilliman.webp",desc:PICKLE,links:[["chaîne Pickle W40",CH.pickle]]},
+  {t:"What if : si les Orks s'unissaient !?",job:"yt",fmt:"mini",client:"Pickle W40",s:"orks",views:"14 k",y:2026,...MINI,img:"assets/pickle-orks-v3.webp",
     desc:"Miniature réalisée pour une vidéo de la chaîne Warhammer 40k Pickle W40, en collaboration avec Chauve Burlesque.",links:[["chaîne Pickle W40",CH.pickle]]},
   {t:"Zangief, le cyclone rouge",job:"yt",fmt:"mini",client:"Pickle W40",s:"zangief",y:2026,...MINI,
     imgs:["assets/zangief-a.webp","assets/zangief-b.webp"],
@@ -840,7 +841,7 @@ function visual(i,inLb){
   if(i.img) return `<img class="thumb${i.tall?" tall":""}" src="${src}" alt="${i.t}" loading="lazy">`;
   if(i.video) return `<div class="thumb vid"><i></i><span>youtube · clip</span></div>`;
   return `<div class="thumb todo"><span>${fmtOf(i.fmt).name.toLowerCase()} · à venir</span></div>`}
-function card(i,k){const cyc=i.set&&!i.parts&&!i.tall&&i.set.length>1?` data-cyc="${i.set.slice(0,6).map(TH).join("|")}"`:"";return `<button${cyc} class="card${bentoOn&&k===0&&i.img?" feat":""}${i.imgs?" duo-card":""}${i.left?" col1":""}" data-id="${i.id}">${visual(i)}<h3>${i.t}</h3><div class="meta">${i.client}${i.y?" · "+i.y:""} · ${i.fmts.map(f=>fmtOf(f).name.toLowerCase()).join(" + ")}${i.soon?' · <b style="color:var(--red);font-weight:500">à paraître</b>':''}</div></button>`}
+function card(i,k){const cyc=i.set&&!i.parts&&!i.tall&&i.set.length>1?` data-cyc="${i.set.slice(0,6).map(TH).join("|")}"`:"";return `<button${cyc} class="card${bentoOn&&k===0&&i.img?" feat":""}${i.imgs?" duo-card":""}${i.left?" col1":""}" data-id="${i.id}">${visual(i)}<h3>${i.t}</h3><div class="meta">${i.client}${i.y?" · "+i.y:""} · ${i.fmts.map(f=>fmtOf(f).name.toLowerCase()).join(" + ")}${i.views?` · <b class="views">▷ ${i.views} vues</b>`:""}${i.soon?' · <b style="color:var(--red);font-weight:500">à paraître</b>':''}</div></button>`}
 let current=[];
 let bentoOn=false,dropNext=false,flipNext=false,chipsReady=false;
 // hauteur de chaque carte en « lignes » de 8 px : la grille peut alors combler les trous (grid-auto-flow: dense)
@@ -934,7 +935,7 @@ function showLb(){const i=current[lbIdx],f=fmtOf(i.fmt);
   // résumé express en tête (la demande / mon rôle / livré) pour une lecture en 10 secondes
   const B=i.brief;$("#lb-brief").hidden=!B;
   $("#lb-brief").innerHTML=B?[["la demande",B.demande],["mon rôle",B.role],["livré",B.livre]].filter(x=>x[1]).map(([k,v])=>`<div><span class="lb-k">${k}</span><p>${v}</p></div>`).join(""):"";
-  $("#lb-desc").innerHTML=(i.desc||"Visuel à venir. Contexte à rédiger : client, objectif, contraintes, résultat.")+(i.role&&!(B&&B.role)?`<br><strong style="color:var(--ink)">Mon rôle :</strong> ${i.role}`:"");
+  $("#lb-desc").innerHTML=(i.desc||"Visuel à venir. Contexte à rédiger : client, objectif, contraintes, résultat.")+(i.views?`<br><strong style="color:var(--ink)">▷ ${i.views} vues sur YouTube</strong> <span style="font-size:13px">(relevé de décembre 2026)</span>`:"")+(i.role&&!(B&&B.role)?`<br><strong style="color:var(--ink)">Mon rôle :</strong> ${i.role}`:"");
   $("#lb-skills").innerHTML=(i.skills?`<div><span class="lb-k">compétences</span><div class="lb-chips">${i.skills.map(x=>`<span>${x}</span>`).join("")}</div></div>`:"")
     +(i.tools?`<div><span class="lb-k">logiciels</span><div class="lb-chips tools">${i.tools.map(x=>`<span>${x}</span>`).join("")}</div></div>`:"");
   $("#lb-skills").hidden=!i.skills&&!i.tools;
