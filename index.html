@@ -495,6 +495,30 @@ img{max-width:100%}
   if((force||(!seen&&!location.hash))&&!matchMedia("(prefers-reduced-motion:reduce)").matches)d.classList.add("gating")})();
 </script>
 <style>
+/* petit compagnon (coin bas droit) */
+.buddy{position:fixed;z-index:45;right:max(18px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));display:flex;align-items:flex-end;gap:6px;pointer-events:none}
+.buddy[hidden]{display:none}
+.buddy-me{position:relative;pointer-events:auto}
+.buddy-btn{display:grid;place-items:center;width:66px;height:66px;border-radius:50%;background:#121212;border:2.5px solid #f7f7f4;box-shadow:0 10px 24px -6px rgb(0 0 0 / .45);text-decoration:none;transition:scale .2s}
+.buddy-btn:hover{scale:1.08}
+.buddy-btn:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.buddy .eyes{margin:0}
+.buddy .eyes i{width:13px;height:25px}
+.buddy .eyes i::after{width:8px;height:10px;margin:-5px 0 0 -4px}
+.buddy-x{position:absolute;top:-6px;right:-6px;width:24px;height:24px;border-radius:50%;border:2px solid #121212;background:#f7f7f4;color:#121212;font:700 15px/1 var(--f-body);
+  display:grid;place-items:center;padding:0;cursor:pointer;opacity:0;transition:opacity .2s}
+.buddy-me:hover .buddy-x,.buddy-x:focus-visible{opacity:1}
+@media (hover:none){.buddy-x{opacity:1}}
+.bubble{pointer-events:auto;position:relative;margin:0 0 40px;max-width:min(240px,62vw);background:#fff;color:#121212;border:2.5px solid #121212;border-radius:16px;padding:10px 14px;
+  font-family:var(--f-display);font-weight:800;font-size:15px;line-height:1.18;letter-spacing:-.01em;box-shadow:4px 4px 0 #121212;
+  opacity:0;scale:.5;transform-origin:100% 100%;transition:opacity .2s,scale .35s cubic-bezier(.2,.9,.3,1.5);cursor:pointer}
+.bubble.on{opacity:1;scale:1}
+.bubble::before,.bubble::after{content:"";position:absolute;clip-path:polygon(0 0,100% 0,100% 100%)}
+.bubble::before{right:-2.5px;bottom:-21px;width:30px;height:21px;background:#121212}
+.bubble::after{right:2px;bottom:-14px;width:21px;height:15px;background:#fff}
+.bubble:empty{display:none}
+@media (prefers-reduced-motion:no-preference){.buddy-btn{animation:bob 3.4s ease-in-out infinite}}
+@media (max-width:520px){.buddy-btn{width:56px;height:56px}.bubble{font-size:14px;margin-bottom:34px}}
 /* choix du CV à télécharger */
 .cvm{position:fixed;inset:0;z-index:60;background:rgb(10 10 10 / .8);display:grid;place-items:center;
   padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
@@ -765,6 +789,14 @@ img{max-width:100%}
   <footer><div class="wrap"><a class="brand" href="#top" aria-label="Anthony Jacquinot, haut de page"><span class="tile"><span class="mark"></span></span><span>anthony<br>jacquinot</span></a><span>© 2026 · graphiste &amp; designer ui · cannes · <a href="mentions-legales.html">mentions légales</a></span><a href="#top">haut de page ↑</a></div></footer>
 </div>
 
+<!-- petit compagnon : la pastille du haut descend dans le coin et glisse des messages -->
+<div class="buddy" id="buddy" hidden>
+  <p class="bubble" id="bubble" role="status" aria-live="polite"></p>
+  <div class="buddy-me">
+    <a class="buddy-btn" href="#contact" aria-label="Me contacter"><span class="eyes" aria-hidden="true"><i></i><i></i></span></a>
+    <button class="buddy-x" type="button" aria-label="Masquer le petit compagnon">×</button>
+  </div>
+</div>
 <div class="gate" id="gate">
   <button class="gate-btn" id="gate-btn" type="button" aria-label="Entrer sur le portfolio d'Anthony Jacquinot"><span class="float"><span class="tile" id="gate-tile"><span class="mark"></span></span></span></button>
   <p class="gate-name">anthony<br>jacquinot</p>
@@ -1275,10 +1307,42 @@ openFromHash();
     if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;io.disconnect();
       SL.forEach((l,k)=>setTimeout(()=>{setW(l,300);setTimeout(()=>{if(!pos)setW(l,900)},260)},300+k*22))},{threshold:.3});io.observe(sec.querySelector(".svc-list"))}})();
   // pastille « mes projets » : les yeux suivent la souris
-  (function(){const eyes=document.querySelector(".stk-count .eyes");if(!eyes||reduce||!matchMedia("(pointer:fine)").matches)return;let raf=0,ev=null;
-    addEventListener("pointermove",e=>{ev=e;if(!raf)raf=requestAnimationFrame(()=>{raf=0;const r=eyes.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+  (function(){const all=[...document.querySelectorAll(".eyes")];if(!all.length||reduce||!matchMedia("(pointer:fine)").matches)return;let raf=0,ev=null;
+    addEventListener("pointermove",e=>{ev=e;if(!raf)raf=requestAnimationFrame(()=>{raf=0;all.forEach(eyes=>{const r=eyes.getBoundingClientRect();if(!r.width||r.bottom<0||r.top>innerHeight)return;
       const dx=ev.clientX-(r.left+r.width/2),dy=ev.clientY-(r.top+r.height/2),d=Math.hypot(dx,dy)||1,m=Math.min(5,d/30);
-      eyes.classList.add("track");eyes.style.setProperty("--ex",(dx/d*m*.6).toFixed(1)+"px");eyes.style.setProperty("--ey",(dy/d*m*1.6).toFixed(1)+"px")})},{passive:true})})();
+      eyes.classList.add("track");eyes.style.setProperty("--ex",(dx/d*m*.6).toFixed(1)+"px");eyes.style.setProperty("--ey",(dy/d*m*1.6).toFixed(1)+"px")})})},{passive:true})})();
+  // petit compagnon : quand la pastille du haut sort de l'écran, elle tombe dans le coin et glisse des messages
+  (function(){const B=$("#buddy"),btn=B.querySelector(".buddy-btn"),bub=$("#bubble"),stk=document.querySelector(".stk-count");if(!B||!stk)return;
+    let off=false;try{off=sessionStorage.getItem("aj-buddy-off")==="1"}catch(e){}
+    const LINES={creations:["psst… tu regardes quoi&nbsp;? 👀","clique sur un projet, y'a les coulisses","ça te plaît&nbsp;? on peut faire pareil pour toi"],
+      services:["un de ces trucs te parle&nbsp;? on en discute","un projet en tête&nbsp;? clique sur moi"],
+      parcours:["je cherche un poste sur la côte d'azur 🌊","en poste ou en freelance, les deux me vont"],
+      apropos:["oui, c'est bien moi sur la photo 😄","alors, on se rencontre quand&nbsp;?"],
+      _:["je mords pas, écris-moi&nbsp;!","un projet&nbsp;? clique sur moi, je t'emmène au formulaire"]};
+    let heroIn=true,contactIn=false,lbOpen=false,shown=false,sec="",said=new Set(),n=0,hideT,sayT,idleT;
+    function say(list){if(!shown||n>=8)return;const fresh=list.filter(x=>!said.has(x));if(!fresh.length)return;const t=fresh[Math.floor(Math.random()*fresh.length)];said.add(t);n++;
+      bub.innerHTML=t;bub.classList.remove("on");void bub.offsetWidth;bub.classList.add("on");clearTimeout(hideT);hideT=setTimeout(()=>bub.classList.remove("on"),5200)}
+    function idle(){clearTimeout(idleT);idleT=setTimeout(()=>{say(LINES._);idle()},26000)}
+    function update(){const want=!off&&!heroIn&&!contactIn&&!lbOpen;if(want===shown)return;shown=want;
+      if(want){B.hidden=false;bub.classList.remove("on");
+        // la pastille « tombe » de sa place dans le haut de page jusqu'au coin
+        if(!reduce){const a=stk.getBoundingClientRect(),b=btn.getBoundingClientRect();
+          btn.animate([{transform:`translate(${a.left+a.width/2-b.left-b.width/2}px,${a.top+a.height/2-b.top-b.height/2}px) scale(${a.width/b.width}) rotate(-10deg)`,offset:0},
+            {transform:"translate(0,-24px) scale(1) rotate(6deg)",offset:.75},{transform:"none"}],{duration:950,easing:"cubic-bezier(.45,0,.25,1)"})}
+        clearTimeout(sayT);sayT=setTimeout(()=>say(LINES[sec]||LINES._),1500);idle()}
+      else{clearTimeout(sayT);clearTimeout(idleT);bub.classList.remove("on");
+        if(reduce)B.hidden=true;else btn.animate([{transform:"none"},{transform:"translateX(160%) rotate(25deg)"}],{duration:350,easing:"ease-in"}).onfinish=()=>{if(!shown)B.hidden=true}}}
+    if(!("IntersectionObserver" in window))return;
+    new IntersectionObserver(e=>{heroIn=e[0].isIntersecting;update()}).observe(stk);
+    new IntersectionObserver(e=>{contactIn=e[0].isIntersecting;update()},{threshold:.25}).observe($("#contact"));
+    new MutationObserver(()=>{lbOpen=!$("#lb").hidden;update()}).observe($("#lb"),{attributes:true,attributeFilter:["hidden"]});
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting||e.target.id===sec)return;sec=e.target.id;
+      if(shown){clearTimeout(sayT);sayT=setTimeout(()=>say(LINES[sec]||LINES._),900)}}),{rootMargin:"-45% 0px -45% 0px"});
+    ["creations","services","parcours","apropos"].forEach(id=>{const el=document.getElementById(id);if(el)io.observe(el)});
+    bub.onclick=()=>btn.click();
+    btn.addEventListener("pointerenter",()=>{if(!bub.classList.contains("on"))say(["clique, je t'emmène au formulaire 👉"])});
+    B.querySelector(".buddy-x").onclick=()=>{off=true;try{sessionStorage.setItem("aj-buddy-off","1")}catch(e){}update()};
+  })();
   function stickers(){root.classList.remove("anim-1");void root.offsetWidth;root.classList.add("anim-1");setTimeout(wave,1300)}
 
   // --- écran d'entrée
