@@ -959,13 +959,15 @@ let bentoOn=false,dropNext=false,flipNext=false,chipsReady=false;
 // hauteur de chaque carte en « lignes » de 8 px : la grille peut alors combler les trous (grid-auto-flow: dense)
 // fin de grille incomplète : la place libre devient une carte « et si c'était ton projet ? »
 const FILL={yt:["besoin d'une miniature qui donne <em>envie</em> de cliquer&nbsp;?","Miniatures YouTube","🎬"],
-  _:["et si le prochain projet, c'était <em>le tien&nbsp;?</em>","","✦"]};
+  ecole:["et si le prochain projet, c'était <em>le tien&nbsp;?</em>","","✦"],
+  perso:["une cover, un clip, une idée un peu <em>folle</em>&nbsp;? je suis partant.","","🎧"],
+  _:["une affiche, un logo, un site&nbsp;? <em>parlons-en</em>.","","✏️"]};
 function fillHoles(){document.querySelectorAll("#results .grid:not(.bento)").forEach(g=>{g.querySelectorAll(".filler").forEach(f=>f.remove());
   const cols=getComputedStyle(g).gridTemplateColumns.split(" ").length,cards=[...g.children];if(cols<2||!cards.length)return;
   const gr=g.getBoundingClientRect(),cw=gr.width/cols,lastTop=Math.max(...cards.map(c=>c.getBoundingClientRect().top));
   let used=-1;cards.forEach(c=>{const r=c.getBoundingClientRect();if(r.bottom>lastTop+4)used=Math.max(used,Math.round((r.right-gr.left)/cw)-1)});
   if(used>=cols-1)return;
-  const job=(ITEMS[+cards[0].dataset.id]||{}).job,[t,obj,st]=FILL[g.closest(".group")&&job==="yt"?"yt":"_"]||FILL._;
+  const job=(ITEMS[+cards[0].dataset.id]||{}).job,[t,obj,st]=(g.closest(".group")&&FILL[job])||FILL._;
   const a=document.createElement("a");a.className="filler";a.href="#contact";if(obj)a.dataset.objet=obj;
   a.innerHTML=`<i class="fl-orb"></i><b>${t}</b><span><i>→</i>on en parle</span><em class="fl-st" aria-hidden="true">${st}</em>`;
   a.style.gridColumn=(used+2)+" / -1";g.appendChild(a)})}
