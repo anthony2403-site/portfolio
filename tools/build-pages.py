@@ -91,7 +91,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .btn.blue{background:var(--red);border-color:var(--red);color:var(--on-red)}
 .nav{display:flex;gap:8px;flex-wrap:wrap}
 main{padding-block:40px 64px}
-.eyebrow{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.eyebrow{font-family:var(--f-mono);font-size:13px;color:var(--muted);margin:-6px 0 18px}
 h1{font-family:var(--f-display);font-weight:900;font-size:clamp(34px,6vw,64px);line-height:.95;letter-spacing:-.035em;margin:10px 0 18px;text-wrap:balance}
 h2{font-family:var(--f-display);font-size:24px;letter-spacing:-.02em;margin:44px 0 14px}
 h2 small{font-family:var(--f-mono);font-size:13px;font-weight:400;color:var(--muted);margin-left:6px}
@@ -141,14 +141,14 @@ for n, i in enumerate(items):
     desc_txt = clean(i.get("desc")); meta = short(desc_txt) or t
     fmts = [i["fmt"]] if not i.get("parts") else list(dict.fromkeys(p["fmt"] for p in i["parts"]))
     fmt_txt = " + ".join(FMTS.get(f, f).lower() for f in fmts)
-    eyebrow = " · ".join(x for x in [i.get("client", ""), str(i["y"]) if i.get("y") else "", fmt_txt] if x)
+    eyebrow = ", ".join(x for x in [i.get("client", ""), str(i["y"]) if i.get("y") else "", fmt_txt] if x)
     B = i.get("brief") or {}
     brief = "".join(f'<div><span class="k">{k}</span><p>{E(v)}</p></div>' for k, v in [("la demande", B.get("demande")), ("mon rôle", B.get("role")), ("livré", B.get("livre"))] if v)
     role = i.get("role") if not B.get("role") else None
     views = f'<p class="views">▷ {E(i["views"])} vues sur YouTube</p>' if i.get("views") else ""
     skills = f'<div><span class="k">compétences</span><div class="chips">{"".join(f"<span>{E(x)}</span>" for x in i["skills"])}</div></div>' if i.get("skills") else ""
     tools = f'<div><span class="k">logiciels</span><div class="chips tools">{"".join(f"<span>{E(x)}</span>" for x in i["tools"])}</div></div>' if i.get("tools") else ""
-    links = "".join(f'<a class="btn" href="{E(u)}" target="_blank" rel="noopener">{E(l)} ↗</a>' for l, u in (i.get("links") or []))
+    links = "".join(f'<a class="btn" href="{E(u)}" target="_blank" rel="noopener">{E(l)}</a>' for l, u in (i.get("links") or []))
     prev, nxt = items[n - 1], items[(n + 1) % len(items)]
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "CreativeWork", "name": t, "description": meta, "url": f"{SITE}/projets/{slug}/", "image": img_abs,
@@ -188,8 +188,8 @@ for n, i in enumerate(items):
   <nav class="nav" aria-label="Navigation"><a class="btn" href="/#creations">tous les projets</a><a class="btn fill" href="/#contact">me contacter</a></nav>
 </div></header>
 <main class="wrap">
-  <p class="eyebrow">{E(eyebrow)}</p>
   <h1>{E(t)}</h1>
+  <p class="eyebrow">{E(eyebrow)}</p>
   {views}
   {f'<div class="brief">{brief}</div>' if brief else ""}
   <p class="desc">{i.get("desc") or ""}{f'<br><strong>Mon rôle :</strong> {E(role)}' if role else ""}</p>
@@ -197,11 +197,11 @@ for n, i in enumerate(items):
   <div class="meta">{skills}{tools}</div>
   <div class="cta"><a class="btn blue" href="/#{slug}">voir dans le portfolio</a>{links}<a class="btn" href="/#contact">me contacter</a></div>
   <nav class="pn" aria-label="Autres projets">
-    <a href="/projets/{prev["s"]}/"><small>← projet précédent</small><b>{E(prev["t"])}</b></a>
-    <a href="/projets/{nxt["s"]}/"><small>projet suivant →</small><b>{E(nxt["t"])}</b></a>
+    <a href="/projets/{prev["s"]}/"><small>projet précédent</small><b>{E(prev["t"])}</b></a>
+    <a href="/projets/{nxt["s"]}/"><small>projet suivant</small><b>{E(nxt["t"])}</b></a>
   </nav>
 </main>
-<footer><div class="wrap"><span>© Anthony Jacquinot · graphiste &amp; designer UI à Cannes</span><a href="/mentions-legales.html">mentions légales</a></div></footer>
+<footer><div class="wrap"><span>© Anthony Jacquinot, graphiste &amp; designer UI à Cannes</span><a href="/mentions-legales.html">mentions légales</a></div></footer>
 </body>
 </html>
 """

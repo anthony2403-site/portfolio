@@ -128,8 +128,6 @@ section{scroll-margin-top:72px} /* les ancres ne passent pas sous l'en-tête col
 .services .h2 .l,.svc-t .l{display:inline-block;transition:font-variation-settings .35s cubic-bezier(.2,.8,.2,1)}
 .hero h1 .l{display:inline-block;transition:font-variation-settings .35s cubic-bezier(.2,.8,.2,1)}
 .hero .lead{color:var(--on-red);opacity:.85}
-.sticker{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--on-red);border-radius:999px;padding:5px 14px;font-weight:600;font-size:14px;margin-bottom:22px;background:#fff0;}
-.sticker::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--on-red)}
 .hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .hero .btn.fill{background:var(--on-red);color:var(--red);border-color:var(--on-red)}
 .hero .btn{color:var(--on-red)}
@@ -210,12 +208,10 @@ section{scroll-margin-top:72px} /* les ancres ne passent pas sous l'en-tête col
 .filler b{font-family:var(--f-display);font-weight:900;font-size:clamp(22px,2.6cqi,30px);line-height:1.02;letter-spacing:-.03em;text-transform:lowercase;max-width:15ch;position:relative}
 .filler span{font-weight:600;display:inline-flex;align-items:center;gap:10px;position:relative}
 .filler span i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--red);color:#fff;font-style:normal;transition:transform .3s cubic-bezier(.2,.9,.3,1.4)}
-.filler .fl-orb{position:absolute;width:180px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgb(51 85 255 / .55),transparent 68%);right:-50px;top:-50px;pointer-events:none}
 .filler .fl-st{position:absolute;right:22px;bottom:18px;font-size:30px;line-height:1;pointer-events:none}
 .filler:hover{border-color:var(--red);background:rgb(51 85 255 / .12)}
 .filler:hover span i{transform:translateX(6px) rotate(-8deg)}
 @media (prefers-reduced-motion:no-preference){
-  .filler .fl-orb{animation:orb 7s ease-in-out infinite alternate}
   .filler .fl-st{animation:float 2.6s ease-in-out infinite}
   .filler b em{font-style:normal;display:inline-block;animation:wig 2.8s ease-in-out infinite}
 }
@@ -258,9 +254,8 @@ section{scroll-margin-top:72px} /* les ancres ne passent pas sous l'en-tête col
 .kpis dt i{font-style:normal;font-size:.45em;letter-spacing:-.02em;margin-left:.12em;vertical-align:.95em}
 .kpis dd{margin:10px 0 0;font-size:15px;line-height:1.4;opacity:.88;max-width:26ch}
 .svc-list{list-style:none;margin:48px 0 0;padding:0;border-top:var(--stroke) solid var(--on-red)}
-.svc{display:grid;grid-template-columns:56px minmax(0,1.15fr) minmax(0,1fr) auto;gap:8px 28px;align-items:center;padding:22px 16px;margin:0 -16px;border-bottom:1.5px solid rgb(255 255 255 / .55);border-radius:4px;
+.svc{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) auto;gap:8px 28px;align-items:center;padding:22px 16px;margin:0 -16px;border-bottom:1.5px solid rgb(255 255 255 / .55);border-radius:4px;
   transition:background .25s,color .25s}
-.svc-n{font-family:var(--f-mono);font-size:13px}
 .svc-t{font-size:clamp(26px,3.6cqi,46px);font-weight:900;letter-spacing:-.035em;line-height:1;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .svc-e{display:inline-block;font-size:.78em;margin-right:.3em;vertical-align:.04em;transition:transform .35s cubic-bezier(.2,.9,.3,1.4)}
 .svc-d{margin:0;font-size:15px;line-height:1.45;opacity:.9}
@@ -277,10 +272,10 @@ section{scroll-margin-top:72px} /* les ancres ne passent pas sous l'en-tête col
 .svc-peek{position:absolute;left:0;top:0;width:auto;height:auto;max-width:min(280px,24cqi);max-height:300px;border:3px solid #121212;border-radius:14px;background:#121212;
   box-shadow:0 18px 30px -10px rgb(0 0 0 / .45);pointer-events:none;opacity:0;z-index:3;transform:translate(var(--dx,24px),-60%) scale(.6) rotate(-6deg);transition:opacity .2s,transform .35s cubic-bezier(.2,.9,.3,1.3)}
 .svc-peek.on{opacity:1;transform:translate(var(--dx,24px),-60%) scale(1) rotate(var(--rot,-4deg))}
-@container site (max-width:900px){.svc{grid-template-columns:44px minmax(0,1fr) auto}.svc-d{grid-column:2/-1;grid-row:2}}
+@container site (max-width:900px){.svc{grid-template-columns:minmax(0,1fr) auto}.svc-d{grid-column:1/-1;grid-row:2}}
 @container site (max-width:620px){
   .kpis{grid-template-columns:1fr}.kpis>div+div{padding-left:0;border-left:0;border-top:1.5px solid rgb(255 255 255 / .55)}.kpis>div{padding:18px 0 14px}
-  .svc{grid-template-columns:36px minmax(0,1fr);padding:20px 0;margin:0}.svc-d,.svc-a{grid-column:2}.svc-a{margin-top:6px}}
+  .svc{grid-template-columns:minmax(0,1fr);padding:20px 0;margin:0}.svc-d,.svc-a{grid-column:1}.svc-a{margin-top:6px}}
 .about .wrap{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(28px,6cqi,80px);align-items:start}
 .avatar{margin:0;position:relative;rotate:-2.5deg;transition:rotate .4s cubic-bezier(.2,.9,.3,1.3)}
 .avatar img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border:var(--stroke) solid var(--ink);border-radius:24px;box-shadow:8px 8px 0 var(--ink)}
@@ -400,6 +395,8 @@ footer .brand .tile{width:40px}
   .stat span{font-size:12px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.lb-meta{margin:6px 0 0;font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.group-head .gh-org{font-weight:500;color:var(--night-muted)}
 </style>
 <style>
 html{color-scheme:light}
@@ -422,8 +419,8 @@ img{max-width:100%}
 .progress{position:absolute;left:0;right:0;bottom:-2.5px;height:3px;background:var(--red);transform-origin:left;transform:scaleX(0);pointer-events:none}
 @media (prefers-reduced-motion:no-preference){
   /* stickers : titre mot par mot, miniatures plaquées sur le rouge */
-  .anim-1 .hero .sticker,.anim-1 .hero .lead,.anim-1 .hero .ctas{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
-  .anim-1 .hero .sticker{animation-delay:.05s}.anim-1 .hero .lead{animation-delay:.45s}.anim-1 .hero .ctas{animation-delay:.55s}
+  .anim-1 .hero .lead,.anim-1 .hero .ctas{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
+  .anim-1 .hero .lead{animation-delay:.45s}.anim-1 .hero .ctas{animation-delay:.55s}
   .anim-1 .hero h1 .w{display:inline-block;animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
   .anim-1 .pc img{animation:stick .7s cubic-bezier(.2,.9,.3,1.25) both}
   .anim-1 .pc:nth-child(1) img{animation-delay:.2s}.anim-1 .pc:nth-child(2) img{animation-delay:.32s}.anim-1 .pc:nth-child(3) img{animation-delay:.44s}
@@ -651,9 +648,8 @@ img{max-width:100%}
   <section class="hero" id="top">
     <div class="wrap">
       <div>
-        <span class="sticker">dispo · graphiste sur la côte d'azur</span>
         <h1>graphiste &amp; designer ui.</h1>
-        <p class="lead">Identité visuelle, print &amp; affichage, réseaux sociaux, UI et miniatures YouTube. Des visuels clairs et percutants, pensés pour leur public.</p>
+        <p class="lead">Identité visuelle, print &amp; affichage, réseaux sociaux, UI et miniatures YouTube. Basé à Cannes, disponible sur toute la Côte d'Azur.</p>
         <div class="ctas"><a class="btn fill" href="#creations">voir mes créations</a><a class="btn" href="#contact">me contacter</a></div>
       </div>
       <div class="pile" id="pile">
@@ -671,8 +667,7 @@ img{max-width:100%}
     <div class="wrap">
       <div class="work-head">
         <div>
-          <span class="label">créations</span>
-          <h2 class="h2" style="margin-top:8px">mes projets</h2>
+          <h2 class="h2">mes projets</h2>
         </div>
       </div>
       <div class="filters">
@@ -692,8 +687,7 @@ img{max-width:100%}
 
   <section class="services" id="services">
     <div class="wrap">
-      <span class="label">services</span>
-      <h2 class="h2" style="margin-top:8px">ce que je propose</h2>
+      <h2 class="h2">ce que je propose</h2>
       <p class="lead svc-lead">En poste ou en freelance, à Cannes, Nice et sur toute la Côte d'Azur. Les miniatures YouTube se font entièrement à distance.</p>
       <dl class="kpis">
         <div><dt><span class="num" data-to="156000">156&nbsp;000</span><i>+</i></dt><dd>vues cumulées sur mes miniatures YouTube</dd></div>
@@ -701,31 +695,26 @@ img{max-width:100%}
       </dl>
       <ul class="svc-list">
         <li class="svc" data-img="assets/thumbs/pickle-vashtorr.webp">
-          <span class="svc-n">01</span>
           <h3 class="svc-t"><span class="svc-e" aria-hidden="true">🎬</span>Miniatures YouTube</h3>
           <p class="svc-d">Mise en scène, détourage, typo d'impact. Pensées pour rester lisibles en tout petit.</p>
           <div class="svc-a"><button type="button" class="btn sm" data-fmt="mini">exemples</button><a class="btn sm fill" href="#contact" data-objet="Miniatures YouTube">en parler</a></div>
         </li>
         <li class="svc" data-img="assets/thumbs/breizh/logo-gamme.webp">
-          <span class="svc-n">02</span>
           <h3 class="svc-t"><span class="svc-e" aria-hidden="true">🎨</span>Identité visuelle</h3>
           <p class="svc-d">Logo, charte graphique et déclinaisons, de la première piste aux supports finaux.</p>
           <div class="svc-a"><button type="button" class="btn sm" data-fmt="id">exemples</button><a class="btn sm fill" href="#contact" data-objet="Identité visuelle">en parler</a></div>
         </li>
         <li class="svc" data-img="assets/thumbs/velo/affiche-prendre-air.webp">
-          <span class="svc-n">03</span>
           <h3 class="svc-t"><span class="svc-e" aria-hidden="true">🖨️</span>Print & affichage</h3>
           <p class="svc-d">Affiches, campagnes, panneaux grand format, fichiers prêts pour l'impression.</p>
           <div class="svc-a"><button type="button" class="btn sm" data-fmt="event">exemples</button><a class="btn sm fill" href="#contact" data-objet="Print & affichage">en parler</a></div>
         </li>
         <li class="svc" data-img="assets/thumbs/eau/post-kit.webp">
-          <span class="svc-n">04</span>
           <h3 class="svc-t"><span class="svc-e" aria-hidden="true">📱</span>Réseaux sociaux</h3>
           <p class="svc-d">Posts et visuels aux bons formats, dans l'identité de la marque.</p>
           <div class="svc-a"><button type="button" class="btn sm" data-fmt="rs">exemples</button><a class="btn sm fill" href="#contact" data-objet="Réseaux sociaux">en parler</a></div>
         </li>
         <li class="svc" data-img="assets/thumbs/hero-barois.webp">
-          <span class="svc-n">05</span>
           <h3 class="svc-t"><span class="svc-e" aria-hidden="true">💻</span>UI & site web</h3>
           <p class="svc-d">Conception de site web de A à Z : wireframes et maquettes sur Figma, puis intégration sur WordPress, Webflow ou un autre CMS selon le projet.</p>
           <div class="svc-a"><button type="button" class="btn sm" data-fmt="ui">exemples</button><a class="btn sm fill" href="#contact" data-objet="Site web">en parler</a></div>
@@ -737,8 +726,7 @@ img{max-width:100%}
 
   <section id="parcours">
     <div class="wrap">
-      <span class="label">parcours</span>
-      <h2 class="h2" style="margin-top:8px">expériences</h2>
+      <h2 class="h2">expériences</h2>
       <ol class="rows" id="timeline"></ol>
       <h3 class="sub">formation</h3>
       <ol class="rows" style="margin-top:16px">
@@ -754,8 +742,8 @@ img{max-width:100%}
       <div>
         <div class="about-head">
           <img class="about-mini" src="assets/photo-anthony-sm.webp" width="180" height="180" alt="" loading="lazy" decoding="async">
-          <div><span class="label">à propos</span>
-          <h2 class="h2" style="margin-top:8px">qui je suis</h2></div>
+          <div>
+          <h2 class="h2">qui je suis</h2></div>
         </div>
         <p class="lead">Je suis graphiste et designer UI, basé à Cannes. Après un BTS Communication et un Bachelor Créa-Design UX/UI à Ynov Sophia, j'ai passé trois ans en alternance, la dernière comme graphiste chez Eau d'Azur.</p>
         <p class="lead">En parallèle, je crée des miniatures YouTube. Je cherche aujourd'hui un poste de graphiste sur la Côte d'Azur.</p>
@@ -785,14 +773,13 @@ img{max-width:100%}
   <section class="contact" id="contact">
     <div class="wrap">
       <div>
-        <span class="label">contact</span>
-        <h2 class="h2" style="margin-top:8px">on travaille ensemble ?</h2>
+        <h2 class="h2">on travaille ensemble ?</h2>
         <p class="lead">Basé à Cannes (06). Ouvert aux postes de graphiste sur la Côte d'Azur et aux missions freelance.</p>
         <div class="mail"><code id="email">anthony.jacquinot1704@gmail.com</code><button class="btn sm" id="copy">copier</button></div>
         <div class="social">
           <a class="btn sm" href="assets/cv-anthony-jacquinot.pdf?v=26" data-cv>mon cv</a>
-          <a class="btn sm" href="https://fr.linkedin.com/in/anthony-jacquinot-423918193" target="_blank" rel="noopener">linkedin ↗</a>
-          <a class="btn sm" href="https://www.instagram.com/anthony.jqt/" target="_blank" rel="noopener">instagram ↗</a>
+          <a class="btn sm" href="https://fr.linkedin.com/in/anthony-jacquinot-423918193" target="_blank" rel="noopener">linkedin</a>
+          <a class="btn sm" href="https://www.instagram.com/anthony.jqt/" target="_blank" rel="noopener">instagram</a>
         </div>
       </div>
       <form id="form">
@@ -812,7 +799,7 @@ img{max-width:100%}
 
   </main>
 
-  <footer><div class="wrap"><a class="brand" href="#top" aria-label="Anthony Jacquinot, haut de page"><span class="tile"><span class="mark"></span></span><span>anthony<br>jacquinot</span></a><span>© 2026 · graphiste &amp; designer ui · cannes · <a href="mentions-legales.html">mentions légales</a></span><a href="#top">haut de page ↑</a></div></footer>
+  <footer><div class="wrap"><a class="brand" href="#top" aria-label="Anthony Jacquinot, haut de page"><span class="tile"><span class="mark"></span></span><span>anthony<br>jacquinot</span></a><span>© 2026 Anthony Jacquinot, graphiste &amp; designer UI à Cannes. <a href="mentions-legales.html">mentions légales</a></span><a href="#top">haut de page</a></div></footer>
 </div>
 
 <!-- petit compagnon : la pastille du haut descend dans le coin et glisse des messages -->
@@ -830,17 +817,17 @@ img{max-width:100%}
 
 <div class="cvm" id="cvm" hidden>
   <div class="cvm-box" role="dialog" aria-modal="true" aria-labelledby="cvm-title">
-    <div class="cvm-top"><div><span class="label">mon cv</span><h3 id="cvm-title">quel format ?</h3></div><button class="btn sm" id="cvm-close" type="button">fermer</button></div>
+    <div class="cvm-top"><div><h3 id="cvm-title">quel format ?</h3></div><button class="btn sm" id="cvm-close" type="button">fermer</button></div>
     <div class="cvm-grid">
       <div class="cvm-card">
         <a class="cvm-prev" href="assets/cv-anthony-jacquinot.pdf?v=26" target="_blank" rel="noopener"><img src="assets/cv-apercu.webp?v=2" alt="Aperçu du CV graphique" loading="lazy"></a>
         <h4>CV graphique</h4>
-        <div class="cvm-acts"><a class="btn fill sm" href="assets/cv-anthony-jacquinot.pdf?v=26" download="CV-Anthony-Jacquinot.pdf">télécharger ↓</a><a class="btn sm" href="assets/cv-anthony-jacquinot.pdf?v=26" target="_blank" rel="noopener">ouvrir ↗</a></div>
+        <div class="cvm-acts"><a class="btn fill sm" href="assets/cv-anthony-jacquinot.pdf?v=26" download="CV-Anthony-Jacquinot.pdf">télécharger</a><a class="btn sm" href="assets/cv-anthony-jacquinot.pdf?v=26" target="_blank" rel="noopener">ouvrir</a></div>
       </div>
       <div class="cvm-card">
         <a class="cvm-prev" href="assets/cv-anthony-jacquinot-ats.pdf?v=1" target="_blank" rel="noopener"><img src="assets/cv-ats-apercu.webp?v=1" alt="Aperçu du CV texte" loading="lazy"></a>
         <h4>CV texte (ATS)</h4>
-        <div class="cvm-acts"><a class="btn fill sm" href="assets/cv-anthony-jacquinot-ats.pdf?v=1" download="CV-Anthony-Jacquinot-ATS.pdf">télécharger ↓</a><a class="btn sm" href="assets/cv-anthony-jacquinot-ats.pdf?v=1" target="_blank" rel="noopener">ouvrir ↗</a></div>
+        <div class="cvm-acts"><a class="btn fill sm" href="assets/cv-anthony-jacquinot-ats.pdf?v=1" download="CV-Anthony-Jacquinot-ATS.pdf">télécharger</a><a class="btn sm" href="assets/cv-anthony-jacquinot-ats.pdf?v=1" target="_blank" rel="noopener">ouvrir</a></div>
       </div>
     </div>
   </div>
@@ -849,7 +836,7 @@ img{max-width:100%}
 <div class="lb" id="lb" hidden>
   <div class="lb-box" role="dialog" aria-modal="true" aria-labelledby="lb-title">
     <div class="lb-top">
-      <div><span class="label" id="lb-eyebrow"></span><h3 id="lb-title" style="margin-top:6px"></h3></div>
+      <div><h3 id="lb-title"></h3><p class="lb-meta" id="lb-eyebrow"></p></div>
       <button class="btn sm" id="lb-close">fermer</button>
     </div>
     <div class="lb-brief" id="lb-brief" hidden></div>
@@ -863,12 +850,12 @@ img{max-width:100%}
 
 <script>
 const JOBS=[
-  {id:"yt",name:"Freelance YouTube",role:"Miniaturiste YouTube",org:"Freelance · créateurs de contenu",date:"freelance",
+  {id:"yt",name:"Freelance YouTube",role:"Miniaturiste YouTube",org:"Freelance, pour des créateurs de contenu",date:"freelance",
    tasks:["Création de miniatures YouTube","Adaptation à l'identité visuelle de chaque chaîne","Plus de 156 000 vues cumulées sur les vidéos sorties"]},
-  {id:"eau",name:"Eau d'Azur",role:"Graphiste",org:"Eau d'Azur · Régie de l'eau et de l'assainissement, Métropole Nice Côte d'Azur",date:"sept 2024 — 2025",alt:true,
+  {id:"eau",name:"Eau d'Azur",role:"Graphiste",org:"Eau d'Azur, régie de l'eau et de l'assainissement de la Métropole Nice Côte d'Azur",date:"sept 2024 — 2025",alt:true,
    tasks:["Création d'infographies digitales","Design graphique & identité visuelle","Création digitale & multimédia"]},
   // Fun City : visible dans le parcours seulement ; les filtres l'ajouteront quand des créations seront en ligne
-  {id:"fun",name:"Fun City · Lasermaxx · Quizzroom",role:"Chargé de communication",org:"Fun City · Lasermaxx · Quizzroom",date:"sept 2022 — 2024",alt:true,
+  {id:"fun",name:"Fun City, Lasermaxx et Quizzroom",role:"Chargé de communication",org:"Fun City, Lasermaxx et Quizzroom",date:"sept 2022 — 2024",alt:true,
    tasks:["Réalisation de stratégies de communication","Gestion de projets événementiels","Création graphique","Gestion des réseaux sociaux"]}
 ];
 const FMTS=[
@@ -915,7 +902,7 @@ const ITEMS=byRecent([
     {n:"Bons cadeaux",fmt:"event",s:"bons-cadeaux",set:["assets/eau/bon-tennis.webp","assets/eau/bon-padel.webp"]}],
     desc:"Les Eaux Lympiades, un événement interne d'Eau d'Azur à l'hippodrome de Cagnes-sur-Mer. Identité visuelle (logo-écusson, charte graphique, visuels d'annonce), posts publiés sur l'intranet pour préparer les agents à l'événement (équipement, tombola, équipes) et bons cadeaux Tennis & Padel imprimés pour les lots de la tombola. Les coordonnées personnelles ont été floutées.",
     skills:["Création de logo","Charte graphique","Déclinaison multi-supports","Mise en page","Print"],tools:["Illustrator","Photoshop"]},
-  {t:"10 km Prom'Classic · campagne interne",y:2025,job:"eau",fmt:"event",client:"Eau d'Azur",s:"prom-classic",brief:{demande:"Inciter les agents d'Eau d'Azur à courir le 10 km Prom'Classic de Nice.",role:"Conception et réalisation de la campagne, en autonomie.",livre:"3 visuels intranet : annonce, photos des participants, inscription par QR code."},set:["assets/eau/prom-classic-1.webp","assets/eau/prom-classic-2.webp","assets/eau/prom-classic-3.webp"],
+  {t:"Campagne interne 10 km Prom'Classic",y:2025,job:"eau",fmt:"event",client:"Eau d'Azur",s:"prom-classic",brief:{demande:"Inciter les agents d'Eau d'Azur à courir le 10 km Prom'Classic de Nice.",role:"Conception et réalisation de la campagne, en autonomie.",livre:"3 visuels intranet : annonce, photos des participants, inscription par QR code."},set:["assets/eau/prom-classic-1.webp","assets/eau/prom-classic-2.webp","assets/eau/prom-classic-3.webp"],
     desc:"Campagne interne pour inciter les agents à participer au 10 km Prom'Classic de Nice du 5 janvier 2025 : annonce de la course, photos des participants et inscription par QR code. Campagne diffusée sur l'intranet.",
     skills:["Communication interne","Composition","Photomontage"],tools:["Illustrator","Photoshop"]},
   {t:"Campagne publicitaire été 2025",y:2025,job:"eau",fmt:"event",client:"Eau d'Azur",s:"campagne-hydratation",set:["assets/eau/hydratation-01.webp","assets/eau/hydratation-02.webp","assets/eau/hydratation-03.webp","assets/eau/hydratation-04.webp","assets/eau/hydratation-05.webp","assets/eau/hydratation-06.webp","assets/eau/hydratation-07.webp","assets/eau/hydratation-08.webp","assets/eau/hydratation-09.webp","assets/eau/hydratation-10.webp"],tall:true,
@@ -927,7 +914,7 @@ const ITEMS=byRecent([
   {t:"Panneaux du sentier de Gairaut",job:"eau",fmt:"event",client:"Eau d'Azur",s:"panneaux-gairaut",y:2024,brief:{demande:"Des pistes de direction artistique pour le parcours pédagogique du canal de Gairaut.",role:"Pistes de DA, puis déclinaison sur l'ensemble des panneaux.",livre:"Plusieurs propositions complètes, non retenues après un changement de demande."},set:["assets/eau/gairaut-01.webp","assets/eau/gairaut-02.webp","assets/eau/gairaut-03.webp","assets/eau/gairaut-04.webp","assets/eau/gairaut-05.webp","assets/eau/gairaut-06.webp","assets/eau/gairaut-07.webp","assets/eau/gairaut-08.webp","assets/eau/gairaut-09.webp","assets/eau/gairaut-10.webp","assets/eau/gairaut-11.webp","assets/eau/gairaut-12.webp","assets/eau/gairaut-13.webp"],
     desc:"Proposition de panneaux pour le parcours pédagogique du canal de Gairaut, sur l'histoire de l'eau à Nice. Plusieurs directions artistiques proposées, avec différentes couleurs et mises en page, puis déclinées sur l'ensemble des panneaux. Les zones blanches sont les emplacements prévus pour les photos. Suite à un changement de demande, les panneaux finalement posés ne reprennent pas ces versions. Photos d'archives : sources de la Métropole.",
     skills:["Direction artistique","Mise en page","Déclinaison","Signalétique"],tools:["Illustrator","Photoshop"]},
-  {t:"Panneaux de chantier · Votre Métropole en action",y:2025,job:"eau",fmt:"event",client:"Eau d'Azur",s:"panneaux-chantier",brief:{demande:"Des panneaux pour les chantiers de renouvellement du réseau d'eau potable, pour la Métropole Nice Côte d'Azur.",role:"Conception et mise en page, en autonomie, sur InDesign.",livre:"Panneaux 120 × 160 cm posés sur les chantiers de Nice et de Colomars."},set:["assets/eau/voirie-nice.webp","assets/eau/voirie-colomars.webp"],tall:true,
+  {t:"Panneaux de chantier « Votre Métropole en action »",y:2025,job:"eau",fmt:"event",client:"Eau d'Azur",s:"panneaux-chantier",brief:{demande:"Des panneaux pour les chantiers de renouvellement du réseau d'eau potable, pour la Métropole Nice Côte d'Azur.",role:"Conception et mise en page, en autonomie, sur InDesign.",livre:"Panneaux 120 × 160 cm posés sur les chantiers de Nice et de Colomars."},set:["assets/eau/voirie-nice.webp","assets/eau/voirie-colomars.webp"],tall:true,
     desc:"Panneaux de voirie au format 120 × 160 cm, posés sur les chantiers de renouvellement du réseau d'eau potable à Nice et à Colomars en 2025.",
     skills:["Print grand format","Mise en page","Déclinaison"],tools:["InDesign"]},
   {t:"Site web Barois Events",y:2025,job:"ecole",client:"Projet de fin d'année",s:"barois-events",
@@ -937,7 +924,7 @@ const ITEMS=byRecent([
     {n:"Wireframes",fmt:"ui",s:"barois-wireframes",scroll:true,set:["assets/barois/wf/full/accueil.webp","assets/barois/wf/full/prestations-techniques.webp","assets/barois/wf/full/prestations-artistiques.webp","assets/barois/wf/full/installation.webp","assets/barois/wf/full/kit-soiree.webp","assets/barois/wf/full/location.webp","assets/barois/wf/full/a-propos.webp","assets/barois/wf/full/contact.webp","assets/barois/wf/full/tablette-accueil.webp","assets/barois/wf/full/tablette-prestations.webp","assets/barois/wf/full/tablette-produit.webp","assets/barois/wf/full/mobile-accueil.webp","assets/barois/wf/full/mobile-prestations.webp","assets/barois/wf/full/mobile-installation.webp","assets/barois/wf/full/mobile-location.webp","assets/barois/wf/full/mobile-contact.webp"]}],
     desc:"Projet de fin d'année réalisé en équipe pour Barois Events, prestataire de sonorisation, éclairage et location de matériel pour l'événementiel : wireframes puis maquettes du site, toutes les pages en version ordinateur, tablette et mobile.",role:"un peu de tout, surtout l'intégration sur WordPress après les wireframes.",
     skills:["UI design","Responsive","Intégration web","Wireframes"],tools:["Figma","WordPress"]},
-  {t:"Onsurfskate Community · charte graphique",job:"ecole",fmt:"id",client:"Ydays",s:"onsurfskate",y:2025,brief:{demande:"La charte graphique d'une marque qui organise des événements de skate et de roller.",role:"Charte graphique et travail vectoriel, dans une équipe de 3 créatifs.",livre:"Logo, mascotte, badges, couleurs, typographies, mises en situation textile."},set:["assets/onsurf/charte-complete.webp","assets/onsurf/banniere.webp","assets/onsurf/logo-mascotte.webp","assets/onsurf/textile.webp","assets/onsurf/couleurs-typo.webp"],
+  {t:"Charte graphique Onsurfskate Community",job:"ecole",fmt:"id",client:"Ydays",s:"onsurfskate",y:2025,brief:{demande:"La charte graphique d'une marque qui organise des événements de skate et de roller.",role:"Charte graphique et travail vectoriel, dans une équipe de 3 créatifs.",livre:"Logo, mascotte, badges, couleurs, typographies, mises en situation textile."},set:["assets/onsurf/charte-complete.webp","assets/onsurf/banniere.webp","assets/onsurf/logo-mascotte.webp","assets/onsurf/textile.webp","assets/onsurf/couleurs-typo.webp"],
     desc:"Projet Ydays (projet d'école hebdomadaire) pour Onsurfskate, marque qui organise aussi des événements de skate et de roller. Charte graphique complète : logo et écriteau « ride the moment », mascotte casquée pour le message de sécurité et en rollers pour inclure de nouveaux riders, badges, couleurs, typographies et mises en situation textile.",
     skills:["Charte graphique","Logo","Mascotte","Mise en situation"],tools:["Illustrator","Photoshop"]},
   {t:"Refonte Breizh Cola",y:2025,job:"ecole",client:"Projet d'école",s:"breizh-cola",
@@ -948,13 +935,13 @@ const ITEMS=byRecent([
     {n:"Posts Instagram",fmt:"rs",s:"breizh-cola-instagram",set:["assets/breizh/post-cherry.webp","assets/breizh/post-stevia.webp","assets/breizh/post-zero.webp","assets/breizh/instagram-profil.webp","assets/breizh/instagram-post.webp"]}],
     desc:"Projet d'école (2025) : refonte fictive de la marque Breizh Cola. Nouveau logo décliné en quatre couleurs, une par saveur (Classique, Cherry, Light, Zero), campagne d'affichage « Salut ça gaz ? » et « Sucre ? Stevia » présentée en situation sur abribus, et posts Instagram, un par saveur.",
     skills:["Identité visuelle","Logo","Direction artistique","Typographie","Photomontage","Réseaux sociaux"],tools:["Illustrator","Photoshop"]},
-  {t:"Azur en Selle · campagne vélo",job:"ecole",fmt:"event",client:"Projet d'école",s:"azur-en-selle",y:2025,brief:{demande:"Promouvoir le vélo et un camion de réparation à la gare routière de Sophia Antipolis.",role:"Conception des 3 affiches, dans une équipe de 4.",livre:"3 affiches de campagne."},set:["assets/velo/affiche-prendre-air.webp","assets/velo/affiche-pas-complique.webp","assets/velo/affiche-bouchons.webp"],tall:true,
+  {t:"Campagne vélo Azur en Selle",job:"ecole",fmt:"event",client:"Projet d'école",s:"azur-en-selle",y:2025,brief:{demande:"Promouvoir le vélo et un camion de réparation à la gare routière de Sophia Antipolis.",role:"Conception des 3 affiches, dans une équipe de 4.",livre:"3 affiches de campagne."},set:["assets/velo/affiche-prendre-air.webp","assets/velo/affiche-pas-complique.webp","assets/velo/affiche-bouchons.webp"],tall:true,
     desc:"Projet d'école : campagne d'affichage pour inciter à utiliser le vélo, avec la promotion d'un camion de réparation de vélos à la gare routière de Sophia Antipolis. Trois affiches : « Envie de prendre l'air ? », « Le vélo c'est pas si compliqué non ? » et « Marre des bouchons ? ».",
     skills:["Illustration","Typographie","Déclinaison de campagne"],tools:["Illustrator","Photoshop"]},
   {t:"Affiche de concert Sabaton",y:2024,job:"ecole",fmt:"event",client:"Projet d'école",s:"sabaton",brief:{demande:"Une affiche de concert fictive, à partir d'éléments existants du groupe.",role:"Composition et typographie, sur InDesign.",livre:"Affiche « The Legendary Tour – Europe 2025 »."},img:"assets/sabaton-affiche.webp",tall:true,
     desc:"Projet d'école (2024) : affiche de concert fictive pour le groupe Sabaton, « The Legendary Tour – Europe 2025 », à partir du logo et du visuel officiels du groupe. Travail centré sur la composition, le choix et le traitement typographique.",
     skills:["Composition","Typographie","Travail de la police","Print"],tools:["InDesign"]},
-  {t:"Chromatique · clip TKKF",job:"perso",client:"Projet perso",s:"chromatique",y:2026,video:"https://www.youtube.com/watch?v=eoXSgYg2Ug0",img:"assets/chromatique-cover.webp",
+  {t:"Clip Chromatique de TKKF",job:"perso",client:"Projet perso",s:"chromatique",y:2026,video:"https://www.youtube.com/watch?v=eoXSgYg2Ug0",img:"assets/chromatique-cover.webp",
     brief:{demande:"Un concours créatif autour du nouvel album de TKKF, format libre : nous avons choisi le clip.",role:"Assets graphiques du clip et cover. Montage : Shiraw.",livre:"Éléments graphiques intégrés au clip, cover verticale pour Instagram."},
     parts:[{n:"Clip vidéo",fmt:"video",s:"chromatique-clip",set:["assets/chromatique-cover.webp"],embed:"eoXSgYg2Ug0"},
       {n:"Cover Instagram",fmt:"rs",s:"chromatique-cover",set:["assets/chromatique-cover.webp"],tall:true}],
@@ -1018,15 +1005,15 @@ function visual(i,inLb){
   if(i.set&&inLb)return setLb(i.set,i.tall,i.t,i.scroll);
   if(i.imgs)return `<div class="thumb duo">${i.imgs.map((u,n)=>`<figure><img src="${inLb?u:TH(u)}" alt="${i.t} · version ${"AB"[n]}" loading="lazy"><figcaption>version ${"AB"[n]}</figcaption></figure>`).join("")}</div>`;
   const src=i.img&&(inLb?i.img:TH(i.img));
-  if(i.video&&i.img){const inner=`<img class="bg" src="${TH(i.img)}" alt="" loading="lazy"><img class="fg" src="${src}" alt="${i.t}" loading="lazy"><i></i><span>youtube · clip</span>`;
+  if(i.video&&i.img){const inner=`<img class="bg" src="${TH(i.img)}" alt="" loading="lazy"><img class="fg" src="${src}" alt="${i.t}" loading="lazy"><i></i><span>clip YouTube</span>`;
     return inLb?`<a class="thumb vidcover" href="${i.video}" target="_blank" rel="noopener" aria-label="Regarder le clip sur YouTube">${inner}</a>`:`<div class="thumb vidcover">${inner}</div>`}
   // visuel vertical : affiché en entier dans la grille, sur un fond flouté
   if(i.img&&i.tall&&!inLb) return `<div class="thumb vidcover tallbox"><img class="bg" src="${src}" alt="" loading="lazy"><img class="fg" src="${src}" alt="${i.t}" loading="lazy"></div>`;
   if(i.img&&inLb&&!i.video) return setLb([i.img],i.tall,i.t);
   if(i.img) return `<img class="thumb${i.tall?" tall":""}" src="${src}" alt="${i.t}" loading="lazy">`;
-  if(i.video) return `<div class="thumb vid"><i></i><span>youtube · clip</span></div>`;
-  return `<div class="thumb todo"><span>${fmtOf(i.fmt).name.toLowerCase()} · à venir</span></div>`}
-function card(i,k){const cyc=i.set&&!i.parts&&!i.tall&&i.set.length>1?` data-cyc="${i.set.slice(0,6).map(TH).join("|")}"`:"";return `<button${cyc} class="card${bentoOn&&k===0&&i.img?" feat":""}${i.imgs?" duo-card":""}${i.left?" col1":""}" data-id="${i.id}">${visual(i)}<h3>${i.t}</h3><div class="meta">${i.client}${i.y?" · "+i.y:""} · ${i.fmts.map(f=>fmtOf(f).name.toLowerCase()).join(" + ")}${i.views?` · <b class="views">▷ ${i.views} vues</b>`:""}${i.soon?' · <b style="color:var(--red);font-weight:500">à paraître</b>':''}</div></button>`}
+  if(i.video) return `<div class="thumb vid"><i></i><span>clip YouTube</span></div>`;
+  return `<div class="thumb todo"><span>${fmtOf(i.fmt).name.toLowerCase()}, à venir</span></div>`}
+function card(i,k){const cyc=i.set&&!i.parts&&!i.tall&&i.set.length>1?` data-cyc="${i.set.slice(0,6).map(TH).join("|")}"`:"";return `<button${cyc} class="card${bentoOn&&k===0&&i.img?" feat":""}${i.imgs?" duo-card":""}${i.left?" col1":""}" data-id="${i.id}">${visual(i)}<h3>${i.t}</h3><div class="meta">${i.client}${i.y?", "+i.y:""}, ${i.fmts.map(f=>fmtOf(f).name.toLowerCase()).join(" + ")}${i.views?`, <b class="views">▷ ${i.views} vues</b>`:""}${i.soon?', <b style="color:var(--red);font-weight:500">à paraître</b>':''}</div></button>`}
 let current=[];
 let bentoOn=false,dropNext=false,flipNext=false,chipsReady=false;
 // hauteur de chaque carte en « lignes » de 8 px : la grille peut alors combler les trous (grid-auto-flow: dense)
@@ -1035,22 +1022,22 @@ let bentoOn=false,dropNext=false,flipNext=false,chipsReady=false;
 const OBJ={mini:"Miniatures YouTube",id:"Identité visuelle",event:"Print & affichage",rs:"Réseaux sociaux",ui:"Site web"};
 const FILL=[
   // [phrase, emoji, type de projet (ou poste) concerné ; vide = convient partout]
-  ["besoin d'une miniature qui donne <em>envie</em> de cliquer&nbsp;?","🎬","mini"],
-  ["ta prochaine vidéo mérite une <em>vraie</em> miniature.","🎯","mini"],
-  ["le clic se joue sur la <em>miniature</em>. on la soigne&nbsp;?","👀","mini"],
-  ["un logo qui te <em>ressemble</em>&nbsp;? on en parle.","🎨","id"],
-  ["ta marque mérite une identité <em>qui tient</em> la route.","🧩","id"],
-  ["une affiche à sortir <em>bientôt</em>&nbsp;? je m'en occupe.","🖨️","event"],
-  ["flyers, affiches, <em>grand format</em>&nbsp;? envoie le brief.","🪧","event"],
-  ["des posts qui <em>arrêtent</em> le scroll&nbsp;?","📱","rs"],
-  ["un site à <em>créer</em> ou à refaire&nbsp;?","💻","ui"],
-  ["une cover, un clip, une idée un peu <em>folle</em>&nbsp;? je suis partant.","🎧","perso"],
-  ["une campagne <em>interne</em> à lancer&nbsp;?","📣","eau"],
-  ["et si le prochain projet, c'était <em>le tien&nbsp;?</em>","🤝",""],
-  ["une affiche, un logo, un site&nbsp;? <em>parlons-en</em>.","✏️",""],
-  ["cette case attend <em>ton</em> projet.","📌",""],
-  ["une idée en tête&nbsp;? on la met <em>en forme</em>.","💡",""],
-  ["il reste de la place <em>ici</em>. pour toi&nbsp;?","👋",""]];
+  ["besoin d'une miniature qui donne envie de cliquer&nbsp;?","🎬","mini"],
+  ["ta prochaine vidéo mérite une miniature qui claque.","🎯","mini"],
+  ["le clic se joue sur la miniature. on la soigne&nbsp;?","👀","mini"],
+  ["un logo qui te ressemble&nbsp;? on en parle.","🎨","id"],
+  ["ta marque mérite une identité qui tient la route.","🧩","id"],
+  ["une affiche à sortir bientôt&nbsp;? je m'en occupe.","🖨️","event"],
+  ["flyers, affiches, grand format&nbsp;? envoie le brief.","🪧","event"],
+  ["des posts qui arrêtent le scroll&nbsp;?","📱","rs"],
+  ["un site à créer ou à refaire&nbsp;?","💻","ui"],
+  ["une cover, un clip, une idée un peu folle&nbsp;? je suis partant.","🎧","perso"],
+  ["une campagne interne à lancer&nbsp;?","📣","eau"],
+  ["et si le prochain projet, c'était le tien&nbsp;?","🤝",""],
+  ["une affiche, un logo, un site&nbsp;? parlons-en.","✏️",""],
+  ["cette case attend ton projet.","📌",""],
+  ["une idée en tête&nbsp;? on la met en forme.","💡",""],
+  ["il reste de la place ici. pour toi&nbsp;?","👋",""]];
 let fillPicks=new Map(),fillUsed=new Set();
 function pickFill(key,tags){if(fillPicks.has(key))return fillPicks.get(key);
   const fits=f=>!f[2]||tags.includes(f[2]),free=FILL.filter(f=>fits(f)&&!fillUsed.has(f)),pool=free.length?free:FILL.filter(fits);
@@ -1058,7 +1045,7 @@ function pickFill(key,tags){if(fillPicks.has(key))return fillPicks.get(key);
   const w=pool.map(f=>f[2]?3:1),tot=w.reduce((x,y)=>x+y,0);let r=Math.random()*tot,f=pool[0];for(let k=0;k<pool.length;k++){r-=w[k];if(r<0){f=pool[k];break}}
   fillUsed.add(f);fillPicks.set(key,f);return f}
 function makeFiller(f){const a=document.createElement("a");a.className="filler";a.href="#contact";if(OBJ[f[2]])a.dataset.objet=OBJ[f[2]];
-  a.innerHTML=`<i class="fl-orb"></i><b>${f[0]}</b><span><i>→</i>on en parle</span><em class="fl-st" aria-hidden="true">${f[1]}</em>`;return a}
+  a.innerHTML=`<b>${f[0]}</b><span>on en parle</span><em class="fl-st" aria-hidden="true">${f[1]}</em>`;return a}
 function fillHoles(){document.querySelectorAll("#results .grid").forEach((g,gi)=>{g.querySelectorAll(".filler").forEach(f=>f.remove());
   const cols=getComputedStyle(g).gridTemplateColumns.split(" ").length,cards=[...g.querySelectorAll(".card")];if(cols<2||!cards.length)return;
   const its=cards.map(c=>ITEMS[+c.dataset.id]).filter(Boolean),tags=[...new Set(its.flatMap(i=>[...i.fmts,i.job]))];
@@ -1093,7 +1080,7 @@ function render(){
   if(!chipsReady){chipsReady=true;requestAnimationFrame(arrows)}
   else requestAnimationFrame(()=>{document.querySelectorAll(".chips .chip[aria-pressed=\"true\"]").forEach(b=>{const c=b.parentElement;if(b.offsetLeft<c.scrollLeft||b.offsetLeft+b.offsetWidth>c.scrollLeft+c.clientWidth)c.scrollTo({left:b.offsetLeft-24,behavior:"smooth"})});arrows()});
   current=ITEMS.filter(i=>(state.job==="all"||i.job===state.job)&&(state.fmt==="all"||hasF(i,state.fmt)));
-  $("#count").textContent=state.view==="group"?"une sélection · classée par poste":"une sélection · en grille";
+  $("#count").textContent=state.view==="group"?"une sélection, classée par poste":"une sélection, en grille";
   $("#d-grid").setAttribute("aria-pressed",state.view==="grid");$("#d-group").setAttribute("aria-pressed",state.view==="group");
   const r=$("#results");
   // positions avant le changement de filtre, pour faire glisser les cartes vers leur nouvelle place
@@ -1111,7 +1098,7 @@ function render(){
     dropNext=false}
   else{r.innerHTML=JOBS_FILTER.filter(j=>current.some(i=>i.job===j.id)).map(j=>{
     const its=current.filter(i=>i.job===j.id);
-    return `<div class="group"><div class="group-head"><h3>${j.role===j.name?j.role:j.role+" · "+j.name}</h3><span class="count">${j.date}</span></div><div class="grid">${its.map(card).join("")}</div></div>`}).join("")}
+    return `<div class="group"><div class="group-head"><h3>${j.role===j.name?j.role:j.role+` <span class="gh-org">${j.name}</span>`}</h3><span class="count">${j.date}</span></div><div class="grid">${its.map(card).join("")}</div></div>`}).join("")}
   // le site est agrandi (zoom) sur les grands écrans : on ramène les écarts mesurés à l'échelle des cartes
   const Z=parseFloat(getComputedStyle(document.documentElement).zoom)||1;
   if(flipNext&&!matchMedia("(prefers-reduced-motion:reduce)").matches){r.dataset.flip=Date.now();r.querySelectorAll(".card").forEach((c,k)=>{const b=c.getBoundingClientRect();let a=before.get(c.dataset.id);
@@ -1146,7 +1133,7 @@ $("#d-grid").onclick=()=>{state.view="grid";render()};
 $("#d-group").onclick=()=>{state.view="group";render()};
 
 $("#timeline").innerHTML=JOBS.map(j=>{const n=ITEMS.filter(i=>i.job===j.id).length;
-  const act=n?`<button class="btn sm" data-job="${j.id}">voir les projets →</button>`:`<span class="none">—</span>`;
+  const act=n?`<button class="btn sm" data-job="${j.id}">voir les projets</button>`:`<span class="none">—</span>`;
   return `<li class="row"><span class="date">${j.date}</span><div><h3>${j.role}${j.alt?' <span class="pill">alternance</span>':''}</h3><p class="org">${j.org}</p><ul>${j.tasks.map(t=>`<li>${t}</li>`).join("")}</ul></div>${act}</li>`}).join("");
 // services : chiffres qui défilent quand la bande arrive à l'écran
 (function(){const els=[...document.querySelectorAll(".kpis .num")],fmt=n=>Math.round(n).toLocaleString("fr-FR").replace(/\u202f|\s/g,"\u00a0");
@@ -1191,10 +1178,10 @@ function openFromHash(){const h=location.hash.slice(1);let part=0;
   const i=ITEMS.find(x=>x.s===h||(x.parts&&x.parts.some((p,n)=>p.s===h&&((part=n),true))));if(!i)return;
   state.fmt="all";state.job="all";render();openLb(i.id,part);$("#creations").scrollIntoView()}
 function showLb(){const i=current[lbIdx],f=fmtOf(i.fmt);
-  $("#lb-eyebrow").textContent=`${i.client}${i.y?" · "+i.y:""} · ${f.name.toLowerCase()}`;$("#lb-title").textContent=i.t;
+  $("#lb-eyebrow").textContent=`${i.client}${i.y?", "+i.y:""}, ${f.name.toLowerCase()}`;$("#lb-title").textContent=i.t;
   $("#lb-media").innerHTML=visual(i,true);
   $("#lb-media").querySelectorAll(".part").forEach(b=>b.onclick=()=>{lbPart=+b.dataset.part;showLb()});
-  if(i.parts)$("#lb-eyebrow").textContent=`${i.client}${i.y?" · "+i.y:""} · ${fmtOf(i.parts[lbPart].fmt).name.toLowerCase()}`;
+  if(i.parts)$("#lb-eyebrow").textContent=`${i.client}${i.y?", "+i.y:""}, ${fmtOf(i.parts[lbPart].fmt).name.toLowerCase()}`;
   bindSet();
   if(EMBED_VIDEOS&&i.embed) $("#lb-media").innerHTML=`<iframe class="thumb" src="https://www.youtube-nocookie.com/embed/${i.embed}" title="${i.t}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="border:0"></iframe>`;
   // résumé express en tête (la demande / mon rôle / livré) pour une lecture en 10 secondes
@@ -1204,7 +1191,7 @@ function showLb(){const i=current[lbIdx],f=fmtOf(i.fmt);
   $("#lb-skills").innerHTML=(i.skills?`<div><span class="lb-k">compétences</span><div class="lb-chips">${i.skills.map(x=>`<span>${x}</span>`).join("")}</div></div>`:"")
     +(i.tools?`<div><span class="lb-k">logiciels</span><div class="lb-chips tools">${i.tools.map(x=>`<span>${x}</span>`).join("")}</div></div>`:"");
   $("#lb-skills").hidden=!i.skills&&!i.tools;
-  $("#lb-links").innerHTML=(i.links||[]).map(([l,u])=>`<a class="btn sm" href="${u}" target="_blank" rel="noopener">${l} ↗</a>`).join("")
+  $("#lb-links").innerHTML=(i.links||[]).map(([l,u])=>`<a class="btn sm" href="${u}" target="_blank" rel="noopener">${l}</a>`).join("")
     +`<button type="button" class="btn sm" id="lb-share" data-u="https://anthonyjacquinot.fr/projets/${i.s}/">copier le lien du projet</button>`
 ;
   // l'adresse de la page suit le projet ouvert (#vashtorr…), on peut la copier telle quelle
