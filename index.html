@@ -117,6 +117,7 @@ section{padding-block:clamp(56px,9cqi,112px)}
 .site-head.open .mnav .mnav-in{padding-block:6px 14px}
 .mnav a{display:block;padding:14px 0;text-decoration:none;font-family:var(--f-display);font-weight:800;font-size:22px;text-transform:lowercase}
 .mnav a:last-child{border-bottom:0}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 section{scroll-margin-top:72px} /* les ancres ne passent pas sous l'en-tête collant */
 @container site (min-width:921px){.site-head .mnav{display:none!important}}
 
@@ -568,9 +569,6 @@ img{max-width:100%}
 /* projets en série : couverture + visionneuse à vignettes */
 .setcover{position:relative}
 .setcover .fg{object-fit:contain}
-.set-tri{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#121212}
-.set-tri:has(img:nth-child(2):last-child){grid-template-columns:repeat(2,1fr)}
-.setcover .set-tri img{position:static;inset:auto;width:100%;height:100%;object-fit:cover;display:block;filter:none;transform:none}
 .setcover .set-n{position:absolute;z-index:2;left:auto;right:10px;bottom:10px;font-family:var(--f-mono);font-size:11px;font-weight:500;background:#121212;color:#fff;border:1.5px solid #fff;border-radius:6px;padding:2px 8px}
 .set-lb{display:grid;gap:10px;min-width:0}
 ::view-transition-group(lbmedia){animation-duration:.45s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
@@ -995,13 +993,12 @@ function goSet(n){const lb=$("#lb-media .set-lb");if(!lb)return false;const ths=
 const curSet=()=>{const m=$("#lb-media .set-main");return m?+m.dataset.i:-1};
 function visual(i,inLb){
   if(i.parts&&!inLb&&i.video&&i.img)return `<div class="thumb vidcover"><img class="bg" src="${TH(i.img)}" alt="" loading="lazy"><img class="fg" src="${TH(i.img)}" alt="${i.t}" loading="lazy"><i></i><span>clip + cover</span></div>`;
-  if(i.parts&&!inLb)return `<div class="thumb vidcover setcover"><div class="set-tri">${i.parts.slice(0,3).map(p=>`<img src="${TH(p.set[0])}" alt="" loading="lazy">`).join("")}</div><span class="set-n">${i.parts.length} parties · ${i.nVis} visuels</span></div>`;
+  if(i.parts&&!inLb){const u=TH(i.img||i.parts[0].set[0]);return `<div class="thumb vidcover setcover"><img class="bg" src="${u}" alt="" loading="lazy"><img class="fg" src="${u}" alt="${i.t}" loading="lazy"><span class="set-n">plusieurs visuels</span></div>`}
   if(i.parts&&inLb){const p=i.parts[lbPart]||i.parts[0];
     return `<div class="parts" role="tablist">${i.parts.map((q,n)=>`<button type="button" role="tab" class="part${q===p?" on":""}" aria-selected="${q===p}" data-part="${n}">${q.n}<small>${q.embed?"▶":q.set.length}</small></button>`).join("")}</div>`+(p.embed&&EMBED_VIDEOS?`<iframe class="thumb" src="https://www.youtube-nocookie.com/embed/${p.embed}" title="${i.t} · ${p.n}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="border:0"></iframe>`:setLb(p.set,p.tall,i.t+" · "+p.n,p.scroll))}
   if(i.set&&!inLb){const n=i.set.length;
-    const cov=i.tall?`<div class="set-tri">${i.set.slice(0,3).map(u=>`<img src="${TH(u)}" alt="" loading="lazy">`).join("")}</div>`
-      :`<img class="bg" src="${TH(i.set[0])}" alt="" loading="lazy"><img class="fg" src="${TH(i.set[0])}" alt="${i.t}" loading="lazy">`;
-    return `<div class="thumb vidcover setcover">${cov}<span class="set-n">${n} visuels</span></div>`}
+    const cov=`<img class="bg" src="${TH(i.set[0])}" alt="" loading="lazy"><img class="fg" src="${TH(i.set[0])}" alt="${i.t}" loading="lazy">`;
+    return `<div class="thumb vidcover setcover">${cov}${n>1?'<span class="set-n">plusieurs visuels</span>':""}</div>`}
   if(i.set&&inLb)return setLb(i.set,i.tall,i.t,i.scroll);
   if(i.imgs)return `<div class="thumb duo">${i.imgs.map((u,n)=>`<figure><img src="${inLb?u:TH(u)}" alt="${i.t} · version ${"AB"[n]}" loading="lazy"><figcaption>version ${"AB"[n]}</figcaption></figure>`).join("")}</div>`;
   const src=i.img&&(inLb?i.img:TH(i.img));
@@ -1176,7 +1173,7 @@ function closeLb(){$("#lb").hidden=true;$("#lb-media").innerHTML="";if(location.
 // #vashtorr, #magnus… : ouvre directement le projet
 function openFromHash(){const h=location.hash.slice(1);let part=0;
   const i=ITEMS.find(x=>x.s===h||(x.parts&&x.parts.some((p,n)=>p.s===h&&((part=n),true))));if(!i)return;
-  state.fmt="all";state.job="all";render();openLb(i.id,part);$("#creations").scrollIntoView()}
+  state.fmt="all";state.job="all";render();openLb(i.id,part);$("#creations").scrollIntoView({behavior:"instant"})}
 function showLb(){const i=current[lbIdx],f=fmtOf(i.fmt);
   $("#lb-eyebrow").textContent=`${i.client}${i.y?", "+i.y:""}, ${f.name.toLowerCase()}`;$("#lb-title").textContent=i.t;
   $("#lb-media").innerHTML=visual(i,true);
@@ -1192,7 +1189,7 @@ function showLb(){const i=current[lbIdx],f=fmtOf(i.fmt);
     +(i.tools?`<div><span class="lb-k">logiciels</span><div class="lb-chips tools">${i.tools.map(x=>`<span>${x}</span>`).join("")}</div></div>`:"");
   $("#lb-skills").hidden=!i.skills&&!i.tools;
   $("#lb-links").innerHTML=(i.links||[]).map(([l,u])=>`<a class="btn sm" href="${u}" target="_blank" rel="noopener">${l}</a>`).join("")
-    +`<button type="button" class="btn sm" id="lb-share" data-u="https://anthonyjacquinot.fr/projets/${i.s}/">copier le lien du projet</button>`
+    +`<a class="btn sm fill" href="/projets/${i.s}/">voir la page du projet</a>`+`<button type="button" class="btn sm" id="lb-share" data-u="https://anthonyjacquinot.fr/projets/${i.s}/">copier le lien du projet</button>`
 ;
   // l'adresse de la page suit le projet ouvert (#vashtorr…), on peut la copier telle quelle
   const slug=i.parts?(i.parts[lbPart].s||i.s):i.s;
@@ -1416,7 +1413,7 @@ openFromHash();
     const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;gtile.style.transform=`rotateY(${x*22}deg) rotateX(${-y*22}deg) scale(1.04)`});
   gbtn.addEventListener("pointerleave",()=>{if(!gate.classList.contains("go"))gtile.style.transform=""});
   function showIntro(){if(reduce)return;gtile.getAnimations().forEach(x=>x.cancel());gtile.style.transition="";gtile.style.transform="";
-    gate.classList.remove("go");gate.hidden=false;root.classList.remove("anim-1","anim-entry");scrollTo(0,0);root.classList.add("gating");
+    gate.classList.remove("go");gate.hidden=false;root.classList.remove("anim-1","anim-entry");scrollTo({top:0,behavior:"instant"});root.classList.add("gating");
     clearTimeout(autoT);autoT=setTimeout(enter,1300)}
   // #intro tapé dans l'adresse, même sur une page déjà ouverte
   addEventListener("hashchange",()=>{if(location.hash==="#intro"){history.replaceState(null,"",location.pathname+location.search);showIntro()}});
