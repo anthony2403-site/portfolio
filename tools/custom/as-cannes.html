@@ -192,6 +192,31 @@ section{position:relative}
 .hs-bar i{display:block;height:100%;width:100%;background:var(--rouge);transform-origin:left;transform:scaleX(0)}
 @media (max-width:700px),(prefers-reduced-motion:reduce){.hs{height:auto!important}.hs-sticky{position:static;height:auto;padding-block:20px}.hs-track{overflow-x:auto;scroll-snap-type:x mandatory;transform:none!important;padding-bottom:10px}.hs-track img{scroll-snap-align:center;height:56svh}.hs-bar{display:none}}
 
+/* générateur d'affiche */
+.gen{background:var(--bord);color:#fff}
+.gen-g{display:grid;grid-template-columns:1fr minmax(260px,420px);gap:clamp(28px,5vw,80px);align-items:center}
+.gen .asf{--h:clamp(44px,6vw,88px);margin-bottom:18px}
+.gen form{display:grid;gap:16px;margin-top:28px;max-width:520px}
+.gen label{display:grid;gap:6px}
+.gen input,.gen select{font:600 18px/1.3 var(--f-body);color:#fff;background:rgb(255 255 255 / .08);border:2px solid rgb(255 255 255 / .35);border-radius:12px;padding:11px 14px;outline:none;width:100%;text-transform:uppercase}
+.gen select option{color:#1d1a1c}
+.gen input:focus,.gen select:focus{border-color:#fff}
+.gen .row2{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.gen .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.gen .btn.fill{background:#fff;border-color:#fff;color:var(--bord)}
+.poster{position:relative;border-radius:14px;overflow:hidden;box-shadow:0 30px 70px rgb(0 0 0 / .45);transform:rotate(1.5deg);transition:transform .4s cubic-bezier(.2,.7,.1,1)}
+.poster:hover{transform:rotate(0) scale(1.02)}
+.poster canvas{display:block;width:100%;height:auto;aspect-ratio:9/16;background:#3a070c}
+@media (max-width:520px){.gen .row2{grid-template-columns:1fr 1fr}.gen .row2 label:first-child{grid-column:1/-1}}
+@media (max-width:820px){.gen-g{grid-template-columns:1fr}.poster{max-width:360px;margin-inline:auto}}
+/* loupe */
+.loupe-w{position:relative;border-radius:18px;overflow:hidden;cursor:none}
+.loupe-w img{width:100%;border-radius:0}
+.loupe{position:absolute;width:190px;height:190px;border-radius:50%;border:3px solid #fff;box-shadow:0 10px 30px rgb(0 0 0 / .35);pointer-events:none;opacity:0;transition:opacity .2s;background-repeat:no-repeat;translate:-50% -50%}
+.loupe-w:hover .loupe{opacity:1}
+.loupe-hint{position:absolute;right:12px;bottom:12px;font-family:var(--f-mono);font-size:11px;background:rgb(0 0 0 / .6);color:#fff;border-radius:999px;padding:4px 10px;pointer-events:none}
+@media (hover:none){.loupe,.loupe-hint{display:none}.loupe-w{cursor:auto}}
+
 /* 13. en ville */
 .full{position:relative;overflow:hidden}
 .full img{width:100%;height:clamp(320px,80svh,900px);object-fit:cover;transform:scale(1.12);will-change:transform}
@@ -245,8 +270,11 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;pa
 }
 /* intro à l'ouverture : les pièces s'assemblent, puis le blason devient une fenêtre qui s'ouvre sur la page */
 #intro{display:none}
-.is-intro #intro{display:block;position:fixed;inset:0;z-index:60;background:#d4202a;cursor:pointer}
-#intro.blanc{background:#fff}
+.is-intro #intro{display:block;position:fixed;inset:0;z-index:60;background:#fff;cursor:pointer;transition:background-color .45s ease}
+#intro.rouge{background:#d4202a}
+#intro.rouge.blanc{background:#fff;transition-duration:.15s}
+#ivid{opacity:0;transition:opacity .45s ease}
+#intro.rouge #ivid{opacity:1}
 .is-intro{overflow:hidden}
 .is-intro:not(.opening) .hero *{animation-play-state:paused!important}
 #ivid{width:100%;height:100%;object-fit:contain;display:block}
@@ -353,7 +381,7 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;pa
       <img class="rv" src="/assets/ascannes/cs/en-petit.webp" alt="Le blason principal et le blason extérieur, du plus grand au plus petit" loading="lazy">
       <div class="decl-2">
         <img class="rv" src="/assets/ascannes/cs/declinaisons.webp" alt="Le blason sur six fonds différents" loading="lazy">
-        <img class="rv" style="--d:.1s" src="/assets/ascannes/cs/broderie.webp" alt="Les deux blasons en version brodée" loading="lazy">
+        <div class="loupe-w rv" style="--d:.1s" id="loupe-w"><img src="/assets/ascannes/cs/broderie.webp" alt="Les deux blasons en version brodée" loading="lazy"><span class="loupe" id="loupe"></span><span class="loupe-hint">survolez pour voir les fils</span></div>
       </div>
     </div>
   </div>
@@ -454,6 +482,26 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;pa
   </div>
 </section>
 
+<section class="sec gen" aria-label="Créer une affiche de match">
+  <div class="in gen-g">
+    <div>
+      <h2 class="asf rv" data-asf="VOTRE AFFICHE">Votre affiche</h2>
+      <p class="rv">Choisissez l'adversaire, le jour et l'heure : l'affiche se compose avec la police et le drapeau du projet.</p>
+      <form id="gen" class="rv" autocomplete="off" onsubmit="return false">
+        <label><span class="k">adversaire</span><input id="g-adv" value="CONCARNEAU" maxlength="13" spellcheck="false"></label>
+        <div class="row2">
+          <label><span class="k">jour</span><select id="g-jour"><option>SAMEDI</option><option>DIMANCHE</option><option>VENDREDI</option><option>LUNDI</option><option>MARDI</option><option>MERCREDI</option><option>JEUDI</option></select></label>
+          <label><span class="k">date</span><select id="g-date"></select></label>
+          <label><span class="k">mois</span><select id="g-mois"><option>JANVIER</option><option>FÉVRIER</option><option>MARS</option><option>AVRIL</option><option>MAI</option><option>JUIN</option><option>JUILLET</option><option>AOÛT</option><option>SEPTEMBRE</option><option>OCTOBRE</option><option>NOVEMBRE</option><option>DÉCEMBRE</option></select></label>
+        </div>
+        <label><span class="k">heure</span><select id="g-heure"><option>15 H</option><option>17 H</option><option>18 H</option><option>19 H</option><option>20 H</option><option>21 H</option></select></label>
+        <div class="acts"><button class="btn fill" type="button" id="g-dl">télécharger l'affiche</button><button class="btn" type="button" id="g-rand">au hasard</button></div>
+      </form>
+    </div>
+    <div class="poster rv" style="--d:.1s"><canvas id="g-cv" width="1080" height="1920" role="img" aria-label="Aperçu de l'affiche de match"></canvas></div>
+  </div>
+</section>
+
 <!-- 14 -->
 <section aria-label="En ville">
   <figure class="full" style="margin:0"><img class="par" src="/assets/ascannes/cs/bus.webp" alt="Bus du club habillé aux couleurs de l'AS Cannes" loading="lazy"></figure>
@@ -517,6 +565,7 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;pa
 (()=>{const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 // écrit un texte avec la police du projet ; « | » = retour à la ligne
+ASF["-"]=[34,"M 0 42 L 34 40 L 34 58 L 0 60 Z"];ASF[","]=[20,"M 2 80 L 20 80 L 13 112 L 0 112 Z"];ASF["."]=[20,"M 0 80 L 20 80 L 20 100 L 0 100 Z"];
 const ACC="M 30 -12 L 52 -34 L 66 -30 L 42 -8 Z",GAP=7,SPACE=34;
 function line(txt){let x=0,parts=[],acc=false,k=0;
   for(const ch of txt.toUpperCase()){
@@ -563,13 +612,45 @@ let sound=false;$("#snd").onclick=()=>{sound=!sound;vids.forEach(v=>v.muted=!sou
       el.style.clipPath=`path(evenodd,"${d}Z")`;el.style.opacity=k<.7?1:1-(k-.7)/.3;if(k<1)requestAnimationFrame(step);else finish()})(t0)}
   const go=open;
   v.playbackRate=1.15;
-  v.addEventListener("timeupdate",()=>{if(v.currentTime>=SRC.white)el.classList.add("blanc");if(v.currentTime>=6)go()});
+  v.addEventListener("timeupdate",()=>{if(v.currentTime>=.12)el.classList.add("rouge");if(v.currentTime>=SRC.white)el.classList.add("blanc");if(v.currentTime>=6)go()});
   v.addEventListener("ended",go);v.addEventListener("error",go);
   v.play().catch(go);
   el.addEventListener("click",go);addEventListener("keydown",e=>{if(e.key==="Escape"||e.key===" ")go()},{once:true});
-  setTimeout(()=>{if(v.currentTime<.2)go()},2500); // vidéo lente à charger : on n'attend pas
+  setTimeout(()=>{if(v.currentTime<.2)finish()},2500); // vidéo lente à charger : on n'attend pas
   setTimeout(go,9000);
 })();
+// loupe sur la broderie
+(function(){const w=$("#loupe-w"),l=$("#loupe");if(!w)return;const img=w.querySelector("img"),Z=2.6;
+  w.addEventListener("pointermove",e=>{const r=w.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+    l.style.left=x+"px";l.style.top=y+"px";l.style.backgroundImage=`url(${img.currentSrc||img.src})`;
+    l.style.backgroundSize=`${r.width*Z}px ${r.height*Z}px`;l.style.backgroundPosition=`${-(x*Z-95)}px ${-(y*Z-95)}px`})})();
+
+// générateur d'affiche de match : dessin sur canvas avec les tracés de la police
+(function(){const cv=$("#g-cv");if(!cv)return;const ctx=cv.getContext("2d"),bg=new Image();bg.src="/assets/ascannes/cs/hero.webp";
+  const dsel=$("#g-date");for(let d=1;d<=31;d++)dsel.add(new Option(d,d));dsel.value="23";
+  const norm=t=>t.toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+  const width=t=>{let x=0;for(const ch of norm(t)){if(ch===" "){x+=SPACE;continue}const g=ASF[ch];if(g)x+=g[0]+GAP}return Math.max(0,x-GAP)};
+  function txt(t,x,y,cap,align){const k=cap/100;let w=width(t)*k;let cx=align==="right"?x-w:align==="center"?x-w/2:x;
+    ctx.save();ctx.translate(cx,y);ctx.scale(k,k);let px=0;
+    for(const ch of norm(t)){if(ch===" "){px+=SPACE;continue}const g=ASF[ch];if(!g)continue;ctx.save();ctx.translate(px,0);ctx.fill(new Path2D(g[1]),"evenodd");ctx.restore();px+=g[0]+GAP}
+    ctx.restore();return w}
+  const fit=(t,maxW,maxCap)=>Math.min(maxCap,maxW/(width(t)/100||1));
+  function draw(){const W=1080,H=1920;ctx.fillStyle="#3a070c";ctx.fillRect(0,0,W,H);
+    if(bg.complete&&bg.naturalWidth){const s=H*1.02/bg.naturalHeight,iw=bg.naturalWidth*s;ctx.drawImage(bg,-(iw*.64-W/2),-H*.04,iw,bg.naturalHeight*s)}
+    let g=ctx.createLinearGradient(0,H*.42,0,H);g.addColorStop(0,"rgba(26,3,6,0)");g.addColorStop(.45,"rgba(26,3,6,.88)");g.addColorStop(1,"#1a0306");ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    ctx.fillStyle="#f8f1e4";const L=60,R=W-60,mw=R-L;
+    const adv=(norm($("#g-adv").value).replace(/[^A-Z0-9&\- ]/g,"").trim()||"CONCARNEAU"),jour=$("#g-jour").value,date=$("#g-date").value+" "+$("#g-mois").value,heure=$("#g-heure").value;
+    const c1=fit(jour,mw,215),c2=fit(date,mw,215),y2=1500,y1=y2-c1-30;
+    txt(jour,L,y1,c1);txt(date,L,y2,c2);
+    const yl=y2+c2+48,cs=Math.min(44,(mw-60)/((width("CANNES - "+adv)+width(heure+", COUBERTIN"))/100));
+    txt("CANNES - "+adv,L,yl,cs);txt(heure+", COUBERTIN",R,yl,cs,"right");
+    txt("CONCEPT NON OFFICIEL",W/2,H-70,17,"center")}
+  ["input","change"].forEach(ev=>$("#gen").addEventListener(ev,draw));bg.onload=draw;draw();
+  $("#g-dl").onclick=()=>{draw();cv.toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="affiche-as-cannes-"+norm($("#g-adv").value||"match").toLowerCase().replace(/[^a-z0-9]+/g,"-")+".png";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)},"image/png")};
+  const ADV=["CONCARNEAU","BOURG","ROUEN","AMIENS","VERSAILLES","FLEURY","PARIS 13","LA ROCHE"];const pick=a=>a[Math.floor(Math.random()*a.length)];
+  $("#g-rand").onclick=()=>{$("#g-adv").value=pick(ADV);$("#g-jour").value=pick(["SAMEDI","DIMANCHE","VENDREDI"]);$("#g-date").value=1+Math.floor(Math.random()*28);$("#g-mois").selectedIndex=Math.floor(Math.random()*12);$("#g-heure").selectedIndex=Math.floor(Math.random()*6);draw()};
+})();
+
 // barre du haut
 const top=$("#top");const hero=$(".hero");
 
