@@ -11,11 +11,12 @@ data = json.loads(subprocess.check_output(["node", str(ROOT / "tools/extract-ite
 items, FMTS = data["items"], {f["id"]: f["name"] for f in data["fmts"]}
 
 # visuel d'aperçu choisi à la main quand le premier visuel du projet ne se prête pas au format paysage
-OG_PICK = {"breizh-cola": "assets/breizh/banniere.webp"}
+OG_PICK = {"breizh-cola": "assets/breizh/banniere.webp", "as-cannes": "assets/ascannes/couverture.webp"}
 
 def first_image(i):
     if i["s"] in OG_PICK: return OG_PICK[i["s"]]
-    if i.get("parts"): return i["parts"][0]["set"][0]
+    if i.get("img"): return i["img"]
+    if i.get("parts"): return next(u for p in i["parts"] for u in p["set"] if not u.endswith(".mp4"))
     if i.get("img"): return i["img"]
     if i.get("imgs"): return i["imgs"][0]
     if i.get("set"): return i["set"][0]
@@ -46,6 +47,9 @@ def short(t, n=155):
 E = html.escape
 
 def img_tag(src, alt, eager=False):
+    if src.endswith(".mp4"):
+        poster = src.replace("assets/", "assets/thumbs/")[:-4] + ".webp"
+        return f'<figure class="v"><video src="/{src}" poster="/{poster}" controls muted loop playsinline preload="metadata" aria-label="{E(alt)}"></video></figure>'
     wh = size(src); dims = f' width="{wh[0]}" height="{wh[1]}"' if wh else ""
     dev = " mob" if "mobile-" in src else " tab" if "tablette-" in src else ""
     return f'<figure class="v{dev}"><img src="/{src}" alt="{E(alt)}"{dims} loading="{"eager" if eager else "lazy"}" decoding="async"></figure>'
@@ -110,7 +114,7 @@ h2 small{font-family:var(--f-mono);font-size:13px;font-weight:400;color:var(--mu
 .g.pages .v.tab{width:min(100%,560px);margin-inline:auto}
 .g.pages .v.mob{width:min(100%,340px);margin-inline:auto}
 figure{margin:0}
-.v img{display:block;width:100%;height:auto;border:2.5px solid var(--ink);border-radius:14px;background:#121212}
+.v img,.v video{display:block;width:100%;height:auto;border:2.5px solid var(--ink);border-radius:14px;background:#121212}
 .tag{display:inline-block;font-family:var(--f-mono);font-size:12px;background:var(--red);color:var(--on-red);border-radius:6px;padding:2px 8px;margin-bottom:8px}
 .video{aspect-ratio:16/9;border:2.5px solid var(--ink);border-radius:14px;overflow:hidden;background:#121212}
 .video iframe{width:100%;height:100%;border:0;display:block}

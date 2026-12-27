@@ -606,7 +606,11 @@ img{max-width:100%}
 .zoom img{max-width:100%;max-height:calc(100vh - 32px);cursor:zoom-in;display:block}
 .zoom img.big{max-width:none;max-height:none;width:auto;cursor:zoom-out}
 .zoom-x{position:fixed;top:14px;right:14px;background:#fff;color:#121212}
-.set-main img{display:block;width:100%;max-height:62vh;object-fit:contain}
+.set-main img,.set-main video{display:block;width:100%;max-height:62vh;object-fit:contain}
+.set-main video[hidden],.set-main img[hidden]{display:none}
+.set-main.is-v .set-zoom{display:none}
+.set-th.v{position:relative}
+.set-th.v::after{content:"";position:absolute;inset:0;margin:auto;width:0;height:0;border-left:12px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent;filter:drop-shadow(0 0 3px #000)}
 .set-main.tall img{width:auto;max-width:100%;height:62vh}
 .set-strip{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px}
 .set-th{flex:0 0 auto;width:84px;height:56px;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;cursor:pointer;background:#121212;opacity:.6;transition:opacity .15s}
@@ -939,6 +943,15 @@ const ITEMS=byRecent([
   {t:"Affiche de concert Sabaton",y:2024,job:"ecole",fmt:"event",client:"Projet d'école",s:"sabaton",brief:{demande:"Une affiche de concert fictive, à partir d'éléments existants du groupe.",role:"Composition et typographie, sur InDesign.",livre:"Affiche « The Legendary Tour – Europe 2025 »."},img:"assets/sabaton-affiche.webp",tall:true,
     desc:"Projet d'école (2024) : affiche de concert fictive pour le groupe Sabaton, « The Legendary Tour – Europe 2025 », à partir du logo et du visuel officiels du groupe. Travail centré sur la composition, le choix et le traitement typographique.",
     skills:["Composition","Typographie","Travail de la police","Print"],tools:["InDesign"]},
+  {t:"Refonte AS Cannes",job:"perso",client:"Projet perso",s:"as-cannes",y:2026,img:"assets/ascannes/couverture.webp",
+    brief:{demande:"Une refonte non officielle de l'identité de l'AS Cannes, le club de ma ville.",role:"Projet perso, du blason aux supports du club.",livre:"Blason principal et extérieur, police, motifs, maillots, affiches animées, mises en situation, maquettes d'appli."},
+    parts:[
+    {n:"Blason & identité",fmt:"id",s:"as-cannes-blason",set:["assets/ascannes/blason-anime.mp4","assets/ascannes/projet.webp","assets/ascannes/suquet.webp","assets/ascannes/pistes.webp","assets/ascannes/quatre-pieces.webp","assets/ascannes/principal-exterieur.webp","assets/ascannes/dragon.webp","assets/ascannes/declinaisons.webp","assets/ascannes/en-petit.webp","assets/ascannes/broderie.webp","assets/ascannes/couleurs.webp","assets/ascannes/alphabet.webp","assets/ascannes/chiffres.webp","assets/ascannes/motifs.webp"]},
+    {n:"Maillots",fmt:"id",s:"as-cannes-maillots",set:["assets/ascannes/maillots.webp","assets/ascannes/maillots-portes.webp","assets/ascannes/maillots-dos.webp","assets/ascannes/maillots-ville.webp","assets/ascannes/tenues.webp"]},
+    {n:"Affiches & affichage",fmt:"event",s:"as-cannes-affiches",set:["assets/ascannes/affiche-drapeau.mp4","assets/ascannes/affiche-jour-de-match.mp4","assets/ascannes/affiches-saison.webp","assets/ascannes/affiches-chez-lui.webp","assets/ascannes/affiches-jour-de-match.webp","assets/ascannes/affiches-allez-cannes.webp","assets/ascannes/affiches-cannes-concarneau.webp","assets/ascannes/affichage-suquet.webp","assets/ascannes/abribus.webp","assets/ascannes/bus.webp","assets/ascannes/tifo.webp","assets/ascannes/drapeau-billets.webp"]},
+    {n:"Appli du club",fmt:"ui",s:"as-cannes-appli",set:["assets/ascannes/appli-video.mp4","assets/ascannes/appli.webp","assets/ascannes/appli-ecrans.webp"]}],
+    desc:"Projet perso (2026) : refonte non officielle de l'identité de l'AS Cannes. Le blason réunit le dragon, emblème du club, et le Suquet, la colline du vieux Cannes, avec sa tour, son clocher et ses pins. Versions principale et extérieure, version simplifiée pour les petites tailles, police dessinée pour le projet, motifs, maillots domicile, extérieur et troisième, affiches de match animées, mises en situation en ville et au stade, maquettes de l'appli du club. Photos Unsplash et Pexels, certaines mises en situation sont faites avec l'IA. Sans lien officiel avec l'AS Cannes.",
+    skills:["Identité visuelle","Création de blason","Dessin de caractères","Motifs","Déclinaison multi-supports","UI design"],tools:["Illustrator","Photoshop","InDesign"]},
   {t:"Clip Chromatique de TKKF",job:"perso",client:"Projet perso",s:"chromatique",y:2026,video:"https://www.youtube.com/watch?v=eoXSgYg2Ug0",img:"assets/chromatique-cover.webp",
     brief:{demande:"Un concours créatif autour du nouvel album de TKKF, format libre : nous avons choisi le clip.",role:"Assets graphiques du clip et cover. Montage : Shiraw.",livre:"Éléments graphiques intégrés au clip, cover verticale pour Instagram."},
     parts:[{n:"Clip vidéo",fmt:"video",s:"chromatique-clip",set:["assets/chromatique-cover.webp"],embed:"eoXSgYg2Ug0"},
@@ -951,7 +964,7 @@ const ITEMS=byRecent([
 ITEMS.forEach(i=>{if(i.parts){i.fmts=[...new Set(i.parts.map(p=>p.fmt))];i.fmt=i.fmts[0];i.set=i.parts[0].set;
   i.nVis=i.parts.reduce((a,p)=>a+p.set.length,0)}else i.fmts=[i.fmt]});
 const hasF=(i,f)=>i.fmts.includes(f);
-const JOBS_FILTER=JOBS.filter(j=>ITEMS.some(i=>i.job===j.id)).concat([{id:"ecole",name:"Projets d'école",role:"Projets d'école",date:"Sophia Ynov Campus"},{id:"perso",name:"Projets perso",role:"Projets perso",date:"vidéo"}]);
+const JOBS_FILTER=JOBS.filter(j=>ITEMS.some(i=>i.job===j.id)).concat([{id:"ecole",name:"Projets d'école",role:"Projets d'école",date:"Sophia Ynov Campus"},{id:"perso",name:"Projets perso",role:"Projets perso",date:"identité, vidéo"}]);
 
 const state={job:"all",fmt:"all",view:"group"}; // vue de départ : classée par poste
 const $=s=>document.querySelector(s);
@@ -970,25 +983,29 @@ function chips(el,list,key){
     return `<button class="chip" data-v="${solo?"all":o.id}" aria-pressed="${solo||state[key]===o.id}">${o.name}</button>`}).join("");
   el.onclick=e=>{const b=e.target.closest(".chip");if(!b)return;state[key]=b.dataset.v;flipNext=true;render()};
 }
-const TH=p=>p.replace("assets/","assets/thumbs/");
+const TH=p=>p.replace("assets/","assets/thumbs/").replace(/\.mp4$/,".webp");
+// vidéos (.mp4) dans les galeries : lues en boucle sans le son, le son se remet avec les commandes
+const isV=u=>/\.mp4$/.test(u);
 // galerie de la visionneuse : image principale + compteur + flèches, vignettes dessous.
 // mode « scroll » : pages web complètes qui défilent dans un cadre (ordinateur, tablette, mobile)
 const devOf=u=>/cover/.test(u)?"cover":/mobile-/.test(u)?"mob":/tablette-/.test(u)?"tab":"desk";
 function setLb(set,tall,t,scroll){const n=set.length,one=n===1;
-  return `<div class="set-lb" data-n="${n}"><div class="set-main${tall?" tall":""}${scroll?" scroll":""}" data-i="0">
-    <div class="set-view${scroll?" dev-"+devOf(set[0]):""}"><img id="set-big" src="${set[0]}" alt="${t} · visuel 1" data-t="${t}"></div>
+  return `<div class="set-lb" data-n="${n}"><div class="set-main${tall?" tall":""}${scroll?" scroll":""}${isV(set[0])?" is-v":""}" data-i="0">
+    <div class="set-view${scroll?" dev-"+devOf(set[0]):""}"><img id="set-big" src="${isV(set[0])?TH(set[0]):set[0]}" alt="${t} · visuel 1" data-t="${t}"${isV(set[0])?" hidden":""}><video id="set-vid" muted loop playsinline controls${isV(set[0])?` autoplay src="${set[0]}"`:" hidden"} poster="${TH(set[0])}"></video></div>
     ${scroll?`<span class="set-hint">faire défiler ↓</span>`:`<button type="button" class="set-zoom" aria-label="Agrandir l'image">⤢</button>`}
     ${one?"":`<button type="button" class="set-arr prev" aria-label="Visuel précédent">‹</button><button type="button" class="set-arr next" aria-label="Visuel suivant">›</button><span class="set-count">1 / ${n}</span>`}</div>
-    ${one?"":`<div class="set-strip">${set.map((u,k)=>`<button type="button" class="set-th${k?"":" on"}${scroll?" top":""}" data-src="${u}" aria-label="Visuel ${k+1}"><img src="${TH(u)}" alt="" loading="lazy"></button>`).join("")}</div>`}</div>`}
+    ${one?"":`<div class="set-strip">${set.map((u,k)=>`<button type="button" class="set-th${k?"":" on"}${scroll?" top":""}${isV(u)?" v":""}" data-src="${u}" aria-label="Visuel ${k+1}"><img src="${TH(u)}" alt="" loading="lazy"></button>`).join("")}</div>`}</div>`}
 // affiche le visuel n de la galerie ouverte
 function goSet(n){const lb=$("#lb-media .set-lb");if(!lb)return false;const ths=[...lb.querySelectorAll(".set-th")],N=ths.length;
   if(!N||n<0||n>=N)return false;const main=lb.querySelector(".set-main"),big=$("#set-big"),u=ths[n].dataset.src;
-  main.dataset.i=n;big.src=u;big.alt=big.dataset.t+" · visuel "+(n+1);
+  main.dataset.i=n;const vd=$("#set-vid"),v1=isV(u);big.hidden=v1;main.classList.toggle("is-v",v1);
+  if(vd){vd.hidden=!v1;if(v1){vd.poster=TH(u);vd.src=u;vd.play().catch(()=>{})}else{vd.pause();vd.removeAttribute("src");vd.load()}}
+  if(!v1)big.src=u;big.alt=big.dataset.t+" · visuel "+(n+1);
   const v=lb.querySelector(".set-view");if(main.classList.contains("scroll")){v.className="set-view dev-"+devOf(u);v.scrollTop=0;main.classList.remove("scrolled")}
   ths.forEach((x,k)=>x.classList.toggle("on",k===n));ths[n].scrollIntoView({block:"nearest",inline:"nearest",behavior:"smooth"});
   const c=lb.querySelector(".set-count");if(c)c.textContent=`${n+1} / ${N}`;
   // précharge le suivant
-  if(ths[n+1]){const im=new Image();im.src=ths[n+1].dataset.src}
+  if(ths[n+1]&&!isV(ths[n+1].dataset.src)){const im=new Image();im.src=ths[n+1].dataset.src}
   return true}
 const curSet=()=>{const m=$("#lb-media .set-main");return m?+m.dataset.i:-1};
 function visual(i,inLb){
@@ -1225,7 +1242,7 @@ function bindSet(){const lb=$("#lb-media .set-lb");if(!lb)return;const main=lb.q
   main.addEventListener("touchend",e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;
     if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.3){dx<0?(goSet(curSet()+1)||goSet(0)):(goSet(curSet()-1)||goSet(+lb.dataset.n-1))}},{passive:true})}
 // zoom plein écran : l'image en grand, on se déplace dedans
-function openZoom(){const big=$("#set-big");if(!big)return;const z=$("#zoom"),im=z.querySelector("img");im.src=big.src;im.alt=big.alt;z.hidden=false;z.scrollTo(0,0);z.focus()}
+function openZoom(){const big=$("#set-big");if(!big||big.hidden)return;const z=$("#zoom"),im=z.querySelector("img");im.src=big.src;im.alt=big.alt;z.hidden=false;z.scrollTo(0,0);z.focus()}
 function closeZoom(){$("#zoom").hidden=true}
 
 // jour / nuit : suit l'heure en France (nuit de 18h à 7h). Le bouton force l'un ou l'autre jusqu'au prochain changement de créneau
