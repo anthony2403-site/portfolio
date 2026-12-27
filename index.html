@@ -137,7 +137,7 @@ section{scroll-margin-top:72px} /* les ancres ne passent pas sous l'en-tête col
 .pc{position:absolute;width:64%;aspect-ratio:16/9;transition:top .7s cubic-bezier(.5,0,.2,1),left .7s cubic-bezier(.5,0,.2,1),width .7s cubic-bezier(.5,0,.2,1),transform .7s cubic-bezier(.5,0,.2,1)}
 .pc{cursor:pointer}
 /* projet à la une, au-dessus des filtres */
-.une{display:grid;grid-template-columns:1.25fr 1fr;margin:0 0 28px;border:3px solid var(--ink);border-radius:20px;overflow:hidden;text-decoration:none;background:#d4202a;color:#f8f1e4;box-shadow:0 8px 0 -2px rgb(0 0 0 / .18);transition:transform .25s,box-shadow .25s}
+.une{display:grid;grid-template-columns:1.25fr 1fr;margin:clamp(28px,4vw,48px) 0 clamp(32px,4vw,52px);border:3px solid var(--ink);border-radius:20px;overflow:hidden;text-decoration:none;background:#d4202a;color:#f8f1e4;box-shadow:0 8px 0 -2px rgb(0 0 0 / .18);transition:transform .25s,box-shadow .25s}
 .une:hover{transform:translateY(-3px);box-shadow:0 12px 0 -2px rgb(0 0 0 / .18)}
 .une-img{overflow:hidden;min-height:220px;background:#6d1020}
 .une-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.7,.1,1)}
