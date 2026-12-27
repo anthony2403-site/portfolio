@@ -209,6 +209,12 @@ for n, i in enumerate(items):
 </body>
 </html>
 """
+    # page sur mesure : même <head> (référencement, partage), mise en page propre au projet
+    custom = ROOT / "tools/custom" / f"{slug}.html"
+    if custom.exists():
+        page = page.split("<style>")[0] + (custom.read_text(encoding="utf-8")
+            .replace("__PREV_S__", prev["s"]).replace("__PREV_T__", E(prev["t"]))
+            .replace("__NEXT_S__", nxt["s"]).replace("__NEXT_T__", E(nxt["t"])))
     d = out_dir / slug; d.mkdir(parents=True, exist_ok=True)
     (d / "index.html").write_text(page, encoding="utf-8")
     urls.append(f"{SITE}/projets/{slug}/")
